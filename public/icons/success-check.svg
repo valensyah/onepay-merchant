@@ -1,0 +1,48 @@
+<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="10" height="10" fill="#F5F5F5"/>
+<g id="Register" clip-path="url(#clip0_0_1)">
+<rect width="1440" height="900" transform="translate(-881 -690)" fill="#EFF0F7"/>
+<g id="Register_2" filter="url(#filter0_d_0_1)">
+<rect width="720" height="1026" transform="translate(-161 -690)" fill="white"/>
+<g id="Frame 686">
+<g id="Form Login">
+<g id="Form Login_2">
+<g id="Form">
+<g id="Password">
+<g id="Frame 344">
+<g id="Frame 342">
+<g id="Frame 339">
+<g id="Check">
+<g id="Check_2">
+<g id="Tick Square">
+<path id="Stroke 2" fill-rule="evenodd" clip-rule="evenodd" d="M0.374878 5C0.374878 8.4685 1.53138 9.625 4.99988 9.625C8.46838 9.625 9.62488 8.4685 9.62488 5C9.62488 1.5315 8.46838 0.375 4.99988 0.375C1.53138 0.375 0.374878 1.5315 0.374878 5Z" fill="#06C270"/>
+<path id="Stroke 1" d="M3.22009 4.99998L4.40709 6.18648L6.78009 3.81348" stroke="white" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+</g>
+<defs>
+<filter id="filter0_d_0_1" x="-201" y="-726" width="800" height="1106" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+<feFlood flood-opacity="0" result="BackgroundImageFix"/>
+<feColorMatrix in="SourceAlpha" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 127 0" result="hardAlpha"/>
+<feOffset dy="4"/>
+<feGaussianBlur stdDeviation="20"/>
+<feComposite in2="hardAlpha" operator="out"/>
+<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.05 0"/>
+<feBlend mode="normal" in2="BackgroundImageFix" result="effect1_dropShadow_0_1"/>
+<feBlend mode="normal" in="SourceGraphic" in2="effect1_dropShadow_0_1" result="shape"/>
+</filter>
+<clipPath id="clip0_0_1">
+<rect width="1440" height="900" fill="white" transform="translate(-881 -690)"/>
+</clipPath>
+</defs>
+</svg>

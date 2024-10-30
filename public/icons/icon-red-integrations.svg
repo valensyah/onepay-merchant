@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="16"
+   height="16"
+   viewBox="0 0 16 16"
+   fill="none"
+   version="1.1"
+   id="svg4"
+   sodipodi:docname="icon-red-integrations.svg"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <defs
+     id="defs4" />
+  <sodipodi:namedview
+     id="namedview4"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="68.6875"
+     inkscape:cx="7.9927207"
+     inkscape:cy="8"
+     inkscape:window-width="2560"
+     inkscape:window-height="1334"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="svg4" />
+  <path
+     d="M4.46571 3.74754L3.06853 5.54872C1.9493 6.99157 1.9493 9.00923 3.06853 10.4521L4.46571 12.2533C5.22338 13.23 6.39011 13.8016 7.62629 13.8016H8.61489C9.903 13.8016 11.1123 13.1813 11.8637 12.135L13.1574 10.3339C14.159 8.93942 14.159 7.06137 13.1574 5.66693L11.8637 3.86576C11.1123 2.81954 9.903 2.19922 8.61489 2.19922H7.62629C6.39011 2.19922 5.22339 2.77078 4.46571 3.74754Z"
+     stroke="#FCFCFC"
+     stroke-linecap="round"
+     stroke-linejoin="round"
+     id="path1"
+     style="stroke:#e70000;stroke-opacity:1" />
+  <path
+     d="M3.66675 8H12.3334"
+     stroke="#FCFCFC"
+     stroke-linecap="round"
+     id="path2"
+     style="stroke:#e70000;stroke-opacity:1" />
+  <path
+     d="M5.83325 11.7529L10.1666 4.24738"
+     stroke="#FCFCFC"
+     stroke-linecap="round"
+     id="path3"
+     style="stroke:#e70000;stroke-opacity:1" />
+  <path
+     d="M5.83325 4.24707L10.1666 11.7526"
+     stroke="#FCFCFC"
+     stroke-linecap="round"
+     id="path4"
+     style="stroke:#e70000;stroke-opacity:1" />
+</svg>

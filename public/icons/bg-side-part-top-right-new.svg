@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="224"
+   height="223"
+   viewBox="0 0 224 223"
+   fill="none"
+   version="1.1"
+   id="svg2"
+   sodipodi:docname="bg-side-part-top-right-new.svg"
+   inkscape:version="1.3 (0e150ed6c4, 2023-07-21)"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview2"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:zoom="4.9282511"
+     inkscape:cx="112.00728"
+     inkscape:cy="79.034122"
+     inkscape:window-width="2560"
+     inkscape:window-height="1334"
+     inkscape:window-x="-11"
+     inkscape:window-y="-11"
+     inkscape:window-maximized="1"
+     inkscape:current-layer="g1" />
+  <mask
+     id="mask0_28_38"
+     style="mask-type:alpha"
+     maskUnits="userSpaceOnUse"
+     x="0"
+     y="0"
+     width="224"
+     height="223">
+    <rect
+       width="224"
+       height="223"
+       fill="#D9D9D9"
+       id="rect1" />
+  </mask>
+  <g
+     mask="url(#mask0_28_38)"
+     id="g1">
+    <path
+       d="M252.012 151.593C268.381 142.504 283.589 120.495 286.205 80.3415C288.779 40.8264 278.005 -9.32234 250.419 -59.0059C222.833 -108.689 185.963 -144.349 151.062 -163.056C115.597 -182.066 88.8751 -180.794 72.5054 -171.705C56.1358 -162.616 40.9285 -140.608 38.3125 -100.454C35.738 -60.9388 46.512 -10.7901 74.098 38.8935C101.684 88.5771 138.554 124.237 173.455 142.944C208.921 161.953 235.642 160.682 252.012 151.593Z"
+       stroke="url(#paint0_linear_28_38)"
+       stroke-width="102"
+       id="path1" />
+  </g>
+  <defs
+     id="defs2">
+    <linearGradient
+       id="paint0_linear_28_38"
+       x1="-3.85685"
+       y1="44.4063"
+       x2="117.749"
+       y2="-21.7894"
+       gradientUnits="userSpaceOnUse">
+      <stop
+         stop-opacity="0.1"
+         id="stop1"
+         offset="0"
+         style="stop-color:#ff0000;stop-opacity:0.1;" />
+      <stop
+         offset="1"
+         stop-opacity="0"
+         id="stop2"
+         style="stop-color:#ff0000;stop-opacity:0;" />
+    </linearGradient>
+  </defs>
+</svg>
