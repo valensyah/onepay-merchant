@@ -47,6 +47,13 @@ export const NEW_SIDEBAR_DATA: MainSidebarGroup[] = [{
     logoActive: '/icons/icon-red-customers.svg',
     role: [LegalEntityPICDataType.BUSINESS, "ADMIN"],
   },
+  {
+    label: "Withdrawal",
+    href: "/main/withdrawal",
+    logo: "/icons/icon-send.svg",
+    logoActive: "/icons/icon-red-send.svg",
+    role: [LegalEntityPICDataType.FINANCE, "ADMIN"],
+  },
   // {
   //   label: 'Settlement Report',
   //   href: '/main/settlement-report',
