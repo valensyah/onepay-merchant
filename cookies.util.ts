@@ -131,6 +131,17 @@ async function _getServerSideProps(req: any, page_name: any): Promise<GetServerS
         }
       }
     }
+  } else if (page_name === 'Withdrawal') {
+    const access = ["ADMIN", LegalEntityPICDataType.FINANCE];
+    const roleCheck = await checkRole(access, profile);
+    if (roleCheck === "UNAUTHORIZED") {
+      return {
+        redirect: {
+          destination: '/main',
+          permanent: false
+        }
+      }
+    }
   }
 
   return {
