@@ -18,18 +18,32 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 import { useState, useEffect, use } from 'react';
 import { ReCaptchaProvider } from 'next-recaptcha-v3';
-import { ro } from 'date-fns/locale';
-import { get } from 'http';
 
 const RECAPTCHA_SITE_KEY = process.env.RECAPTCHA_SITE_KEY;
+const cookies_name = process.env.KUE_NAME ?? 'e-gate-cookies';
 
-export async function getServerSideProps(context: any) {
-  return {
-    props: {
-      RECAPTCHA_SITE_KEY,
-    },
-  };
-}
+export const getServerSideProps = setup(async (context: any) => {
+  let is_login = false;
+  let token = '';
+  try {
+    if (context.cookies[cookies_name]) {
+      is_login = true;
+    }
+  } catch (error) {
+    return { props: { token: '' } };
+  } finally {
+    if (is_login === true) {
+      return {
+        redirect: {
+          destination: '/main',
+          permanent: false,
+        },
+      };
+    } else {
+      return { props: { token, RECAPTCHA_SITE_KEY } };
+    }
+  }
+});
 
 interface OTPAuthData {
   email: string;
