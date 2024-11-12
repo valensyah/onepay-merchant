@@ -1,0 +1,94 @@
+import { Box, VStack, Heading, Grid, GridItem, Text, Button } from '@chakra-ui/react'
+import React from 'react'
+import { numberFormatter } from '../input-number'
+import { AccountDetails } from './interface'
+
+interface DetailAccountProps {
+	accountDetails: AccountDetails | null,
+	onContinueTransfer: () => void
+}
+
+
+export default function DetailAccount({ accountDetails, onContinueTransfer }: DetailAccountProps) {
+	return (
+		<Box>
+			{/* Title and Subtitle */}
+			<VStack align="flex-start" spacing={2} mb={8}>
+				<Heading as="h1" color="red.500" size="lg">
+					Detail Account
+				</Heading>
+				<Text color="gray.600">
+					Please correct your transaction before proceeding with the transfer
+				</Text>
+			</VStack>
+
+			{/* Details Grid */}
+			<Grid
+				templateColumns="repeat(2, 1fr)"
+				gap={6}
+				mb={8}
+			>
+				{/* Left Column */}
+				<GridItem>
+					<VStack align="flex-start" spacing={6}>
+						<Box>
+							<Text fontWeight="bold" fontSize="lg" mb={2}>
+								Bank Name
+							</Text>
+							<Text color="gray.600">
+								{accountDetails?.bankName}
+							</Text>
+						</Box>
+
+						<Box>
+							<Text fontWeight="bold" fontSize="lg" mb={2}>
+								Account Number
+							</Text>
+							<Text color="gray.600">
+								{accountDetails?.accountNumber}
+							</Text>
+						</Box>
+					</VStack>
+				</GridItem>
+
+				{/* Right Column */}
+				<GridItem>
+					<VStack align="flex-start" spacing={6}>
+						<Box>
+							<Text fontWeight="bold" fontSize="lg" mb={2}>
+								Amount
+							</Text>
+							<Text>
+								<Text as="span" color="gray.400">RP </Text>
+								<Text as="span" color="gray.700">{numberFormatter.format(accountDetails?.amount || 0)}</Text>
+							</Text>
+						</Box>
+
+						<Box>
+							<Text fontWeight="bold" fontSize="lg" mb={2}>
+								Fee
+							</Text>
+							<Text>
+								<Text as="span" color="gray.400">RP </Text>
+								<Text as="span" color="gray.700">{numberFormatter.format(accountDetails?.fee || 0)}</Text>
+							</Text>
+						</Box>
+					</VStack>
+				</GridItem>
+			</Grid>
+
+			{/* Continue Button */}
+			<Button
+				bg="red.500"
+				color="white"
+				size="lg"
+				borderRadius="full"
+				px={8}
+				_hover={{ bg: 'red.600' }}
+				onClick={onContinueTransfer}
+			>
+				Continue Transfer
+			</Button>
+		</Box>
+	)
+}
