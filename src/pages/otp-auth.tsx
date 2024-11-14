@@ -18,6 +18,7 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 import { useState, useEffect, use } from 'react';
 import { ReCaptchaProvider } from 'next-recaptcha-v3';
+import { AuthActionType } from 'data-design/src/entity/MerchantUserAuth.entity';
 
 const RECAPTCHA_SITE_KEY = process.env.RECAPTCHA_SITE_KEY;
 const cookies_name = process.env.KUE_NAME ?? 'e-gate-cookies';
@@ -117,7 +118,11 @@ export default function OTPAuthPage(props: any) {
   async function resendMail() {
     setLoading(true);
     try {
-      const token = (await axios.post('/resend-otp', data)).data;
+      const existingData = {
+        ...data,
+        action_type: AuthActionType.LOGIN,
+      }
+      const token = (await axios.post('/resend-otp', existingData)).data;
       window.location.href = `/otp-auth?token=${token}&email=${data.email}`;
     } catch (error: any) {
       toast({
