@@ -89,7 +89,7 @@ export default function (props: WithMerchantPageProps) {
               offset: page * limit,
               start_date: range_date[0],
               end_date: end_date.toDate(),
-              ref_id: Number(ref_id) || undefined,
+              ref_id: ref_id || undefined,
               with_delete: true,
             },
           })
@@ -277,7 +277,7 @@ export default function (props: WithMerchantPageProps) {
             onDatesChange={setRangeDate}
             query={ref_id}
             onQueryChange={setRefId}
-            placeholder={'Search Customer ID'}
+            placeholder={'Search ID, Full Name, or Email'}
           />
           <AButton
             onClick={() => {
