@@ -8,7 +8,9 @@ enum WithdrawStep {
     ACCOUNT_FORM,
     DETAIL_ACCOUNT,
     OTP_VERIFICATION,
-    STATUS
+    STATUS,
+    HISTORY,
+    DETAIL
 }
 
 interface AccountDetails {

@@ -13,6 +13,7 @@ import AccountForm from '@/components/withdrawal/AccountForm';
 import DetailAccount from '@/components/withdrawal/DetailAccount';
 import OtpVerification from '@/components/withdrawal/OtpVerification';
 import WithdrawStatus from '@/components/withdrawal/WithdrawStatus';
+import HistoryInquery from '@/components/withdrawal/HistoryInquery';
 
 export const getServerSideProps = generateGetServerSideProps('Withdrawal');
 
@@ -122,6 +123,7 @@ export default function Withdrawal(props: WithMerchantPageProps) {
           merchant={props.merchant}
           balance={balance}
           onCheckAccount={handleCheckAccount}
+          onHistoryInquery={() => setCurrentStep(WithdrawStep.HISTORY)}
         />
       case WithdrawStep.DETAIL_ACCOUNT:
         return <DetailAccount
@@ -138,8 +140,19 @@ export default function Withdrawal(props: WithMerchantPageProps) {
           status={tranferStatus || 'failed'}
           description={transferDescription}
         />
+      case WithdrawStep.HISTORY:
+        return <HistoryInquery />
       default:
         return null;
+    }
+  }
+
+  const renderTitle = () => {
+    switch (currentStep){
+      case WithdrawStep.HISTORY:
+        return "History Inquery"
+      default:
+        return "Withdraw Balance"
     }
   }
 
@@ -147,18 +160,9 @@ export default function Withdrawal(props: WithMerchantPageProps) {
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
       <Flex direction={'column'} gap={'12px'}>
         <Text fontSize={'1.9em'} fontWeight={900}>
-          Withdraw Balance
+          {renderTitle()}
         </Text>
-        <Flex
-          borderRadius={'12px'}
-          bg={'#FFF'}
-          p={'20px 40px'}
-          direction={'column'}
-          gap={'18px'}
-          w={'100%'}
-        >
-          {renderStep()}
-        </Flex>
+        {renderStep()}
       </Flex>
     </TemplateAuth>
   );

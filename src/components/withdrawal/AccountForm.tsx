@@ -16,6 +16,7 @@ interface AccountFormProps {
 	merchant: Partial<Merchant>,
 	balance: number,
 	onCheckAccount: () => void,
+	onHistoryInquery: () => void,
 }
 
 export default function AccountForm({
@@ -24,6 +25,7 @@ export default function AccountForm({
 	merchant,
 	onCheckAccount,
 	balance,
+	onHistoryInquery
 }: AccountFormProps) {
 	const [loadingButton, setLoadingButton] = useState<boolean>(false);
 	const [list_bank_name, setListBankName] = useState<GeneralConstant[]>([]);
@@ -51,32 +53,50 @@ export default function AccountForm({
 	}, []);
 
 	return (
-		<>
-			<Flex gap={'15px'}>
+		<Flex
+			borderRadius={'12px'}
+			bg={'#FFF'}
+			p={'20px 40px'}
+			direction={'column'}
+			gap={'18px'}
+			w={'100%'}
+		>
+			<Flex dir='column' justify={'space-between'}>
+				<Flex gap={'15px'}>
+					<AButton
+						onClick={() => setAccountType('merchant')}
+						variant={'outline'}
+						borderColor={account_type === 'merchant' ? '#E70000' : '#FFF'}
+						color={account_type === 'merchant' ? '#E70000' : '#000'}
+						borderRadius={account_type === 'merchant' ? '58px' : '0px'}
+						p={account_type === 'merchant' ? '18px' : '0px'}
+						pl={account_type === 'merchant' ? '20px' : '0px'}
+						pr={account_type === 'merchant' ? '22px' : '0px'}
+						transition={'border-radius .3s'}
+						fontSize={'14px'}
+					>
+						Merchant Account
+					</AButton>
+					<AButton
+						onClick={() => setAccountType('other')}
+						variant={'outline'}
+						borderColor={account_type === 'other' ? '#E70000' : '#FFF'}
+						color={account_type === 'other' ? '#E70000' : '#000'}
+						borderRadius={'58px'}
+						fontSize={'14px'}
+						transition={'border-radius .3s'}
+					>
+						Other Account
+					</AButton>
+				</Flex>
 				<AButton
-					onClick={() => setAccountType('merchant')}
 					variant={'outline'}
-					borderColor={account_type === 'merchant' ? '#E70000' : '#FFF'}
-					color={account_type === 'merchant' ? '#E70000' : '#000'}
-					borderRadius={account_type === 'merchant' ? '58px' : '0px'}
-					p={account_type === 'merchant' ? '18px' : '0px'}
-					pl={account_type === 'merchant' ? '20px' : '0px'}
-					pr={account_type === 'merchant' ? '22px' : '0px'}
-					transition={'border-radius .3s'}
-					fontSize={'14px'}
-				>
-					Merchant Account
-				</AButton>
-				<AButton
-					onClick={() => setAccountType('other')}
-					variant={'outline'}
-					borderColor={account_type === 'other' ? '#E70000' : '#FFF'}
-					color={account_type === 'other' ? '#E70000' : '#000'}
+					color={"#E70000"}
 					borderRadius={'58px'}
-					fontSize={'14px'}
-					transition={'border-radius .3s'}
+					borderColor={'#E70000'}
+					onClick={() => onHistoryInquery()}
 				>
-					Other Account
+					History Inquery
 				</AButton>
 			</Flex>
 
@@ -179,6 +199,6 @@ export default function AccountForm({
 					Check account
 				</AButton>
 			</Flex>
-		</>
+		</Flex>
 	)
 }
