@@ -14,7 +14,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 		<Box>
 			{/* Title and Subtitle */}
 			<VStack align="flex-start" spacing={2} mb={8}>
-				<Heading as="h1" color="red.500" size="lg">
+				<Heading as="h1" color="#E70000" size="lg">
 					Detail Account
 				</Heading>
 				<Text color="gray.600">
@@ -79,7 +79,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 
 			{/* Continue Button */}
 			<Button
-				bg="red.500"
+				bg="#E70000"
 				color="white"
 				size="lg"
 				borderRadius="full"

@@ -1,11 +1,14 @@
-import { Flex, Text } from '@chakra-ui/react';
+import { Flex, Text, useToast } from '@chakra-ui/react';
 import { AButton } from '../button/AButton';
 import { XInputNumber } from '../form/input/XInputNumber';
 import { XForm } from '../form/XForm';
 import { currencyFormatter } from '../input-number';
 import { WithdrawalRequestData } from './interface';
 import { Merchant } from 'data-design/src/entity/Merchant.entity';
-import { useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
+import axios from 'axios';
+import { defaultErrorToastProps } from '@/util';
+import { GeneralConstant, GeneralConstantType } from 'data-design/src/entity/GeneralConstant.entity';
 
 interface AccountFormProps {
 	setFormData: (data: any) => void
@@ -23,28 +26,52 @@ export default function AccountForm({
 	balance,
 }: AccountFormProps) {
 	const [loadingButton, setLoadingButton] = useState<boolean>(false);
+	const [list_bank_name, setListBankName] = useState<GeneralConstant[]>([]);
+	const [account_type, setAccountType] = useState<'merchant' | 'other'>('merchant');
+	const toast = useToast();
+
+
+	const getListBank = useCallback(async () => {
+		try {
+			const response = await axios.get('/constant', {
+				params: { type: GeneralConstantType.BANK_NAME },
+			})
+			console.log(response.data)
+			setListBankName(response.data || []);
+		} catch (err: any) {
+			toast({
+				description: err.response?.data?.toString() || 'Error fetching balance',
+				...defaultErrorToastProps,
+			});
+		}
+	}, [toast]);
+
+	useEffect(() => {
+		getListBank();
+	}, []);
+
 	return (
 		<>
 			<Flex gap={'15px'}>
 				<AButton
-					onClick={() => setFormData({ ...initialFormData, account_type: 'merchant' })}
+					onClick={() => setAccountType('merchant')}
 					variant={'outline'}
-					borderColor={initialFormData.account_type === 'merchant' ? '#E70000' : '#FFF'}
-					color={initialFormData.account_type === 'merchant' ? '#E70000' : '#000'}
-					borderRadius={initialFormData.account_type === 'merchant' ? '58px' : '0px'}
-					p={initialFormData.account_type === 'merchant' ? '18px' : '0px'}
-					pl={initialFormData.account_type === 'merchant' ? '20px' : '0px'}
-					pr={initialFormData.account_type === 'merchant' ? '22px' : '0px'}
+					borderColor={account_type === 'merchant' ? '#E70000' : '#FFF'}
+					color={account_type === 'merchant' ? '#E70000' : '#000'}
+					borderRadius={account_type === 'merchant' ? '58px' : '0px'}
+					p={account_type === 'merchant' ? '18px' : '0px'}
+					pl={account_type === 'merchant' ? '20px' : '0px'}
+					pr={account_type === 'merchant' ? '22px' : '0px'}
 					transition={'border-radius .3s'}
 					fontSize={'14px'}
 				>
 					Merchant Account
 				</AButton>
 				<AButton
-					onClick={() => setFormData({ ...initialFormData, account_type: 'other' })}
+					onClick={() => setAccountType('other')}
 					variant={'outline'}
-					borderColor={initialFormData.account_type === 'other' ? '#E70000' : '#FFF'}
-					color={initialFormData.account_type === 'other' ? '#E70000' : '#000'}
+					borderColor={account_type === 'other' ? '#E70000' : '#FFF'}
+					color={account_type === 'other' ? '#E70000' : '#000'}
 					borderRadius={'58px'}
 					fontSize={'14px'}
 					transition={'border-radius .3s'}
@@ -57,35 +84,70 @@ export default function AccountForm({
 				{merchant.name || 'Merchant Name'}
 			</Text>
 
-			<XForm
-				direction='row'
-				forms={[
-					{
-						type: 'text',
-						key: 'bank_name',
-						placeholder: 'Bank Name',
-						label: 'Bank',
-						required: true,
-						value: initialFormData.bank_name,
-						disabled: initialFormData.account_type === 'merchant',
-						onChange(bank_name: string) {
-							setFormData({ ...initialFormData, bank_name });
+			{account_type === 'merchant' && (
+				<XForm
+					direction='row'
+					forms={[
+						{
+							type: 'text',
+							key: 'bank_name',
+							placeholder: 'Bank Name',
+							label: 'Bank',
+							required: true,
+							value: initialFormData.bank_name,
+							disabled: account_type === 'merchant',
+							onChange(bank_name: string) {
+								setFormData({ ...initialFormData, bank_name });
+							},
 						},
-					},
-					{
-						type: 'text',
-						key: 'account_number',
-						placeholder: 'Account Number',
-						label: 'Account Number',
-						required: true,
-						value: initialFormData.account_number,
-						disabled: initialFormData.account_type === 'merchant',
-						onChange(account_number: string) {
-							setFormData({ ...initialFormData, account_number });
+						{
+							type: 'text',
+							key: 'account_number',
+							placeholder: 'Account Number',
+							label: 'Account Number',
+							required: true,
+							value: initialFormData.account_number,
+							disabled: account_type === 'merchant',
+							onChange(account_number: string) {
+								setFormData({ ...initialFormData, account_number });
+							},
 						},
-					},
-				]}
-			/>
+					]}
+				/>
+			)}
+			{account_type === 'other' && (
+				<XForm
+					direction='row'
+					forms={[
+						{
+							type: 'dropdown',
+							key: 'bank_name',
+							placeholder: 'Bank Name',
+							label: 'Bank',
+							required: true,
+							value: initialFormData.bank_name,
+							onChange(bank_name: string) {
+								setFormData({ ...initialFormData, bank_name });
+							},
+							options: list_bank_name.map((bank) => ({
+								label: bank.label,
+								value: bank.label,
+							})),
+						},
+						{
+							type: 'text',
+							key: 'account_number',
+							placeholder: 'Account Number',
+							label: 'Account Number',
+							required: true,
+							value: initialFormData.account_number,
+							onChange(account_number: string) {
+								setFormData({ ...initialFormData, account_number });
+							},
+						},
+					]}
+				/>
+			)}
 			<Flex direction={'column'}>
 				<XInputNumber
 					label={'Amount'}

@@ -2,7 +2,6 @@ interface WithdrawalRequestData {
     bank_name: string;
     account_number: string;
     amount: number;
-    account_type: 'merchant' | 'other';
 }
 
 enum WithdrawStep {

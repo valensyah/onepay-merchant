@@ -23,6 +23,7 @@ export function XInputSelect(props: XInputSelectProps) {
           control(x) {
             return {
               ...x,
+              paddingY: '8px',
               border: `solid 1.8px ${props.error ? 'red !important' : '#C7C9D9'}`
             }
           }

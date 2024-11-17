@@ -1,36 +1,39 @@
 import {
-    Button,
-    VStack,
-    Text,
-    PinInput,
-    PinInputField,
-    HStack,
-    Link
-  } from '@chakra-ui/react'
-  import { useState } from 'react'
-  
-  interface OtpVerificationProps {
-    onVerify: (otp: string) => void
+  VStack,
+  Text,
+  PinInput,
+  PinInputField,
+  HStack,
+  Link,
+  Flex
+} from '@chakra-ui/react'
+import { useState } from 'react'
+import { AButton } from '../button/AButton'
+
+interface OtpVerificationProps {
+  onVerify: (otp: string) => void
+}
+
+const OtpVerification = ({ onVerify }: OtpVerificationProps) => {
+  const [otp, setOtp] = useState('')
+
+  const handleComplete = (value: string) => {
+    setOtp(value)
   }
-  
-  const OtpVerification = ({ onVerify }: OtpVerificationProps) => {
-    const [otp, setOtp] = useState('')
-  
-    const handleComplete = (value: string) => {
-      setOtp(value)
-      onVerify(value)
-    }
-  
-    return (
-      <VStack spacing={6}>
-        <Text fontSize="xl" fontWeight="bold">
+
+  return (
+    <Flex gap={'60px'} direction={'column'} align={'center'}>
+      <Flex direction={'column'} align={'center'} gap={'10px'}>
+        <Text fontSize="xl" fontWeight="bold" color={'#E70000'}>
           OTP Verification
         </Text>
-        
+
         <Text textAlign="center" color="gray.600">
           Check your email to verify the OTP to continue with the transfer process
         </Text>
-  
+      </Flex>
+
+      <Flex direction={'column'} align={'center'} gap={'10px'}>
         <HStack>
           <PinInput otp onComplete={handleComplete}>
             <PinInputField />
@@ -41,15 +44,20 @@ import {
             <PinInputField />
           </PinInput>
         </HStack>
-  
+
         <Text fontSize="sm">
           Didn't receive an email?{' '}
           <Link color="red.500" onClick={() => console.log('Resend OTP')}>
             Resend
           </Link>
         </Text>
-      </VStack>
-    )
-  }
-  
-  export default OtpVerification
+      </Flex>
+      <AButton colorScheme="red" borderRadius={'58px'} px={'40px'} onClick={() => onVerify(otp)}>
+        Verification
+      </AButton>
+
+    </Flex>
+  )
+}
+
+export default OtpVerification

@@ -1,60 +1,115 @@
 import {
-  VStack,
-  Text,
-  Icon,
   Button,
-  Stack,
-  HStack,
-  Circle
+  Circle,
+  Image,
+  Flex,
+  Text,
+  Box,
+  Grid,
+  GridItem,
+  VStack
 } from '@chakra-ui/react'
-import { CheckIcon } from '@chakra-ui/icons'
+import { AButton } from '../button/AButton'
+import { numberFormatter } from '../input-number'
 
 interface WithdrawStatusProps {
-  data: any
+  detailAccount: any
+  status: "success" | "failed",
+  description?: string
 }
 
-const WithdrawStatus = ({ data }: WithdrawStatusProps) => {
+
+const WithdrawStatus = ({ description, status, detailAccount }: WithdrawStatusProps) => {
   return (
-    <VStack spacing={6}>
-      <Circle size="80px" bg="green.100">
-        <Icon as={CheckIcon} w={8} h={8} color="green.500" />
-      </Circle>
-
-      <Text fontSize="xl" fontWeight="bold">
-        Transfer Success
-      </Text>
-
-      <Stack spacing={3} width="full">
-        <HStack justify="space-between">
-          <Text color="gray.600">Bank Name</Text>
-          <Text fontWeight="medium">{data.bank}</Text>
-        </HStack>
-
-        <HStack justify="space-between">
-          <Text color="gray.600">Account Number</Text>
-          <Text fontWeight="medium">{data.accountNumber}</Text>
-        </HStack>
-
-        <HStack justify="space-between">
-          <Text color="gray.600">Amount</Text>
-          <Text fontWeight="medium">
-            Rp {Number(data.amount).toLocaleString()}
+    <Flex direction={'column'} gap={'40px'} p={'40px'}>
+      <Flex direction={'column'} gap={'20px'}>
+        <Flex direction={'column'} align={'center'} gap={'10px'}>
+          <Circle color={'white'}>
+            <Image src={status === 'success' ? '/icons/icon-withdraw-success.svg' : '/icons/icon-withdraw-failed.svg'} />
+          </Circle>
+          <Flex direction={'column'} align={'center'}>
+            <Text fontSize="xl" fontWeight="bold" color={status === 'success' ? '#0CBC8B' : '#E70000'}>
+              {status === 'success' ? 'Transfer Success' : 'Transfer Failed'}
+            </Text>
+            <Text textAlign="center" color="#1B1F26B8" fontSize={'16px'}>
+              {description}
+            </Text>
+          </Flex>
+        </Flex>
+        <Flex direction={'column'} gap={'30px'}>
+          <Text fontSize="xl" fontWeight="bold" color={'#E70000'}>
+            PT System House Indonesia
           </Text>
-        </HStack>
+          {/* Details Grid */}
+          <Grid
+            templateColumns="repeat(2, 1fr)"
+            gap={6}
+            mb={8}
+          >
+            {/* Left Column */}
+            <GridItem>
+              <VStack align="flex-start" spacing={6}>
+                <Box>
+                  <Text fontWeight="bold" fontSize="lg" mb={2}>
+                    Bank Name
+                  </Text>
+                  <Text color="gray.600">
+                    {detailAccount?.bankName}
+                  </Text>
+                </Box>
 
-        <HStack justify="space-between">
-          <Text color="gray.600">Fee</Text>
-          <Text fontWeight="medium">Rp 2.500</Text>
-        </HStack>
-      </Stack>
+                <Box>
+                  <Text fontWeight="bold" fontSize="lg" mb={2}>
+                    Account Number
+                  </Text>
+                  <Text color="gray.600">
+                    {detailAccount?.accountNumber}
+                  </Text>
+                </Box>
+              </VStack>
+            </GridItem>
 
-      <Button
-        colorScheme="red"
-        onClick={() => window.location.href = '/main/withdrawal'}
-      >
-        Back to Dashboard
-      </Button>
-    </VStack>
+            {/* Right Column */}
+            <GridItem>
+              <VStack align="flex-start" spacing={6}>
+                <Box>
+                  <Text fontWeight="bold" fontSize="lg" mb={2}>
+                    Amount
+                  </Text>
+                  <Text>
+                    <Text as="span" color="gray.400">RP </Text>
+                    <Text as="span" color="gray.700">{numberFormatter.format(detailAccount?.amount || 0)}</Text>
+                  </Text>
+                </Box>
+
+                <Box>
+                  <Text fontWeight="bold" fontSize="lg" mb={2}>
+                    Fee
+                  </Text>
+                  <Text>
+                    <Text as="span" color="gray.400">RP </Text>
+                    <Text as="span" color="gray.700">{numberFormatter.format(detailAccount?.fee || 0)}</Text>
+                  </Text>
+                </Box>
+              </VStack>
+            </GridItem>
+          </Grid>
+        </Flex>
+      </Flex>
+      <Flex direction={'row'}>
+        <AButton
+          borderRadius={'58px'}
+          variant={'primary'}
+          fontSize={'17px'}
+          p={'16px 24px'}
+          w={'223px'}
+          h={'48px'}
+          onClick={() => window.location.href = '/main/withdrawal'}          
+        >
+          Back
+        </AButton>
+      </Flex>
+    </Flex>
   )
 }
 

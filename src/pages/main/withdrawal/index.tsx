@@ -17,19 +17,45 @@ import WithdrawStatus from '@/components/withdrawal/WithdrawStatus';
 export const getServerSideProps = generateGetServerSideProps('Withdrawal');
 
 
+interface BankAccount {
+	id: number;
+	bank_name: string;
+	bank_account_number: string;
+}
+
 
 export default function Withdrawal(props: WithMerchantPageProps) {
   const [currentStep, setCurrentStep] = useState<WithdrawStep>(WithdrawStep.ACCOUNT_FORM);
   const [accountDetails, setAccountDetails] = useState<AccountDetails | null>(null);
+  const [tranferStatus, setTransferStatus] = useState<'success' | 'failed' | null>(null);
+  const [transferDescription, setTransferDescription] = useState<string | undefined>(undefined);
+	const [merchantBankAccount, setMerchantBankAccount] = useState<BankAccount | null>(null);
   const toast = useToast();
   const [formData, setFormData] = useState<WithdrawalRequestData>({
     bank_name: '',
     account_number: '',
     amount: 0,
-    account_type: 'merchant'
   });
 
   const [balance, setBalance] = useState<number>(0);
+
+  const getMerchantBankAccount = useCallback(async () => {
+		try {
+			const response = await axios.get('/bank-account');
+      const firstBankAccount = response.data[0];
+			setMerchantBankAccount(firstBankAccount);
+      setFormData({
+        ...formData,
+        bank_name: firstBankAccount?.bank_name || '',
+        account_number: firstBankAccount?.bank_account_number || '',
+      });
+		} catch (err: any) {
+			toast({
+				description: err.response?.data?.toString() || 'Error fetching balance',
+				...defaultErrorToastProps,
+			});
+		}
+	}, []);
 
   const getBalance = useCallback(async () => {
     try {
@@ -53,6 +79,13 @@ export default function Withdrawal(props: WithMerchantPageProps) {
         amount: formData.amount,
         fee: 2500,
       });
+      // dummy 
+      if (formData.amount > 1000) {
+        setTransferStatus('success');
+      }else {
+        setTransferStatus('failed');
+        setTransferDescription('Insufficient balance');
+      }
       setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
     } catch (err: any) {
       toast({
@@ -76,7 +109,8 @@ export default function Withdrawal(props: WithMerchantPageProps) {
 
   useEffect(() => {
     getBalance();
-  }, [getBalance]);
+    getMerchantBankAccount();
+  }, []);
 
 
   const renderStep = () => {
@@ -99,7 +133,11 @@ export default function Withdrawal(props: WithMerchantPageProps) {
           onVerify={() => setCurrentStep(WithdrawStep.STATUS)}
          />
       case WithdrawStep.STATUS:
-        return <WithdrawStatus data={accountDetails} />
+        return <WithdrawStatus 
+          detailAccount={accountDetails} 
+          status={tranferStatus || 'failed'}
+          description={transferDescription}
+        />
       default:
         return null;
     }
