@@ -19,6 +19,8 @@ export function ItemSidebar(props: ItemSidebarProps) {
   const router = useRouter();
   const match_router_path = router.query ? router.asPath === props.data.href : router.pathname === props.data.href;
   const match_children_router_path = (props.data.children ?? []).reduce((acc: boolean, curr: SidebarData) => acc || (router.query ? router.asPath === curr.href : router.asPath === curr.href), false);
+  const current_path = router.pathname.split('/').slice(0, 3).join('/');
+  const isSamePath = current_path === props.data.href;
   const has_children = (props.data.children ?? []).length > 0;
   const [open, setOpen] = useState<boolean>(match_children_router_path);
   let show = false;
@@ -44,7 +46,7 @@ export function ItemSidebar(props: ItemSidebarProps) {
               p={'16px 30px'}
               m={'4px 0'}
               pl={`${30 + (props.level ?? 0) * 24}px`}
-              bg={match_router_path ? '#FEF2F2' : ''}
+              bg={match_router_path || isSamePath ? '#FEF2F2' : ''}
               align={'center'}
               justify={'space-between'}>
               <Flex
