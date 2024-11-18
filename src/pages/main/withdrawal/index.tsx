@@ -1,12 +1,8 @@
-import { Box, Button, Flex, Grid, GridItem, Heading, Text, useToast, VStack } from '@chakra-ui/react';
-import { XForm } from '@/components/form/XForm';
+import { Flex, Text, useToast } from '@chakra-ui/react';
 import { TemplateAuth } from '@/template-auth';
 import { generateGetServerSideProps, WithMerchantPageProps } from 'cookies.util';
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
-import { currencyFormatter, numberFormatter } from '@/components/input-number';
-import { XInputNumber } from '@/components/form/input/XInputNumber';
-import { AButton } from '@/components/button/AButton';
 import { defaultErrorToastProps } from '@/util';
 import { AccountDetails, WithdrawalRequestData, WithdrawStep } from '@/components/withdrawal/interface';
 import AccountForm from '@/components/withdrawal/AccountForm';
@@ -14,6 +10,7 @@ import DetailAccount from '@/components/withdrawal/DetailAccount';
 import OtpVerification from '@/components/withdrawal/OtpVerification';
 import WithdrawStatus from '@/components/withdrawal/WithdrawStatus';
 import HistoryInquery from '@/components/withdrawal/HistoryInquery';
+import DatailInquery from '@/components/withdrawal/DatailInquery';
 
 export const getServerSideProps = generateGetServerSideProps('Withdrawal');
 
@@ -142,6 +139,22 @@ export default function Withdrawal(props: WithMerchantPageProps) {
         />
       case WithdrawStep.HISTORY:
         return <HistoryInquery />
+      case WithdrawStep.DETAIL:
+        return <DatailInquery 
+          data={{
+            aditional_fee_final: 0,
+            amount: 0,
+            customer_name: "",
+            fee_final: 0,
+            reff: "",
+            token: "",
+            created_at: new Date(),
+            updated_at: new Date(),
+            deleted_at: new Date(),
+            id: 0,
+          }}
+          onClose={() => setCurrentStep(WithdrawStep.HISTORY)}
+        />
       default:
         return null;
     }
