@@ -243,7 +243,7 @@ export default function (props: WithMerchantPageProps) {
   } finally {
     setLoading(false);
   }
-}, [customer, data, toast]);
+}, [customer, toast]);
 
   async function submit() {
     setLoading(true);
