@@ -810,6 +810,8 @@ export default function OnboardingPage() {
   ) {
     _setLoading(true);
     try {
+      if( file.type.includes("pdf") ) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
+
       const form_data = new FormData();
       form_data.append('file', file);
       if (notSecure) {
