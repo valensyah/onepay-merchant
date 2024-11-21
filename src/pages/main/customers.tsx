@@ -70,6 +70,30 @@ export default function (props: WithMerchantPageProps) {
 
   const toast = useToast();
 
+  const initCustomer = useCallback(async () => {
+    if (!range_date[0] || !range_date[1]) {
+      return;
+    }
+
+    const end_date = moment(range_date[1]);
+    end_date.set({ h: 23, m: 59, s: 59 });
+
+    setListCustomer(  
+      (
+        await axios.get('/customer', {
+          params: {
+            limit,
+            offset: page * limit,
+            start_date: range_date[0],
+            end_date: end_date.toDate(),
+            ref_id: ref_id || undefined,
+            with_delete: true,
+          },
+        })
+      ).data,
+    );
+  }, [limit, page])
+
   const getListCustomer = useCallback( async () => {
     // this function will check if tbe start date and date is available, if not then return default value
      if (!range_date[0] || !range_date[1]) {
@@ -77,11 +101,11 @@ export default function (props: WithMerchantPageProps) {
      }
 
     setLoading(true);
-    try {
+    try {  
       const end_date = moment(range_date[1]);
       end_date.set({ h: 23, m: 59, s: 59 });
-
-      setListCustomer(
+  
+      setListCustomer(  
         (
           await axios.get('/customer', {
             params: {
@@ -89,7 +113,7 @@ export default function (props: WithMerchantPageProps) {
               offset: page * limit,
               start_date: range_date[0],
               end_date: end_date.toDate(),
-              ref_id: Number(ref_id) || undefined,
+              ref_id: ref_id || undefined,
               with_delete: true,
             },
           })
@@ -107,7 +131,7 @@ export default function (props: WithMerchantPageProps) {
     } finally {
       setLoading(false);
     }
-  }, [page, limit, range_date, ref_id]);
+  }, [range_date, ref_id]);
 
   function capitalize(string: string): string {
     if (string) {
@@ -238,6 +262,10 @@ export default function (props: WithMerchantPageProps) {
     getListCustomer();
   } ,[getListCustomer]);
 
+  useEffect(() => {
+    initCustomer();
+  }, [initCustomer]);
+
   // const debouncedGetListCustomer = useCallback(
   //   debounce(() => {
   //     getListCustomer();
@@ -277,7 +305,7 @@ export default function (props: WithMerchantPageProps) {
             onDatesChange={setRangeDate}
             query={ref_id}
             onQueryChange={setRefId}
-            placeholder={'Search Customer ID'}
+            placeholder={'Search ID, Full Name, or Email'}
           />
           <AButton
             onClick={() => {

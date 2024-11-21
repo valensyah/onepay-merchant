@@ -106,6 +106,11 @@ export default function (props: WithMerchantPageProps) {
 
   const toast = useToast();
 
+  const onLimitChangeHandler = (el: number) => {
+    setLimit(el);
+    setPage(0);
+  }
+
   async function getPaymentLinkbyId(id: number) {
     setLoading(true);
     try {
@@ -583,7 +588,7 @@ export default function (props: WithMerchantPageProps) {
             page={page}
             numberOfPages={total_page}
             limit={limit}
-            onLimitChange={setLimit}
+            onLimitChange={onLimitChangeHandler}
             onPageChange={setPage}
           />
         </Flex>

@@ -18,18 +18,33 @@ import axios from 'axios';
 import { useRouter } from 'next/router';
 import { useState, useEffect, use } from 'react';
 import { ReCaptchaProvider } from 'next-recaptcha-v3';
-import { ro } from 'date-fns/locale';
-import { get } from 'http';
+import { AuthActionType } from 'data-design/src/entity/MerchantUserAuth.entity';
 
 const RECAPTCHA_SITE_KEY = process.env.RECAPTCHA_SITE_KEY;
+const cookies_name = process.env.KUE_NAME ?? 'e-gate-cookies';
 
-export async function getServerSideProps(context: any) {
-  return {
-    props: {
-      RECAPTCHA_SITE_KEY,
-    },
-  };
-}
+export const getServerSideProps = setup(async (context: any) => {
+  let is_login = false;
+  let token = '';
+  try {
+    if (context.cookies[cookies_name]) {
+      is_login = true;
+    }
+  } catch (error) {
+    return { props: { token: '' } };
+  } finally {
+    if (is_login === true) {
+      return {
+        redirect: {
+          destination: '/main',
+          permanent: false,
+        },
+      };
+    } else {
+      return { props: { token, RECAPTCHA_SITE_KEY } };
+    }
+  }
+});
 
 interface OTPAuthData {
   email: string;
@@ -63,7 +78,11 @@ export default function OTPAuthPage(props: any) {
   async function verifyOTP() {
     setLoading(true);
     try {
-      const response = await axios.post('/verify-otp', data);
+      const existingData = {
+        ...data,
+        auth_action_type: AuthActionType.LOGIN,
+      }
+      const response = await axios.post('/verify-otp', existingData);
       console.log('response', response.data)
       const { otp_token, email } = response.data;
       if(response.data.status === 202){
@@ -103,7 +122,11 @@ export default function OTPAuthPage(props: any) {
   async function resendMail() {
     setLoading(true);
     try {
-      const token = (await axios.post('/resend-otp', data)).data;
+      const existingData = {
+        ...data,
+        action_type: AuthActionType.LOGIN,
+      }
+      const token = (await axios.post('/resend-otp', existingData)).data;
       window.location.href = `/otp-auth?token=${token}&email=${data.email}`;
     } catch (error: any) {
       toast({
