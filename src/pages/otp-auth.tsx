@@ -78,7 +78,11 @@ export default function OTPAuthPage(props: any) {
   async function verifyOTP() {
     setLoading(true);
     try {
-      const response = await axios.post('/verify-otp', data);
+      const existingData = {
+        ...data,
+        auth_action_type: AuthActionType.LOGIN,
+      }
+      const response = await axios.post('/verify-otp', existingData);
       console.log('response', response.data)
       const { otp_token, email } = response.data;
       if(response.data.status === 202){
