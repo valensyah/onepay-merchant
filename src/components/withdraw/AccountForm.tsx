@@ -46,6 +46,11 @@ export default function AccountForm({
 		}
 	}, [toast]);
 
+	const changeAccountType = (type: 'merchant' | 'other') => {
+		setAccountType(type);
+		setFormData({ ...initialFormData, bank_code: '', account_number: '' });
+	}
+
 	useEffect(() => {
 		getListBank();
 	}, []);
@@ -62,7 +67,7 @@ export default function AccountForm({
 			<Flex dir='column' justify={'space-between'}>
 				<Flex gap={'15px'}>
 					<AButton
-						onClick={() => setAccountType('merchant')}
+						onClick={() => changeAccountType('merchant')}
 						variant={'outline'}
 						borderColor={account_type === 'merchant' ? '#E70000' : '#FFF'}
 						color={account_type === 'merchant' ? '#E70000' : '#000'}
@@ -76,7 +81,7 @@ export default function AccountForm({
 						Merchant Account
 					</AButton>
 					<AButton
-						onClick={() => setAccountType('other')}
+						onClick={() => changeAccountType('other')}
 						variant={'outline'}
 						borderColor={account_type === 'other' ? '#E70000' : '#FFF'}
 						color={account_type === 'other' ? '#E70000' : '#000'}
@@ -116,16 +121,20 @@ export default function AccountForm({
 					direction='row'
 					forms={[
 						{
-							type: 'text',
-							key: 'bank_name',
+							type: 'dropdown',
+							key: 'bank_code',
 							placeholder: 'Bank Name',
 							label: 'Bank',
 							required: true,
-							value: initialFormData.bank_code,
-							disabled: account_type === 'merchant',
+							value: list_bank_name[0]?.assign_payment_method.channel.channel_code,
+							disabled: true,
 							onChange(bank_code: string) {
 								setFormData({ ...initialFormData, bank_code });
 							},
+							options: list_bank_name.map((bank) => ({
+								label: bank.assign_payment_method.channel.name,
+								value: bank.assign_payment_method.channel.channel_code,
+							})),
 						},
 						{
 							type: 'text',
@@ -196,7 +205,7 @@ export default function AccountForm({
 					onClick={onCheckAccount}
 					isLoading={loadingButton}
 					borderRadius={'58px'}
-					disabled={loadingButton}
+					disabled={loadingButton || !initialFormData.bank_code || !initialFormData.account_number || !initialFormData.amount}
 					variant={'primary'}
 					fontSize={'17px'}
 					p={'16px 24px'}
