@@ -1,15 +1,15 @@
 import { Box, Flex, VStack, Heading, Grid, GridItem, Text, Button } from '@chakra-ui/react'
 import React from 'react'
 import { numberFormatter } from '../input-number'
-import { AccountDetails } from './interface'
+import { InquiryResponse } from './interface'
 
 interface DetailAccountProps {
-	accountDetails: AccountDetails | null,
+	inquiryResponse: InquiryResponse | null
 	onContinueTransfer: () => void
 }
 
 
-export default function DetailAccount({ accountDetails, onContinueTransfer }: DetailAccountProps) {
+export default function DetailAccount({ inquiryResponse, onContinueTransfer }: DetailAccountProps) {
 	return (
 		<Flex
 			borderRadius={'12px'}
@@ -44,7 +44,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 									Bank Name
 								</Text>
 								<Text color="gray.600">
-									{accountDetails?.bankName}
+									{inquiryResponse?.bank_name}
 								</Text>
 							</Box>
 
@@ -53,7 +53,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 									Account Number
 								</Text>
 								<Text color="gray.600">
-									{accountDetails?.accountNumber}
+									{inquiryResponse?.account_number}
 								</Text>
 							</Box>
 						</VStack>
@@ -68,7 +68,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 								</Text>
 								<Text>
 									<Text as="span" color="gray.400">RP </Text>
-									<Text as="span" color="gray.700">{numberFormatter.format(accountDetails?.amount || 0)}</Text>
+									<Text as="span" color="gray.700">{numberFormatter.format(inquiryResponse?.amount || 0)}</Text>
 								</Text>
 							</Box>
 
@@ -78,7 +78,7 @@ export default function DetailAccount({ accountDetails, onContinueTransfer }: De
 								</Text>
 								<Text>
 									<Text as="span" color="gray.400">RP </Text>
-									<Text as="span" color="gray.700">{numberFormatter.format(accountDetails?.fee || 0)}</Text>
+									<Text as="span" color="gray.700">{numberFormatter.format(inquiryResponse?.fee_final || 0)}</Text>
 								</Text>
 							</Box>
 						</VStack>

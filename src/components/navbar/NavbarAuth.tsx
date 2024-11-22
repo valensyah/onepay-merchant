@@ -283,7 +283,7 @@ export function NavbarAuth(props: NavbarAuthProps) {
                   return <>
                     <Flex direction={'column'} borderBottom={'1px solid #DBD7D7;'} pb={'0.8em'} py={'0.1em'} cursor={'pointer'} m={0} p={3} bg={value.read ? '' : '#FFE3D8'} onClick={() => {
                       updateNotification(value.id)
-                    }}>
+                    }} key={value.id}>
                       <Text color={'#A6A0A0'}>{moment(value.created_at).format('YYYY-MM-DD')}</Text>
                       <Text color={'#3D3838'} fontWeight={'600'} fontSize={'1em'}>{temp.header}</Text>
                       <Text color={'#666060'}>{temp.body}</Text>

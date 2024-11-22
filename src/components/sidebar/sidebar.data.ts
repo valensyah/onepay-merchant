@@ -49,7 +49,7 @@ export const NEW_SIDEBAR_DATA: MainSidebarGroup[] = [{
   },
   {
     label: "Withdrawal",
-    href: "/main/withdrawal",
+    href: "/main/withdraw",
     logo: "/icons/icon-send.svg",
     logoActive: "/icons/icon-red-send.svg",
     role: [LegalEntityPICDataType.FINANCE, "ADMIN"],

@@ -29,6 +29,9 @@ export function ItemSidebar(props: ItemSidebarProps) {
   } else if (props.data.mode == props.merchant.type) {
     show = true;
   }
+  if (props.data.label === 'Withdrawal' && props.merchant.type === 'SANDBOX') {
+    show = false;
+  }
   if (show) {
     if (!props.merchant.list_user) {
       return (

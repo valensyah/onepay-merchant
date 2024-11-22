@@ -61,7 +61,7 @@ const WithdrawStatus = ({ description, status, detailAccount }: WithdrawStatusPr
                       Bank Name
                     </Text>
                     <Text color="gray.600">
-                      {detailAccount?.bankName}
+                      {detailAccount?.bank_name}
                     </Text>
                   </Box>
 
@@ -70,7 +70,7 @@ const WithdrawStatus = ({ description, status, detailAccount }: WithdrawStatusPr
                       Account Number
                     </Text>
                     <Text color="gray.600">
-                      {detailAccount?.accountNumber}
+                      {detailAccount?.account_number}
                     </Text>
                   </Box>
                 </VStack>
@@ -111,7 +111,7 @@ const WithdrawStatus = ({ description, status, detailAccount }: WithdrawStatusPr
             p={'16px 24px'}
             w={'223px'}
             h={'48px'}
-            onClick={() => window.location.href = '/main/withdrawal'}
+            onClick={() => window.location.href = '/main/withdraw'}
           >
             Back
           </AButton>

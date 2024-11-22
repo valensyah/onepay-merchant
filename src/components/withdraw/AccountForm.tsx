@@ -1,18 +1,18 @@
-import { Flex, Text, useToast } from '@chakra-ui/react';
+import { Flex, Text, useToast, Image } from '@chakra-ui/react';
 import { AButton } from '../button/AButton';
 import { XInputNumber } from '../form/input/XInputNumber';
 import { XForm } from '../form/XForm';
 import { currencyFormatter } from '../input-number';
-import { WithdrawalRequestData } from './interface';
 import { Merchant } from 'data-design/src/entity/Merchant.entity';
 import { useCallback, useEffect, useState } from 'react';
 import axios from 'axios';
 import { defaultErrorToastProps } from '@/util';
-import { GeneralConstant, GeneralConstantType } from 'data-design/src/entity/GeneralConstant.entity';
+import { PaymentResourceDisbursement } from 'data-design/src/entity/PaymentResourceDisbursement.entity';
+import { WithdrawInqeuryRequestData } from './interface';
 
 interface AccountFormProps {
 	setFormData: (data: any) => void
-	initialFormData: WithdrawalRequestData,
+	initialFormData: WithdrawInqeuryRequestData,
 	merchant: Partial<Merchant>,
 	balance: number,
 	onCheckAccount: () => void,
@@ -28,18 +28,16 @@ export default function AccountForm({
 	onHistoryInquery
 }: AccountFormProps) {
 	const [loadingButton, setLoadingButton] = useState<boolean>(false);
-	const [list_bank_name, setListBankName] = useState<GeneralConstant[]>([]);
+	const [list_bank_name, setListBankName] = useState<PaymentResourceDisbursement[]>([]);
 	const [account_type, setAccountType] = useState<'merchant' | 'other'>('merchant');
 	const toast = useToast();
 
 
 	const getListBank = useCallback(async () => {
 		try {
-			const response = await axios.get('/constant', {
-				params: { type: GeneralConstantType.BANK_NAME },
-			})
-			console.log(response.data)
-			setListBankName(response.data || []);
+			const response = await axios.get('/finance/transfer-list-bank')
+			const listBank = response.data.data as PaymentResourceDisbursement[];
+			setListBankName(listBank);
 		} catch (err: any) {
 			toast({
 				description: err.response?.data?.toString() || 'Error fetching balance',
@@ -92,11 +90,20 @@ export default function AccountForm({
 				<AButton
 					variant={'outline'}
 					color={"#E70000"}
+					bg={'#FEF2F2'}
 					borderRadius={'58px'}
 					borderColor={'#E70000'}
 					onClick={() => onHistoryInquery()}
 				>
-					History Inquery
+					<Flex align={'center'} justify={'center'}>
+						<Image
+							my={'auto'}
+							mr={'20px'}
+							src="/icons/icon-inquiry-history.svg"
+							width={'22px'}
+						/>
+						<Text>Inquiry History</Text>
+					</Flex>
 				</AButton>
 			</Flex>
 
@@ -114,10 +121,10 @@ export default function AccountForm({
 							placeholder: 'Bank Name',
 							label: 'Bank',
 							required: true,
-							value: initialFormData.bank_name,
+							value: initialFormData.bank_code,
 							disabled: account_type === 'merchant',
-							onChange(bank_name: string) {
-								setFormData({ ...initialFormData, bank_name });
+							onChange(bank_code: string) {
+								setFormData({ ...initialFormData, bank_code });
 							},
 						},
 						{
@@ -141,17 +148,17 @@ export default function AccountForm({
 					forms={[
 						{
 							type: 'dropdown',
-							key: 'bank_name',
+							key: 'bank_code',
 							placeholder: 'Bank Name',
 							label: 'Bank',
 							required: true,
-							value: initialFormData.bank_name,
-							onChange(bank_name: string) {
-								setFormData({ ...initialFormData, bank_name });
+							value: initialFormData.bank_code,
+							onChange(bank_code: string) {
+								setFormData({ ...initialFormData, bank_code });
 							},
 							options: list_bank_name.map((bank) => ({
-								label: bank.label,
-								value: bank.label,
+								label: bank.assign_payment_method.channel.name,
+								value: bank.assign_payment_method.channel.channel_code,
 							})),
 						},
 						{

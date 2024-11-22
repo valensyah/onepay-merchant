@@ -11,10 +11,12 @@ import { useState } from 'react'
 import { AButton } from '../button/AButton'
 
 interface OtpVerificationProps {
-  onVerify: (otp: string) => void
+  onVerify: (otp: string) => void,
+  handleResend: () => void,
+  otpInvalid: boolean
 }
 
-const OtpVerification = ({ onVerify }: OtpVerificationProps) => {
+const OtpVerification = ({ onVerify, otpInvalid, handleResend }: OtpVerificationProps) => {
   const [otp, setOtp] = useState('')
 
   const handleComplete = (value: string) => {
@@ -53,9 +55,15 @@ const OtpVerification = ({ onVerify }: OtpVerificationProps) => {
             </PinInput>
           </HStack>
 
+          {otpInvalid && (
+            <Text color="red.500" fontSize="sm">
+              *OTP is invalid
+            </Text>
+          )}
+
           <Text fontSize="sm">
             Didn't receive an email?{' '}
-            <Link color="red.500" onClick={() => console.log('Resend OTP')}>
+            <Link color="red.500" onClick={() => handleResend()}>
               Resend
             </Link>
           </Text>

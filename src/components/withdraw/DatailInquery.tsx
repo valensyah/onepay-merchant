@@ -18,7 +18,7 @@ export default function DatailInquery({ data, onClose }: DatailInqueryProps) {
       <Box p={6}>
         <Grid templateColumns="1fr 1fr" gap={8}>
           {/* Payment Detail Section */}
-          <Box borderRadius="lg" p={6}  bg="white">
+          <Box borderRadius="lg" p={6}  bg="white" boxShadow={'md'}>
             <Text fontSize="xl" fontWeight="bold" mb={4}>
               Payment Detail
             </Text>
@@ -73,7 +73,7 @@ export default function DatailInquery({ data, onClose }: DatailInqueryProps) {
           </Box>
 
           {/* Information Detail Section */}
-          <Box borderRadius="lg" p={6} bg="white">
+          <Box borderRadius="lg" p={6} boxShadow={'md'} bg="white">
             <Text fontSize="xl" fontWeight="bold" mb={4}>
               Information Detail
             </Text>
