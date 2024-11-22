@@ -50,7 +50,16 @@ export function XForm(props: XFormProps) {
                         <XInputReconfirmPassword {...form} />
                       );
                       case 'dropdown': return (
-                        <XInputSelect {...form} />
+                        <XInputSelect {...form} chakraStyles={
+                          {
+                            control(x) {
+                              return {
+                                ...x,
+                                py: "8px",
+                              }
+                            }
+                          }
+                        } />
                       );
                       case 'switch': return (
                         <XInputSwitch {...form} />

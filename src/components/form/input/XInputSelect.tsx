@@ -1,8 +1,10 @@
-import { Select, SingleValue } from "chakra-react-select";
+import { ChakraStylesConfig, GroupBase, Select, SingleValue } from "chakra-react-select";
 import { OptionData, XFormItem, XFormItemDropdown } from "../interface";
 import { XFormLabel } from "../XFormLabel";
 
-interface XInputSelectProps extends XFormItemDropdown {}
+interface XInputSelectProps extends XFormItemDropdown {
+  chakraStyles?: ChakraStylesConfig<OptionData, false, GroupBase<OptionData>> | undefined
+}
 
 export function XInputSelect(props: XInputSelectProps) {
   const list_option = props.options ?? [];
@@ -13,13 +15,13 @@ export function XInputSelect(props: XInputSelectProps) {
       required={props.required}
       error={props.error}>
       <Select<OptionData>
-        useBasicStyles
+        useBasicStyles  
         focusBorderColor="red"
         selectedOptionColorScheme="red"
         value={!props.value ? null : list_option.find((o: OptionData) => o.value == props.value)}
         onChange={(option: SingleValue<OptionData>) => props.onChange && props.onChange(option?.value)}
         placeholder={props.placeholder}
-        chakraStyles={{
+        chakraStyles={props.chakraStyles ?? {
           control(x) {
             return {
               ...x,

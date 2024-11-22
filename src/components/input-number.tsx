@@ -37,7 +37,6 @@ export function InputNumber(props: InputNumberProps) {
       value={props.value ?? ''}
       max={props.max}
       min={props.min}
-      border={`solid 1.8px ${props.error ? 'red !important' : '#C7C9D9'}`}
       fontSize={'.9em'}
       format={props.formatter?.format ?? (props.currency ? currencyFormatter.format as any : numberFormatter.format)}
       onChange={value => props.onChange && props.onChange(value)}
@@ -46,7 +45,8 @@ export function InputNumber(props: InputNumberProps) {
       <NumberInputField 
         py={'25px'}
         onKeyDown={props.onKeyDown}
-        disabled={props.disabled} 
+        disabled={props.disabled}
+        border={`solid 1.8px ${props.error ? 'red !important' : '#C7C9D9'}`}
         placeholder={props.placeholder} />
       { !props.disabled && <NumberInputStepper>
         <NumberIncrementStepper />

@@ -5,7 +5,6 @@ import { Merchant } from "data-design/src/entity/Merchant.entity";
 import { PaymentResourceAccess } from "data-design/src/entity/PaymentResourceAccess.entity";
 import { MerchantUser } from "data-design/src/entity/MerchantUser.entity";
 import { useEffect, useState } from "react";
-import { MasterChannel } from "data-design/src/entity/MasterChannel.entity";
 
 export interface MainSidebarGroup {
   title: string

@@ -60,7 +60,7 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
 
     return (
         <Flex
-            // align={'center'}
+            align={'center'}
             gap={'12px'}>
             {
                 props.enabledDropdownFilter ? (
@@ -115,13 +115,15 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
             }
             {
               props.enabledStatusFilter && (
-                <XForm forms={[{
-                  key: 'status',
-                  type: 'dropdown',
-                  options: option_status,
-                  value: props.status,
-                  onChange: props.onStatusChange ? props.onStatusChange : undefined,
-                }]} />
+                <XInputSelect
+                  type={"dropdown"}
+                  key={"status"}
+                  value={props.status}
+                  onChange={props.onStatusChange}
+                  placeholder={'All Status'}
+                  style={{ width: '250px' }}
+                  options={option_status}
+                />
               )
             }
         </Flex>
