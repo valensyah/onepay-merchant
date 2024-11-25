@@ -81,6 +81,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
   }, [toast]);
 
   const handleInquery = async () => {
+    console.log('handleInquery', formData);
     if (!formData.bank_code || !formData.account_number) {
       toast({
         description: 'Please fill bank code and account number',
