@@ -27,14 +27,25 @@ import {
   OnboardingType,
 } from 'data-design/src/entity/OnboardingTempData.entity';
 import { defaultErrorToastProps, defaultSuccessToastProps } from '@/util';
+import { AssignPaymentMethod, Type } from 'data-design/src/entity/AssignPaymentMethod.entity';
 
-function convertToOptions(list_constant: GeneralConstant[]): OptionData[] {
+function convertToOptionsx(list_constant: GeneralConstant[]): OptionData[] {
   return list_constant.map((gc: GeneralConstant) => ({
     label: gc.label,
     value: gc.id,
   }));
 }
 
+function convertToOptions(apm: AssignPaymentMethod[]): OptionData[] {
+  if (!Array.isArray(apm)) {
+    console.error('convertToOptions: Expected an array but got:', apm);
+    return [];
+  }
+  return apm.map((item: AssignPaymentMethod) => ({
+    label: item.channel.name,
+    value: item.channel.id, // Use `channel.id` as the dropdown value
+  }));
+}
 export interface DataProvinsi {
   id: number;
   value: string;
@@ -238,7 +249,7 @@ export default function OnboardingPage() {
   const [list_city, setListCity] = useState<DataKotaKab[]>([]);
   const [list_district, setListDistrict] = useState<DataKecamatan[]>([]);
   const [list_subdistrict, setListSubdistrict] = useState<DataKelurahan[]>([]);
-  const [list_bank_name, setListBankName] = useState<GeneralConstant[]>([]);
+  const [list_bank_name, setListBankName] = useState<AssignPaymentMethod[]>([]);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [loading_akta_pendirian, setLoadingAktaPendirian] =
@@ -332,13 +343,20 @@ export default function OnboardingPage() {
         switchMode();
       }
       setTemp_merchant(temp_merchant);
+      // setListBankName(
+      //   (
+      //     await axios.get('/constant', {
+      //       params: { type: GeneralConstantType.BANK_NAME },
+      //     })
+      //   ).data,
+      // );
       setListBankName(
-        (
-          await axios.get('/constant', {
-            params: { type: GeneralConstantType.BANK_NAME },
-          })
-        ).data,
-      );
+      (
+        await axios.get('/assign-payment-method', {
+          params: { type: Type.WITHDRAW },
+        })
+      ).data.data,
+      )
       setListProvince((await axios.get('/address/province')).data);
       setListEntityDetail(
         (
@@ -436,8 +454,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: GeneralConstant) =>
-                  p.label == temp_merchant.list_bank_account[0].bank_name,
+                (p: AssignPaymentMethod) =>
+                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
           company: {
@@ -449,8 +467,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: GeneralConstant) =>
-                  p.label == temp_merchant.list_bank_account[0].bank_name,
+                (p: AssignPaymentMethod) =>
+                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
         });
@@ -554,8 +572,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: GeneralConstant) =>
-                  p.label == temp_merchant.list_bank_account[0].bank_name,
+                (p: AssignPaymentMethod) =>
+                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
           personal: {
@@ -567,8 +585,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: GeneralConstant) =>
-                  p.label == temp_merchant.list_bank_account[0].bank_name,
+                (p: AssignPaymentMethod) =>
+                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
         });
@@ -627,8 +645,8 @@ export default function OnboardingPage() {
                 bank_name_id:
                   '' +
                   list_bank_name.find(
-                    (p: GeneralConstant) =>
-                      p.label == onboarding_temp_data.bank_name,
+                    (p: AssignPaymentMethod) =>
+                      p.channel.name == onboarding_temp_data.bank_name,
                   )?.id!,
               },
               company: {
@@ -639,8 +657,8 @@ export default function OnboardingPage() {
                 bank_name_id:
                   '' +
                   list_bank_name.find(
-                    (p: GeneralConstant) =>
-                      p.label == onboarding_temp_data.bank_name_id,
+                    (p: AssignPaymentMethod) =>
+                      p.channel.name == onboarding_temp_data.bank_name_id,
                   )?.id!,
               },
             });
@@ -1555,7 +1573,7 @@ export default function OnboardingPage() {
                     placeholder: 'Please choose your entity Type',
                     type: 'dropdown',
                     hide: type === BusinessType.PERSONAL,
-                    options: convertToOptions(list_entity_detail),
+                    options: convertToOptionsx(list_entity_detail),
                     value: data.company.entity_detail_id,
                     onChange(entity_detail_id: any) {
                       setData({
@@ -1665,7 +1683,7 @@ export default function OnboardingPage() {
                           placeholder: 'Select one',
                           required: true,
                           type: 'dropdown',
-                          options: convertToOptions(list_business_line),
+                          options: convertToOptionsx(list_business_line),
                           value: data.company.business_line_id,
                           onChange(business_line_id: any) {
                             setData({
@@ -1685,7 +1703,7 @@ export default function OnboardingPage() {
                             'How many employees are there in your company?',
                           required: true,
                           type: 'radio-tick',
-                          options: convertToOptions(list_number_of_employees),
+                          options: convertToOptionsx(list_number_of_employees),
                           value: data.company.number_of_employees_id,
                           onChange(number_of_employees_id: any) {
                             setData({
@@ -1710,7 +1728,7 @@ export default function OnboardingPage() {
                             'What is your avarage transaction size per Month?',
                           required: true,
                           type: 'radio-tick',
-                          options: convertToOptions(
+                          options: convertToOptionsx(
                             list_transaction_size_monthly.slice(0, 2),
                           ),
                           value: data.company.transaction_size_monthly_id,
@@ -1729,7 +1747,7 @@ export default function OnboardingPage() {
                           error: errors['transaction_size_monthly_id'],
                           type: 'radio-tick',
                           continue: true,
-                          options: convertToOptions(
+                          options: convertToOptionsx(
                             list_transaction_size_monthly.slice(2, 4),
                           ),
                           value: data.company.transaction_size_monthly_id,
@@ -1767,7 +1785,7 @@ export default function OnboardingPage() {
                           placeholder: 'Select one',
                           required: true,
                           type: 'dropdown',
-                          options: convertToOptions(list_pic_role),
+                          options: convertToOptionsx(list_pic_role),
                           value: data.company.pic_role_id,
                           onChange(pic_role_id: any) {
                             setData({
@@ -2030,7 +2048,7 @@ export default function OnboardingPage() {
                           placeholder: 'Select one',
                           required: true,
                           type: 'dropdown',
-                          options: convertToOptions(list_business_line),
+                          options: convertToOptionsx(list_business_line),
                           value: data.personal.business_line_id,
                           onChange(business_line_id: any) {
                             setData({
@@ -2050,7 +2068,7 @@ export default function OnboardingPage() {
                             'How many employees are there in your company?',
                           required: true,
                           type: 'radio-tick',
-                          options: convertToOptions(list_number_of_employees),
+                          options: convertToOptionsx(list_number_of_employees),
                           value: data.personal.number_of_employees_id,
                           onChange(number_of_employees_id: any) {
                             setData({
@@ -2075,7 +2093,7 @@ export default function OnboardingPage() {
                             'What is your avarage transaction size per Month?',
                           required: true,
                           type: 'radio-tick',
-                          options: convertToOptions(
+                          options: convertToOptionsx(
                             list_transaction_size_monthly.slice(0, 2),
                           ),
                           value: data.personal.transaction_size_monthly_id,
@@ -2094,7 +2112,7 @@ export default function OnboardingPage() {
                           error: errors['transaction_size_monthly_id'],
                           type: 'radio-tick',
                           continue: true,
-                          options: convertToOptions(
+                          options: convertToOptionsx(
                             list_transaction_size_monthly.slice(2, 4),
                           ),
                           value: data.personal.transaction_size_monthly_id,
@@ -2132,7 +2150,7 @@ export default function OnboardingPage() {
                           placeholder: 'Select one',
                           required: true,
                           type: 'dropdown',
-                          options: convertToOptions(list_pic_role),
+                          options: convertToOptionsx(list_pic_role),
                           value: data.personal.pic_role_id,
                           onChange(pic_role_id: any) {
                             setData({
@@ -3106,21 +3124,22 @@ export default function OnboardingPage() {
                       options: convertToOptions(list_bank_name),
                       value: data.personal.bank_name_id,
                       onChange(bank_name_id: any) {
-                        const bank_name = list_bank_name.find(
-                          (p: GeneralConstant) => p.id == bank_name_id,
-                        )?.label;
-                        setData({
-                          personal: {
-                            ...data.personal,
-                            bank_name_id,
-                            bank_name,
-                          },
-                          company: {
-                            ...data.company,
-                            bank_name_id,
-                            bank_name,
-                          },
-                        });
+                        const selectedBank = list_bank_name.find(
+                          (p: AssignPaymentMethod) => p.channel.id === bank_name_id, // Match by channel.id
+                        );
+                    
+                        if (selectedBank) {
+                          setData({
+                            personal: {
+                              ...data.personal,
+                              bank_name_id: selectedBank.channel.id.toString(), // Save the selected `channel.id`
+                            },
+                            company: {
+                              ...data.company,
+                              bank_name_id: selectedBank.channel.id.toString(), // Mirror in company data
+                            },
+                          });
+                        }
                       },
                     },
                     {
