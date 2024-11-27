@@ -74,12 +74,12 @@ const bankCodeMap: { [key: string]: string } = {
 	'mandiri syariah': '451',
 	'bank bjb syariah': '',
 	'bjb syariah': ''
-  };
-  
-  function getBankCodeByName(bankName: string): string {
+};
+
+function getBankCodeByName(bankName: string): string {
 	const normalizedBankName = bankName.trim().toLowerCase();
 	return bankCodeMap[normalizedBankName] || '';
-  }
+}
 
 interface bankAccount {
 	bank_name: string
@@ -96,7 +96,7 @@ export default function AccountForm({
 }: AccountFormProps) {
 	const [loadingButton, setLoadingButton] = useState<boolean>(false);
 	const [list_bank_name, setListBankName] = useState<PaymentResourceDisbursement[]>([]);
-	const [bankAccount, setBankAccount] = useState<bankAccount>({ bank_name: '', bank_account_number: ''});
+	const [bankAccount, setBankAccount] = useState<bankAccount>({ bank_name: '', bank_account_number: '' });
 	const [account_type, setAccountType] = useState<'merchant' | 'other'>('merchant');
 	const toast = useToast();
 
@@ -116,22 +116,22 @@ export default function AccountForm({
 
 
 	const getbankAccount = useCallback(async () => {
-		try{
-		  const response = await axios.get('/profile/bank');
-		  console.log('bank account', response.data.list_bank_account[0]);
-		  const bankAccount = response.data.list_bank_account[0];
-		  console.log('bank name : ', bankAccount.bank_name);
-		  setBankAccount({
-			bank_name: bankAccount.bank_name,
-			bank_account_number: bankAccount.bank_account_number,
-		  });
-		}catch(err: any){
+		try {
+			const response = await axios.get('/profile/bank');
+			console.log('bank account', response.data.list_bank_account[0]);
+			const bankAccount = response.data.list_bank_account[0];
+			console.log('bank name : ', bankAccount.bank_name);
+			setBankAccount({
+				bank_name: bankAccount.bank_name,
+				bank_account_number: bankAccount.bank_account_number,
+			});
+		} catch (err: any) {
 			toast({
-			  description: err.response?.data?.toString() || 'Error fetching detail account bank',
-			  ...defaultErrorToastProps
+				description: err.response?.data?.toString() || 'Error fetching detail account bank',
+				...defaultErrorToastProps
 			});
 		}
-	  }, [toast]);
+	}, [toast]);
 
 	const changeAccountType = (type: 'merchant' | 'other') => {
 		setAccountType(type);
@@ -148,7 +148,7 @@ export default function AccountForm({
 			}));
 		}
 	}, [bankAccount, account_type, setFormData]);
-	
+
 	useEffect(() => {
 		getListBank();
 		getbankAccount();
@@ -219,96 +219,96 @@ export default function AccountForm({
 					{merchant.name || 'Merchant Name'}
 				</Text>
 
-			{account_type === 'merchant' && (
-				<XForm
-					direction='row'
-					forms={[
-						{
-							type: 'text',
-							key: 'bank_code',
-							placeholder: 'Bank Name',
-							label: 'Bank',
-							required: true,
-							value: bankAccount.bank_name,
-							disabled: true,
-						},
-						{
-							type: 'text',
-							key: 'account_number',
-							placeholder: 'Account Number',
-							label: 'Account Number',
-							required: true,
-							value: bankAccount.bank_account_number,
-							disabled: true,
-						},
-					]}
-				/>
-			)}
-			{account_type === 'other' && (
-				<XForm
-					direction='row'
-					forms={[
-						{
-							type: 'dropdown',
-							key: 'bank_code',
-							placeholder: 'Bank Name',
-							label: 'Bank',
-							required: true,
-							value: initialFormData.bank_code,
-							onChange(bank_code: string) {
-								setFormData({ ...initialFormData, bank_code });
+				{account_type === 'merchant' && (
+					<XForm
+						direction='row'
+						forms={[
+							{
+								type: 'text',
+								key: 'bank_code',
+								placeholder: 'Bank Name',
+								label: 'Bank',
+								required: true,
+								value: bankAccount.bank_name,
+								disabled: true,
 							},
-							options: list_bank_name.map((bank) => ({
-								label: bank.assign_payment_method.channel.name,
-								value: bank.assign_payment_method.channel.channel_code,
-							})),
-						},
-						{
-							type: 'text',
-							key: 'account_number',
-							placeholder: 'Account Number',
-							label: 'Account Number',
-							required: true,
-							value: initialFormData.account_number,
-							onChange(account_number: string) {
-								setFormData({ ...initialFormData, account_number });
+							{
+								type: 'text',
+								key: 'account_number',
+								placeholder: 'Account Number',
+								label: 'Account Number',
+								required: true,
+								value: bankAccount.bank_account_number,
+								disabled: true,
 							},
-						},
-					]}
-				/>
-			)}
-			<Flex direction={'column'}>
-				<XInputNumber
-					label={'Amount'}
-					value={initialFormData.amount}
-					onChange={(amount: number) => setFormData({ ...initialFormData, amount })}
-					hint={'Minimum withdrawal amount is 100,000'}
-					key='amount'
-					placeholder='Type amount...'
-					type='number'
-					required
-				/>
-				<Text color={'#6E7191'} fontSize={'12px'} fontWeight={400}>
-					Current balance: <Text as={'span'} color={'#E70000'} fontSize={'12px'} fontWeight={600}>{currencyFormatter.format(balance)}</Text>
-				</Text>
-			</Flex>
+						]}
+					/>
+				)}
+				{account_type === 'other' && (
+					<XForm
+						direction='row'
+						forms={[
+							{
+								type: 'dropdown',
+								key: 'bank_code',
+								placeholder: 'Bank Name',
+								label: 'Bank',
+								required: true,
+								value: initialFormData.bank_code,
+								onChange(bank_code: string) {
+									setFormData({ ...initialFormData, bank_code });
+								},
+								options: list_bank_name.map((bank) => ({
+									label: bank.assign_payment_method.channel.name,
+									value: bank.assign_payment_method.channel.channel_code,
+								})),
+							},
+							{
+								type: 'text',
+								key: 'account_number',
+								placeholder: 'Account Number',
+								label: 'Account Number',
+								required: true,
+								value: initialFormData.account_number,
+								onChange(account_number: string) {
+									setFormData({ ...initialFormData, account_number });
+								},
+							},
+						]}
+					/>
+				)}
+				<Flex direction={'column'}>
+					<XInputNumber
+						label={'Amount'}
+						value={initialFormData.amount}
+						onChange={(amount: number) => setFormData({ ...initialFormData, amount })}
+						hint={'Minimum withdrawal amount is 100,000'}
+						key='amount'
+						placeholder='Type amount...'
+						type='number'
+						required
+					/>
+					<Text color={'#6E7191'} fontSize={'12px'} fontWeight={400}>
+						Current balance: <Text as={'span'} color={'#E70000'} fontSize={'12px'} fontWeight={600}>{currencyFormatter.format(balance)}</Text>
+					</Text>
+				</Flex>
 
-			<Flex direction={'row'}>
-				<AButton
-					onClick={onCheckAccount}
-					isLoading={loadingButton}
-					borderRadius={'58px'}
-					disabled={loadingButton || !initialFormData.bank_code || !initialFormData.account_number || !initialFormData.amount}
-					variant={'primary'}
-					fontSize={'17px'}
-					p={'16px 24px'}
-					w={'256px'}
-					h={'48px'}
-				>
-					Check account
-				</AButton>
+				<Flex direction={'row'}>
+					<AButton
+						onClick={onCheckAccount}
+						isLoading={loadingButton}
+						borderRadius={'58px'}
+						disabled={loadingButton || !initialFormData.bank_code || !initialFormData.account_number || !initialFormData.amount}
+						variant={'primary'}
+						fontSize={'17px'}
+						p={'16px 24px'}
+						w={'256px'}
+						h={'48px'}
+					>
+						Check account
+					</AButton>
+				</Flex>
 			</Flex>
 		</Flex>
-	</Flex>
 	)
 }
