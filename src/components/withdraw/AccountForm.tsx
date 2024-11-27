@@ -160,7 +160,7 @@ export default function AccountForm({
 			bg={'#FFF'}
 			p={'20px 40px'}
 			direction={'column'}
-			gap={'18px'}
+			gap={'40px'}
 			w={'100%'}
 		>
 			<Flex dir='column' justify={'space-between'}>
@@ -176,6 +176,7 @@ export default function AccountForm({
 						pr={account_type === 'merchant' ? '22px' : '0px'}
 						transition={'border-radius .3s'}
 						fontSize={'14px'}
+						_hover={{ backgroundColor: '#FFF' }}
 					>
 						Merchant Account
 					</AButton>
@@ -187,6 +188,7 @@ export default function AccountForm({
 						borderRadius={'58px'}
 						fontSize={'14px'}
 						transition={'border-radius .3s'}
+						_hover={{ backgroundColor: '#FFF' }}
 					>
 						Other Account
 					</AButton>
@@ -196,6 +198,7 @@ export default function AccountForm({
 					color={"#E70000"}
 					bg={'#FEF2F2'}
 					borderRadius={'58px'}
+					hidden={true} // Hide this button for now
 					borderColor={'#E70000'}
 					onClick={() => onHistoryInquery()}
 				>
@@ -211,9 +214,10 @@ export default function AccountForm({
 				</AButton>
 			</Flex>
 
-			<Text color={'#E70000'} fontSize={'1.2em'} fontWeight={700}>
-				{merchant.name || 'Merchant Name'}
-			</Text>
+			<Flex direction={'column'} gap={'20px'}>
+				<Text color={'#E70000'} fontSize={'1.2em'} fontWeight={700}>
+					{merchant.name || 'Merchant Name'}
+				</Text>
 
 			{account_type === 'merchant' && (
 				<XForm
@@ -305,5 +309,6 @@ export default function AccountForm({
 				</AButton>
 			</Flex>
 		</Flex>
+	</Flex>
 	)
 }

@@ -9,7 +9,6 @@ import AccountForm from '@/components/withdraw/AccountForm';
 import DetailAccount from '@/components/withdraw/DetailAccount';
 import OtpVerification from '@/components/withdraw/OtpVerification';
 import WithdrawStatus from '@/components/withdraw/WithdrawStatus';
-import DatailInquery from '@/components/withdraw/DatailInquery';
 import { AuthActionType } from 'data-design/src/entity/MerchantUserAuth.entity';
 import { useRouter } from 'next/router';
 
@@ -42,24 +41,6 @@ export default function Withdraw(props: WithMerchantPageProps) {
   });
 
   const [balance, setBalance] = useState<number>(0);
-
-  const getMerchantBankAccount = useCallback(async () => {
-    try {
-      const response = await axios.get('/bank-account');
-      // const firstBankAccount = response.data[0];
-      // setMerchantBankAccount(firstBankAccount);
-      // setFormData({
-      //   ...formData,
-      //   bank_name: firstBankAccount?.bank_code || '',
-      //   account_number: firstBankAccount?.bank_account_number || '',
-      // });
-    } catch (err: any) {
-      toast({
-        description: err.response?.data?.toString() || 'Error fetching balance',
-        ...defaultErrorToastProps,
-      });
-    }
-  }, []);
 
   const getBalance = useCallback(async () => {
     try {
@@ -106,27 +87,37 @@ export default function Withdraw(props: WithMerchantPageProps) {
       setInquiryResponse(dataInquery);
       setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
     } catch (err: any) {
-      if (err.response?.data) {
-        let error_messages = err.response.data.errors.map((err: any) => err.errors.map((e: any) => e).join('\n')).join('\n');
-        toast({
-          description: error_messages,
-          ...defaultErrorToastProps
-        });
+      const error_data = err.response?.data;
+      if (error_data) {
+        if (error_data.status == "400") {
+          let error_messages = error_data.errors ? error_data.errors.map((err: any) => err.errors.map((e: any) => e).join('\n')).join('\n') : "Oops, something went wrong";
+          toast({
+            ...defaultErrorToastProps,
+            title: error_data.message,
+            description: error_messages,
+          });
+        }
+        else {
+          toast({
+            description: error_data.message || 'Error inquiring',
+            ...defaultErrorToastProps
+          });
+        }
       }
     }
   }
 
   const handleContinueTransfer = async () => {
-      setTransferForm({
-        ...transferForm,
-        bank_code: formData.bank_code,
-        account_number: inquiryResponse?.account_number || '',
-        amount: Number(inquiryResponse?.amount || 0),
-        token: inquiryResponse?.token || '',
-        otp_token: inquiryResponse?.auth_token || '',
-        merchant_reff: `${inquiryResponse?.reff}` || '',
-      });
-      setCurrentStep(WithdrawStep.OTP_VERIFICATION);
+    setTransferForm({
+      ...transferForm,
+      bank_code: formData.bank_code,
+      account_number: inquiryResponse?.account_number || '',
+      amount: Number(inquiryResponse?.amount || 0),
+      token: inquiryResponse?.token || '',
+      otp_token: inquiryResponse?.auth_token || '',
+      merchant_reff: `${inquiryResponse?.reff}` || '',
+    });
+    setCurrentStep(WithdrawStep.OTP_VERIFICATION);
   }
 
   const handleResendOtp = async () => {
@@ -180,7 +171,6 @@ export default function Withdraw(props: WithMerchantPageProps) {
 
   useEffect(() => {
     getBalance();
-    getMerchantBankAccount();
   }, []);
 
 
