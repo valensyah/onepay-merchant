@@ -25,7 +25,8 @@ export function XInputSelect(props: XInputSelectProps) {
           control(x) {
             return {
               ...x,
-              border: `solid 1.8px ${props.error ? 'red !important' : '#C7C9D9'}`
+              border: `solid 1.8px`,
+              borderColor: props.error ? 'red' : '#C7C9D9',
             }
           }
         }}
