@@ -352,8 +352,11 @@ export default function OnboardingPage() {
       // );
       setListBankName(
       (
-        await axios.get('/assign-payment-method', {
-          params: { type: Type.WITHDRAW },
+        await axios.get('/multi-biller/channel', {
+          params: { 
+            type: Type.WITHDRAW
+            
+           },
         })
       ).data.data,
       )
