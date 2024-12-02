@@ -38,7 +38,7 @@
      stroke-linecap="round"
      stroke-linejoin="round"
      id="path1"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
   <path
      fill-rule="evenodd"
      clip-rule="evenodd"
@@ -47,5 +47,5 @@
      stroke-linecap="round"
      stroke-linejoin="round"
      id="path2"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
 </svg>

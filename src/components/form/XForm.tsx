@@ -56,6 +56,8 @@ export function XForm(props: XFormProps) {
                               return {
                                 ...x,
                                 py: "8px",
+                                border: `solid 1.8px`,
+                                borderColor: form.error ? 'red' : '#C7C9D9',
                               }
                             }
                           }

@@ -315,7 +315,7 @@ export function TransferHistoryTable() {
             onClick={downloadListTransfer}
             leftIcon={<Image src={'/icons/icon-export.svg'} />}
             color={'white'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}

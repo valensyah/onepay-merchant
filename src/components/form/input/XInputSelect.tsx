@@ -16,8 +16,8 @@ export function XInputSelect(props: XInputSelectProps) {
       error={props.error}>
       <Select<OptionData>
         useBasicStyles  
-        focusBorderColor="red"
-        selectedOptionColorScheme="red"
+        focusBorderColor="#2394E5"
+        selectedOptionColorScheme="blue"
         value={!props.value ? null : list_option.find((o: OptionData) => o.value == props.value)}
         onChange={(option: SingleValue<OptionData>) => props.onChange && props.onChange(option?.value)}
         placeholder={props.placeholder}
@@ -25,7 +25,8 @@ export function XInputSelect(props: XInputSelectProps) {
           control(x) {
             return {
               ...x,
-              border: `solid 1.8px ${props.error ? 'red !important' : '#C7C9D9'}`
+              border: `solid 1.8px`,
+              borderColor: props.error ? 'red' : '#C7C9D9',
             }
           }
         }}

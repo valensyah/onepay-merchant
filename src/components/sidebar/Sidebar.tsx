@@ -96,7 +96,7 @@ export function Sidebar(props: SidebarProps) {
                 opacity={.5} />}
               <Text
                 display={{ base: 'none', md: 'inherit' }}
-                color={'#D4DADB'}
+                color={'#2394E5'}
                 fontWeight={700}
                 p={'12px 28px'}
                 fontSize={'.9em'}>

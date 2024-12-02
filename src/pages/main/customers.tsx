@@ -314,7 +314,7 @@ export default function (props: WithMerchantPageProps) {
             }}
             color={'white'}
             borderRadius={'8px'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}

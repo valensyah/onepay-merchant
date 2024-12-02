@@ -239,7 +239,7 @@ export function NavbarAuth(props: NavbarAuthProps) {
                   return value.read === false
                 }).length! > 0 && <>
                     <Box as={'span'} color={'white'} position={'absolute'} top={'6px'} right={'-2px'}
-                      bgColor={'red'} borderRadius={'100%'} zIndex={9999} p={'1px'} width={'7px'} height={'7px'}>
+                      bgColor={'#2394E5'} borderRadius={'100%'} zIndex={9999} p={'1px'} width={'7px'} height={'7px'}>
                     </Box>
                   </>}
               </Flex>
@@ -263,7 +263,7 @@ export function NavbarAuth(props: NavbarAuthProps) {
                   <Text fontWeight={700} fontSize={'16px'}>
                     NOTIFICATION
                   </Text>
-                  <Text color={'#E70000'} cursor={'pointer'} fontSize={'14px'} onClick={() => {
+                  <Text color={'#ECF6FF'} cursor={'pointer'} fontSize={'14px'} onClick={() => {
                     notification?.map((value) => {
                       updateNotification(value.id);
                     })
