@@ -16,8 +16,8 @@ export function XInputSelect(props: XInputSelectProps) {
       error={props.error}>
       <Select<OptionData>
         useBasicStyles  
-        focusBorderColor="red"
-        selectedOptionColorScheme="red"
+        focusBorderColor="#2394E5"
+        selectedOptionColorScheme="blue"
         value={!props.value ? null : list_option.find((o: OptionData) => o.value == props.value)}
         onChange={(option: SingleValue<OptionData>) => props.onChange && props.onChange(option?.value)}
         placeholder={props.placeholder}

@@ -38,23 +38,23 @@
      stroke-linecap="round"
      stroke-linejoin="round"
      id="path1"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
   <path
      d="M3.66675 8H12.3334"
      stroke="#FCFCFC"
      stroke-linecap="round"
      id="path2"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
   <path
      d="M5.83325 11.7529L10.1666 4.24738"
      stroke="#FCFCFC"
      stroke-linecap="round"
      id="path3"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
   <path
      d="M5.83325 4.24707L10.1666 11.7526"
      stroke="#FCFCFC"
      stroke-linecap="round"
      id="path4"
-     style="stroke:#e70000;stroke-opacity:1" />
+     style="stroke:#2394E5;stroke-opacity:1" />
 </svg>
