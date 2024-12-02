@@ -28,13 +28,13 @@ export function TabGeneral(props: TabGeneralProps) {
               <Text
                 p={'16px 32px'}
                 fontSize={'.9em'}
-                color={is_active ? '#E70000' : '#14142B'}>
+                color={is_active ? '#2394E5' : '#14142B'}>
                 { item.label }
               </Text>
               <Box
                 w={'100%'}
                 h={'2px'}
-                bg={is_active ? '#E70000' : 'transparent'} />
+                bg={is_active ? '#2394E5' : 'transparent'} />
             </Flex>
           );
         })

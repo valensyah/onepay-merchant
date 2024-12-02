@@ -250,7 +250,7 @@ export default function (props: WithMerchantPageProps) {
                               fontSize={{ base: '14px', md: '20px' }}
                               fontWeight={700}
                               my={'auto'}
-                              textColor={'#E70000'}
+                              textColor={'#2394E5'}
                             >
                               {merchant_balance_transfer?.virtual_account}
                             </Text>
@@ -263,7 +263,7 @@ export default function (props: WithMerchantPageProps) {
                               fontSize={{ base: '14px', md: '20px' }}
                               fontWeight={700}
                               my={'auto'}
-                              textColor={'#E70000'}
+                              textColor={'#2394E5'}
                             >
                               Merchant Blocked
                             </Text>
