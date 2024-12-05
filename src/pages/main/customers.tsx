@@ -266,6 +266,17 @@ export default function (props: WithMerchantPageProps) {
     initCustomer();
   }, [initCustomer]);
 
+  useEffect(() => {
+    console.log('=====totalpage=====')
+    console.log(total_page, page)
+    if (page >= 1) {
+      console.log('test')
+      setPage(0)
+    }
+  }, [total_page])
+  console.log(list_customer)
+
+
   // const debouncedGetListCustomer = useCallback(
   //   debounce(() => {
   //     getListCustomer();
