@@ -28,6 +28,7 @@ import {
 } from 'data-design/src/entity/OnboardingTempData.entity';
 import { defaultErrorToastProps, defaultSuccessToastProps } from '@/util';
 import { AssignPaymentMethod, Type } from 'data-design/src/entity/AssignPaymentMethod.entity';
+import { MasterChannel } from 'data-design/src/entity/MasterChannel.entity';
 
 function convertToOptionsx(list_constant: GeneralConstant[]): OptionData[] {
   return list_constant.map((gc: GeneralConstant) => ({
@@ -36,14 +37,14 @@ function convertToOptionsx(list_constant: GeneralConstant[]): OptionData[] {
   }));
 }
 
-function convertToOptions(apm: AssignPaymentMethod[]): OptionData[] {
+function convertToOptions(apm: MasterChannel[]): OptionData[] {
   if (!Array.isArray(apm)) {
     console.error('convertToOptions: Expected an array but got:', apm);
     return [];
   }
-  return apm.map((item: AssignPaymentMethod) => ({
-    label: item.channel.name,
-    value: item.channel.id, // Use `channel.id` as the dropdown value
+  return apm.map((item: MasterChannel) => ({
+    label: item.name, 
+    value: item.id 
   }));
 }
 export interface DataProvinsi {
@@ -740,7 +741,7 @@ export default function OnboardingPage() {
       }
     } catch (err: any) {
       toast({
-        description: err.response.data.toString(),
+        description: err.response?.data.toString(),
         ...defaultErrorToastProps
       });
     } finally {

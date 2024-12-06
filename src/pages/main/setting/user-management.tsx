@@ -272,7 +272,7 @@ export default function (props: WithMerchantPageProps) {
             AddModal.onOpen();
           }}
           color={'white'}
-          bg={'#E70000'}
+          bg={'#2394E5'}
           _hover={{
             bg: '#AA0000',
           }}
@@ -628,7 +628,7 @@ export default function (props: WithMerchantPageProps) {
                 colorScheme="blue"
                 borderRadius={'8px'}
                 onClick={submit}
-                bg={'#E70000'}
+                bg={'#2394E5'}
                 _hover={{
                   bg: '#AA0000',
                 }}
@@ -824,7 +824,7 @@ export default function (props: WithMerchantPageProps) {
                 isLoading={loading}
                 colorScheme="blue"
                 borderRadius={'8px'}
-                bg={'#E70000'}
+                bg={'#2394E5'}
                 _hover={{
                   bg: '#AA0000',
                 }}

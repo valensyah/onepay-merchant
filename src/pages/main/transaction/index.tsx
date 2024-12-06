@@ -451,7 +451,7 @@ export default function (props: WithMerchantPageProps) {
             onClick={downloadListTransaction}
             leftIcon={<Image src={'/icons/icon-export.svg'} />}
             color={'white'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}
@@ -1341,7 +1341,7 @@ export default function (props: WithMerchantPageProps) {
             <Button
               onClick={modalResend.onClose}
               color={'white'}
-              bgColor={'#E70000'}
+              bgColor={'#2394E5'}
               mr={3}
             >
               Cancel
@@ -1349,8 +1349,8 @@ export default function (props: WithMerchantPageProps) {
             <Button
               isLoading={loading_resend_webhook}
               bgColor={'white'}
-              color={'#E70000'}
-              border={'solid 1px #E70000'}
+              color={'#2394E5'}
+              border={'solid 1px #2394E5'}
               onClick={() => {
                 resendWebhookTransaction(transaction);
               }}

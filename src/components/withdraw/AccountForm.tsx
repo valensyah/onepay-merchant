@@ -168,8 +168,8 @@ export default function AccountForm({
 					<AButton
 						onClick={() => changeAccountType('merchant')}
 						variant={'outline'}
-						borderColor={account_type === 'merchant' ? '#E70000' : '#FFF'}
-						color={account_type === 'merchant' ? '#E70000' : '#000'}
+						borderColor={account_type === 'merchant' ? '#2394E5' : '#FFF'}
+						color={account_type === 'merchant' ? '#2394E5' : '#000'}
 						borderRadius={account_type === 'merchant' ? '58px' : '0px'}
 						p={account_type === 'merchant' ? '18px' : '0px'}
 						pl={account_type === 'merchant' ? '20px' : '0px'}
@@ -183,8 +183,8 @@ export default function AccountForm({
 					<AButton
 						onClick={() => changeAccountType('other')}
 						variant={'outline'}
-						borderColor={account_type === 'other' ? '#E70000' : '#FFF'}
-						color={account_type === 'other' ? '#E70000' : '#000'}
+						borderColor={account_type === 'other' ? '#2394E5' : '#FFF'}
+						color={account_type === 'other' ? '#2394E5' : '#000'}
 						borderRadius={'58px'}
 						fontSize={'14px'}
 						transition={'border-radius .3s'}
@@ -195,11 +195,11 @@ export default function AccountForm({
 				</Flex>
 				<AButton
 					variant={'outline'}
-					color={"#E70000"}
+					color={"#2394E5"}
 					bg={'#FEF2F2'}
 					borderRadius={'58px'}
 					hidden={true} // Hide this button for now
-					borderColor={'#E70000'}
+					borderColor={'#2394E5'}
 					onClick={() => onHistoryInquery()}
 				>
 					<Flex align={'center'} justify={'center'}>
@@ -215,7 +215,7 @@ export default function AccountForm({
 			</Flex>
 
 			<Flex direction={'column'} gap={'20px'}>
-				<Text color={'#E70000'} fontSize={'1.2em'} fontWeight={700}>
+				<Text color={'#2394E5'} fontSize={'1.2em'} fontWeight={700}>
 					{merchant.name || 'Merchant Name'}
 				</Text>
 
@@ -289,7 +289,7 @@ export default function AccountForm({
 						required
 					/>
 					<Text color={'#6E7191'} fontSize={'12px'} fontWeight={400}>
-						Current balance: <Text as={'span'} color={'#E70000'} fontSize={'12px'} fontWeight={600}>{currencyFormatter.format(balance)}</Text>
+						Current balance: <Text as={'span'} color={'#2394E5'} fontSize={'12px'} fontWeight={600}>{currencyFormatter.format(balance)}</Text>
 					</Text>
 				</Flex>
 

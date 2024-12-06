@@ -266,6 +266,17 @@ export default function (props: WithMerchantPageProps) {
     initCustomer();
   }, [initCustomer]);
 
+  useEffect(() => {
+    console.log('=====totalpage=====')
+    console.log(total_page, page)
+    if (page >= 1) {
+      console.log('test')
+      setPage(0)
+    }
+  }, [total_page])
+  console.log(list_customer)
+
+
   // const debouncedGetListCustomer = useCallback(
   //   debounce(() => {
   //     getListCustomer();
@@ -314,7 +325,7 @@ export default function (props: WithMerchantPageProps) {
             }}
             color={'white'}
             borderRadius={'8px'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}
