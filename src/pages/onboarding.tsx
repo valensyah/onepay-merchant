@@ -13,7 +13,7 @@ import {
   MerchantStatus,
   MerchantType,
 } from 'data-design/src/entity/Merchant.entity';
-import { Flex, Image, Text, useToast } from '@chakra-ui/react';
+import { As, Flex, Image, Text, useToast } from '@chakra-ui/react';
 import axios from 'axios';
 import { GetProfile, generateGetServerSideProps } from 'cookies.util';
 import { useEffect, useState } from 'react';
@@ -37,14 +37,14 @@ function convertToOptionsx(list_constant: GeneralConstant[]): OptionData[] {
   }));
 }
 
-function convertToOptions(apm: MasterChannel[]): OptionData[] {
+function convertToOptions(apm: AssignPaymentMethod[]): OptionData[] {
   if (!Array.isArray(apm)) {
     console.error('convertToOptions: Expected an array but got:', apm);
     return [];
   }
-  return apm.map((item: MasterChannel) => ({
-    label: item.name, 
-    value: item.id 
+  return apm.map((item: AssignPaymentMethod) => ({
+    label: item.channel.name,
+    value: item.channel.id, 
   }));
 }
 export interface DataProvinsi {
