@@ -37,14 +37,14 @@ function convertToOptionsx(list_constant: GeneralConstant[]): OptionData[] {
   }));
 }
 
-function convertToOptions(apm: AssignPaymentMethod[]): OptionData[] {
+function convertToOptions(apm: MasterChannel[]): OptionData[] {
   if (!Array.isArray(apm)) {
     console.error('convertToOptions: Expected an array but got:', apm);
     return [];
   }
-  return apm.map((item: AssignPaymentMethod) => ({
-    label: item.channel.name,
-    value: item.channel.id, 
+  return apm.map((item: MasterChannel) => ({
+    label: item.name,
+    value: item.id,
   }));
 }
 export interface DataProvinsi {
@@ -250,7 +250,7 @@ export default function OnboardingPage() {
   const [list_city, setListCity] = useState<DataKotaKab[]>([]);
   const [list_district, setListDistrict] = useState<DataKecamatan[]>([]);
   const [list_subdistrict, setListSubdistrict] = useState<DataKelurahan[]>([]);
-  const [list_bank_name, setListBankName] = useState<AssignPaymentMethod[]>([]);
+  const [list_bank_name, setListBankName] = useState<MasterChannel[]>([]);
 
   const [loading, setLoading] = useState<boolean>(false);
   const [loading_akta_pendirian, setLoadingAktaPendirian] =
@@ -458,8 +458,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: AssignPaymentMethod) =>
-                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
+                (p: MasterChannel) =>
+                  p.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
           company: {
@@ -471,8 +471,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: AssignPaymentMethod) =>
-                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
+                (p: MasterChannel) =>
+                  p.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
         });
@@ -576,8 +576,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: AssignPaymentMethod) =>
-                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
+                (p: MasterChannel) =>
+                  p.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
           personal: {
@@ -589,8 +589,8 @@ export default function OnboardingPage() {
             bank_name_id:
               '' +
               list_bank_name.find(
-                (p: AssignPaymentMethod) =>
-                  p.channel.name == temp_merchant.list_bank_account[0].bank_name,
+                (p: MasterChannel) =>
+                  p.name == temp_merchant.list_bank_account[0].bank_name,
               )?.id!,
           },
         });
@@ -649,8 +649,8 @@ export default function OnboardingPage() {
                 bank_name_id:
                   '' +
                   list_bank_name.find(
-                    (p: AssignPaymentMethod) =>
-                      p.channel.name == onboarding_temp_data.bank_name,
+                    (p: MasterChannel) =>
+                      p.name == onboarding_temp_data.bank_name,
                   )?.id!,
               },
               company: {
@@ -661,8 +661,8 @@ export default function OnboardingPage() {
                 bank_name_id:
                   '' +
                   list_bank_name.find(
-                    (p: AssignPaymentMethod) =>
-                      p.channel.name == onboarding_temp_data.bank_name_id,
+                    (p: MasterChannel) =>
+                      p.name == onboarding_temp_data.bank_name_id,
                   )?.id!,
               },
             });
@@ -3129,18 +3129,18 @@ export default function OnboardingPage() {
                       value: data.personal.bank_name_id,
                       onChange(bank_name_id: any) {
                         const selectedBank = list_bank_name.find(
-                          (p: AssignPaymentMethod) => p.channel.id === bank_name_id, // Match by channel.id
+                          (p: MasterChannel) => p.id === bank_name_id, // Match by channel.id
                         );
                     
                         if (selectedBank) {
                           setData({
                             personal: {
                               ...data.personal,
-                              bank_name_id: selectedBank.channel.id.toString(), // Save the selected `channel.id`
+                              bank_name_id: selectedBank.id.toString(), // Save the selected `channel.id`
                             },
                             company: {
                               ...data.company,
-                              bank_name_id: selectedBank.channel.id.toString(), // Mirror in company data
+                              bank_name_id: selectedBank.id.toString(), // Mirror in company data
                             },
                           });
                         }
