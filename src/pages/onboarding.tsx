@@ -44,7 +44,7 @@ function convertToOptions(apm: MasterChannel[]): OptionData[] {
   }
   return apm.map((item: MasterChannel) => ({
     label: item.name,
-    value: item.id,
+    value: item.name,
   }));
 }
 export interface DataProvinsi {
@@ -199,7 +199,7 @@ export default function OnboardingPage() {
       finance_staff_email: '',
       bank_account: '',
       bank_account_name: '',
-      bank_name: '',
+      bank_name: '' as any,
       bank_name_id: '',
     },
     personal: {
@@ -229,7 +229,7 @@ export default function OnboardingPage() {
       bank_account: '',
       bank_account_name: '',
       bank_name_id: '',
-      bank_name: '',
+      bank_name: '' as any,
       nama_lengkap: '',
     },
   });
@@ -3128,11 +3128,13 @@ export default function OnboardingPage() {
                       options: convertToOptions(list_bank_name),
                       value: data.personal.bank_name_id,
                       onChange(bank_name_id: any) {
+                        console.log('Selected bank_name_id:', bank_name_id);
                         const selectedBank = list_bank_name.find(
                           (p: MasterChannel) => p.id === bank_name_id, // Match by channel.id
                         );
                     
                         if (selectedBank) {
+                          console.log('Selected Bank:', selectedBank);
                           setData({
                             personal: {
                               ...data.personal,
