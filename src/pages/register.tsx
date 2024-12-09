@@ -308,9 +308,6 @@ export default function RegisterPage() {
                         onClick={register}
                         color = {'white'}
                         bg={'#E70000'}
-                        _hover={{
-                            bg: '#AA0000',
-                        }}
                         borderRadius={'8px'}>
                         Register
                     </AButton>

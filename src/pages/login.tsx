@@ -221,9 +221,6 @@ export default function LoginPage() {
                     onClick={login}
                     color = {'white'}
                     bg={'#2394E5'}
-                    _hover={{
-                        bg: '#AA0000',
-                    }}
                     borderRadius={'8px'}
                     >
                     Sign in

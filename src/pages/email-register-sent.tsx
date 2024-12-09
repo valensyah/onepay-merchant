@@ -62,9 +62,6 @@ export default function EmailResetPasswordSentPage() {
               onClick={resendEmail}
               color={'white'}
               bg={'#E70000'}
-              _hover={{
-                bg: '#AA0000',
-              }}
               borderRadius={'8px'}
             >
               Resend Email

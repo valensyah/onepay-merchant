@@ -160,9 +160,6 @@ export function BadgeUpgradeAccount(props: BadgeUpgradeAccountProps) {
           onClick={upgradeAccount}
           bg={'#E70000 !important'}
           color={'white'}
-          _hover={{
-            bg: '#AA0000 !important',
-          }}
           borderRadius={'8px'}
         >
           {status === 'ReSubmit'

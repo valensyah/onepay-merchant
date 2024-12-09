@@ -68,9 +68,6 @@ export default function VerifyEmailPage() {
               onClick={() => window.location.href = '/login'}
               color={'white'}
               bg={'#E70000'}
-              _hover={{
-                bg: '#AA0000',
-              }}
               borderRadius={'8px'}>
               Go back to login page
             </AButton>
