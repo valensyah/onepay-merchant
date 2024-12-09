@@ -3138,12 +3138,12 @@ export default function OnboardingPage() {
                           setData({
                             personal: {
                               ...data.personal,
-                              bank_name_id: selectedBank.channel_code,
+                              bank_name_id: selectedBank.channel_code.toString(),
                               bank_name: selectedBank.name,
                             },
                             company: {
                               ...data.company,
-                              bank_name_id: selectedBank.channel_code,
+                              bank_name_id: selectedBank.channel_code.toString(),
                               bank_name: selectedBank.name,
                             },
                           });
