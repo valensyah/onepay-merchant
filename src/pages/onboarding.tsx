@@ -44,7 +44,7 @@ function convertToOptions(apm: MasterChannel[]): OptionData[] {
   }
   return apm.map((item: MasterChannel) => ({
     label: item.name,
-    value: item.name,
+    value: item.id,
   }));
 }
 export interface DataProvinsi {
@@ -3138,11 +3138,13 @@ export default function OnboardingPage() {
                           setData({
                             personal: {
                               ...data.personal,
-                              bank_name_id: selectedBank.id.toString(), // Save the selected `channel.id`
+                              bank_name_id: selectedBank.id.toString(),
+                              bank_name: selectedBank.name,
                             },
                             company: {
                               ...data.company,
-                              bank_name_id: selectedBank.id.toString(), // Mirror in company data
+                              bank_name_id: selectedBank.id.toString(),
+                              bank_name: selectedBank.name,
                             },
                           });
                         }
