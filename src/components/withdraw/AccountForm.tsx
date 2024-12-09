@@ -103,7 +103,7 @@ export default function AccountForm({
 
 	const getListBank = useCallback(async () => {
 		try {
-			const response = await axios.get('/finance/transfer-list-bank')
+			const response = await axios.get('/finance/withdraw-list-bank')
 			const listBank = response.data.data as PaymentResourceDisbursement[];
 			setListBankName(listBank);
 		} catch (err: any) {
