@@ -1,14 +1,14 @@
-import { Flex, Text, useToast, Image } from "@chakra-ui/react";
-import { AButton } from "../button/AButton";
-import { XInputNumber } from "../form/input/XInputNumber";
-import { XForm } from "../form/XForm";
-import { currencyFormatter } from "../input-number";
-import { Merchant } from "data-design/src/entity/Merchant.entity";
-import { useCallback, useEffect, useState } from "react";
-import axios from "axios";
-import { defaultErrorToastProps } from "@/util";
-import { PaymentResourceDisbursement } from "data-design/src/entity/PaymentResourceDisbursement.entity";
-import { WithdrawInqeuryRequestData } from "./interface";
+import { Flex, Text, useToast, Image } from '@chakra-ui/react';
+import { AButton } from '../button/AButton';
+import { XInputNumber } from '../form/input/XInputNumber';
+import { XForm } from '../form/XForm';
+import { currencyFormatter } from '../input-number';
+import { Merchant } from 'data-design/src/entity/Merchant.entity';
+import { useCallback, useEffect, useState } from 'react';
+import axios from 'axios';
+import { defaultErrorToastProps } from '@/util';
+import { WithdrawInqeuryRequestData } from './interface';
+import { MasterChannel } from 'data-design/src/entity/MasterChannel.entity';
 
 interface AccountFormProps {
 	setFormData: (data: any) => void;
@@ -88,15 +88,15 @@ interface bankAccount {
 
 export default function AccountForm({ setFormData, initialFormData, merchant, onCheckAccount, balance, onHistoryInquery }: AccountFormProps) {
 	const [loadingButton, setLoadingButton] = useState<boolean>(false);
-	const [list_bank_name, setListBankName] = useState<PaymentResourceDisbursement[]>([]);
-	const [bankAccount, setBankAccount] = useState<bankAccount>({ bank_name: "", bank_account_number: "" });
-	const [account_type, setAccountType] = useState<"merchant" | "other">("merchant");
+	const [list_bank_name, setListBankName] = useState<MasterChannel[]>([]);
+	const [bankAccount, setBankAccount] = useState<bankAccount>({ bank_name: '', bank_account_number: '' });
+	const [account_type, setAccountType] = useState<'merchant' | 'other'>('merchant');
 	const toast = useToast();
 
 	const getListBank = useCallback(async () => {
 		try {
-			const response = await axios.get("/finance/transfer-list-bank");
-			const listBank = response.data.data as PaymentResourceDisbursement[];
+			const response = await axios.get('/multi-biller/channel')
+			const listBank = response.data.data as MasterChannel[];
 			setListBankName(listBank);
 		} catch (err: any) {
 			toast({
@@ -239,8 +239,8 @@ export default function AccountForm({ setFormData, initialFormData, merchant, on
 									setFormData({ ...initialFormData, bank_code });
 								},
 								options: list_bank_name.map((bank) => ({
-									label: bank.assign_payment_method.channel.name,
-									value: bank.assign_payment_method.channel.channel_code,
+									label: bank.name,
+									value: bank.channel_code,
 								})),
 							},
 							{

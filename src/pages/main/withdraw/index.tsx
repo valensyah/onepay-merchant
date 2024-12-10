@@ -11,6 +11,7 @@ import OtpVerification from '@/components/withdraw/OtpVerification';
 import WithdrawStatus from '@/components/withdraw/WithdrawStatus';
 import { AuthActionType } from 'data-design/src/entity/MerchantUserAuth.entity';
 import { useRouter } from 'next/router';
+import { MerchantTopup } from 'data-design/src/entity/MerchantTopup.entity';
 
 export const getServerSideProps = generateGetServerSideProps('Withdraw');
 
@@ -40,12 +41,12 @@ export default function Withdraw(props: WithMerchantPageProps) {
     auth_action_type: AuthActionType.WITHDRAW,
   });
 
-  const [balance, setBalance] = useState<number>(0);
+  const [balance, setBalance] = useState<MerchantTopup>(null as any);
 
   const getBalance = useCallback(async () => {
     try {
       const response = await axios.get('/finance/merchant-balance-transfer');
-      setBalance(response.data || 0);
+      setBalance(response.data);
     } catch (err: any) {
       if (err.response?.data) {
         let error_messages = err.response.data.map((e: any) => e.message).join('\n');
@@ -181,7 +182,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
           setFormData={setFormData}
           initialFormData={formData}
           merchant={props.merchant}
-          balance={balance}
+          balance={balance ? balance?.balance : 0}
           onCheckAccount={handleInquery}
           onHistoryInquery={() => router.push('/main/withdraw/history')}
         />
