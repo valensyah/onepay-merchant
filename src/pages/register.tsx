@@ -7,9 +7,13 @@ import axios from "axios";
 import { useEffect, useState } from "react";
 import { defaultErrorToastProps } from "@/util";
 import { parseCookie } from '@/util';
+import { COLORS } from "@/constant";
 
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 const cookies_name = process.env.KUE_NAME ?? 'e-gate-cookies';
-
 
 export const getServerSideProps = setup(async (context: any) => {
     let is_login = false;
@@ -307,9 +311,9 @@ export default function RegisterPage() {
                         isLoading={loading}
                         onClick={register}
                         color = {'white'}
-                        bg={'#E70000'}
+                        bg={PRIMARY}
                         _hover={{
-                            bg: '#AA0000',
+                            bg: PRIMARY_DARK,
                         }}
                         borderRadius={'8px'}>
                         Register

@@ -8,6 +8,12 @@ import axios from 'axios';
 import { useEffect, useState } from 'react';
 import { AButton } from '../button/AButton';
 import { defaultErrorToastProps } from '@/util';
+import { COLORS } from "@/constant";
+
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 
 interface BadgeUpgradeAccountProps {
   merchant: Merchant;
@@ -158,10 +164,10 @@ export function BadgeUpgradeAccount(props: BadgeUpgradeAccountProps) {
         <AButton
           isLoading={loading}
           onClick={upgradeAccount}
-          bg={'#E70000 !important'}
+          bg={PRIMARY}
           color={'white'}
           _hover={{
-            bg: '#AA0000 !important',
+            bg: PRIMARY_DARK,
           }}
           borderRadius={'8px'}
         >
