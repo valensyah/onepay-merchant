@@ -832,13 +832,15 @@ export default function OnboardingPage() {
   ) {
     _setLoading(true);
     try {
-      if( file.type.includes("pdf") ) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
+      if( file.type.includes("pdf") && step === 1) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
 
       const form_data = new FormData();
+      
       form_data.append('file', file);
       if (notSecure) {
         form_data.append('NotSecure', 'true');
       }
+
       const filename: string = (await axios.post('/upload', form_data, { headers: { 'Content-Type': 'multipart/form-data' } })).data;
       // console.log('filename...', filename);
       return filename;
