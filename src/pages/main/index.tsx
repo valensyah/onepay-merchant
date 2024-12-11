@@ -145,6 +145,7 @@ export default function (props: WithMerchantPageProps) {
           alignItems={'start'}
           gap={'16px'}
           direction={{ base: 'column', md: 'row' }}
+          wrap={'wrap'}
         >
           {/* Balance Saldo Only On Production */}
           {props.merchant.type === 'PRODUCTION' && (
@@ -173,7 +174,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex mb={'64px'}>
+              <Flex mb={'40px'}>
                 <Box minWidth={'300px'}>
                   <Flex>
                     <Text
@@ -282,7 +283,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex mb={'64px'}>
+              <Flex mb={'40px'}>
                 <Box>
                   <Text
                     size={'52px'}
@@ -329,7 +330,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex mb={'64px'}>
+              <Flex mb={'40px'}>
                 <Box>
                   <Text
                     size={'52px'}
