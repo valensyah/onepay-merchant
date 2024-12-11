@@ -144,7 +144,7 @@ export default function (props: WithMerchantPageProps) {
             top={0}
             right={0}
           />
-          <Flex mb={'60px'}>
+          <Flex mb={'40px'}>
             <Box>
               <Flex>
                 <Text
