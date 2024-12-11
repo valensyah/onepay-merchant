@@ -1,6 +1,7 @@
 import { AButton } from "@/components/button/AButton";
 import { TemplateAuth } from "@/template-auth";
 import {
+  Badge,
   Box,
   Card,
   CardBody,
@@ -31,6 +32,24 @@ export default function (props: WithMerchantPageProps) {
   const router = useRouter();
   const { id } = router.query;
   const toast = useToast();
+  function getStatusStyle(status: string) {
+    switch (status) {
+      case 'EXPIRED':
+        return <Badge colorScheme="red">EXPIRED</Badge>;
+      case 'SETTLED':
+        return (
+          <Badge colorScheme="green">PAID & SETTLED</Badge>
+        );
+      case 'PAID':
+        return <Badge colorScheme="green">PAID</Badge>;
+      case 'UNPAID':
+        return <Badge>UNPAID</Badge>;
+      case 'FAILED':
+        return <Badge colorScheme="red">FAILED</Badge>;
+      default:
+        return <Badge>UNKNOWN</Badge>;
+    }
+  }
 
   async function getTransactionDetail() {
     setLoading(true);
@@ -115,7 +134,10 @@ export default function (props: WithMerchantPageProps) {
           <Flex width={"100%"} flex={1} columnGap={"40px"}>
             {/* <OrderDetail transaction /> */}
             {loading === false && OrderDetail(transaction)}
-            {loading === false && PaymentDetail(transaction)}
+            <Flex flex={1} direction={'column'} gap={'40px'}>
+              {loading === false && CustomerDetail(transaction)}
+              {loading === false && TransactionDate(transaction)}
+            </Flex>
             {/* <PaymentDetail transaction={transaction} /> */}
           </Flex>
 
@@ -129,7 +151,7 @@ export default function (props: WithMerchantPageProps) {
   }
   function OrderDetail(transaction: Transaction) {
     return (
-      <Card flex={1} borderRadius={24}>
+      <Card flex={1} borderRadius={24} h={'min'}>
         <CardHeader>
           <Heading size="md">Order Detail</Heading>
         </CardHeader>
@@ -144,22 +166,8 @@ export default function (props: WithMerchantPageProps) {
                 borderBottomWidth={"1px"}
                 py={2}
               >
-                <Text flex={1}>Date</Text>
-                <Text flex={1}>
-                  {moment(transaction?.created_at).format("DD-MM-YYYY, HH:mm")}
-                </Text>
-              </Flex>
-              <Flex
-                direction={"row"}
-                borderBottomColor={"#DBD7D7"}
-                borderBottomStyle={"solid"}
-                borderBottomWidth={"1px"}
-                py={2}
-              >
-                <Text flex={1}>Expiry Date</Text>
-                <Text flex={1}>
-                  {moment(transaction.expiry_date).format("DD-MM-YYYY, HH:mm")}
-                </Text>
+                <Text flex={1}>Partner Reff</Text>
+                <Text flex={1} fontWeight="bold">{transaction?.partner_reff ?? "-"}</Text>
               </Flex>
               <Flex
                 direction={"row"}
@@ -169,7 +177,7 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>Order Number</Text>
-                <Text flex={1}>{transaction.identifier_id}</Text>
+                <Text flex={1} fontWeight="bold">{transaction.identifier_id ?? "-"}</Text>
               </Flex>
               <Flex
                 direction={"row"}
@@ -179,12 +187,12 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>Reference ID Third Party</Text>
-                <Text flex={1}>
+                <Text flex={1} fontWeight="bold">
                   {getReferenceId(transaction)}
                 </Text>
               </Flex>
               {transaction.data_virtual_account &&
-              transaction.data_virtual_account[0] ? (
+                transaction.data_virtual_account[0] ? (
                 <Flex
                   direction={"row"}
                   borderBottomColor={"#DBD7D7"}
@@ -193,7 +201,7 @@ export default function (props: WithMerchantPageProps) {
                   py={2}
                 >
                   <Text flex={1}>Virtual Account Number</Text>
-                  <Text flex={1}>
+                  <Text flex={1} fontWeight="bold">
                     {transaction.data_virtual_account[0].virtual_account_number}
                   </Text>
                 </Flex>
@@ -206,7 +214,7 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>Amount</Text>
-                <Text flex={1}>
+                <Text flex={1} fontWeight="bold">
                   {currencyFormatter.format(transaction.amount)}
                 </Text>
               </Flex>
@@ -218,7 +226,7 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>Fee</Text>
-                <Text flex={1}>
+                <Text flex={1} fontWeight="bold">
                   {currencyFormatter.format(transaction.fee_final)}
                 </Text>
               </Flex>
@@ -230,7 +238,7 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>Additional Fee</Text>
-                <Text flex={1}>
+                <Text flex={1} fontWeight="bold">
                   {currencyFormatter.format(transaction.aditional_fee_final)}
                 </Text>
               </Flex>
@@ -241,8 +249,23 @@ export default function (props: WithMerchantPageProps) {
                 borderBottomWidth={"1px"}
                 py={2}
               >
-                <Text flex={1}>Partner Reff</Text>
-                <Text flex={1}>{transaction?.partner_reff ?? "-"}</Text>
+                <Text flex={1}>Final Fee</Text>
+                <Text flex={1} fontWeight="bold" style={{ fontWeight: "bold" }}>
+                  {currencyFormatter.format(transaction.fee_final)}
+                </Text>
+              </Flex>
+
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Status Transaction</Text>
+                <Text flex={1} fontWeight="bold">
+                  {getStatusStyle(transaction.status)}
+                </Text>
               </Flex>
             </Box>
           </Stack>
@@ -250,11 +273,11 @@ export default function (props: WithMerchantPageProps) {
       </Card>
     );
   }
-  function PaymentDetail(transaction: Transaction) {
+  function CustomerDetail(transaction: Transaction) {
     return (
       <Card flex={1} height={"-webkit-fit-content"} borderRadius={24}>
         <CardHeader>
-          <Heading size="md">Payment Detail</Heading>
+          <Heading size="md">Customer Detail</Heading>
         </CardHeader>
 
         <CardBody>
@@ -267,9 +290,12 @@ export default function (props: WithMerchantPageProps) {
                 borderBottomWidth={"1px"}
                 py={2}
               >
-                <Text flex={1}>Payment Channel</Text>
-                <Text flex={1}>
-                  {transaction?.type?.assign_payment_method?.channel?.name}
+                <Text flex={1}>Customer Name</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {
+                    // Todo : Change to customer name
+                    "-"
+                  }
                 </Text>
               </Flex>
               <Flex
@@ -279,9 +305,12 @@ export default function (props: WithMerchantPageProps) {
                 borderBottomWidth={"1px"}
                 py={2}
               >
-                <Text flex={1}>Channel ID</Text>
-                <Text flex={1}>
-                  {transaction?.type?.assign_payment_method?.channel?.id}
+                <Text flex={1}>Phone Number</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {
+                    // Todo : Change to customer name
+                    "-"
+                  }
                 </Text>
               </Flex>
               <Flex
@@ -291,9 +320,88 @@ export default function (props: WithMerchantPageProps) {
                 borderBottomWidth={"1px"}
                 py={2}
               >
-                <Text flex={1}>Request Date</Text>
-                <Text flex={1}>
-                  {moment(transaction?.created_at).format("DD-MM-YYYY, HH:mm")}
+                <Text flex={1}>Email</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {
+                    // Todo : Change to customer name
+                    "-"
+                  }
+                </Text>
+              </Flex>
+            </Box>
+          </Stack>
+        </CardBody>
+      </Card>
+    );
+  }
+  function TransactionDate(transaction: Transaction) {
+    return (
+      <Card flex={1} height={"-webkit-fit-content"} borderRadius={24}>
+        <CardHeader>
+          <Heading size="md">Transaction Date</Heading>
+        </CardHeader>
+
+        <CardBody>
+          <Stack spacing="4">
+            <Box>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Created</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {transaction?.created_at ? moment(transaction?.created_at).format("DD-MM-YYYY, HH:mm") : "-"}
+                </Text>
+              </Flex>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Payment</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {transaction?.payment_date ? moment(transaction?.payment_date).format("DD-MM-YYYY, HH:mm") : "-"}
+                </Text>
+              </Flex>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Settled</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {transaction?.settlement_date ? moment(transaction?.settlement_date).format("DD-MM-YYYY, HH:mm") : "-"}
+                </Text>
+              </Flex>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Expired</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {transaction?.expired_date ? moment(transaction?.expired_date).format("DD-MM-YYYY, HH:mm") : "-"}
+                </Text>
+              </Flex>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>Failed</Text>
+                <Text flex={1} fontWeight={'bold'}>
+                  {transaction?.failed_date ? moment(transaction?.failed_date).format("DD-MM-YYYY, HH:mm") : "-"}
                 </Text>
               </Flex>
             </Box>
@@ -304,7 +412,9 @@ export default function (props: WithMerchantPageProps) {
   }
 }
 
-function getReferenceId(row : Transaction) {
+
+
+function getReferenceId(row: Transaction) {
   if (row.data_qris.length > 0) {
     return row.data_qris[0].reference_id_third_party;
   } else if (row.data_virtual_account.length > 0) {
