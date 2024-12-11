@@ -43,6 +43,12 @@ import { TableSearchFilter } from '@/components/table-search-filter/TableSearchF
 import moment from 'moment';
 import 'moment/locale/id';
 import { debounce } from 'lodash';
+import { COLORS } from "@/constant";
+
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 
 export const getServerSideProps = generateGetServerSideProps('Customer');
 
@@ -591,9 +597,9 @@ export default function (props: WithMerchantPageProps) {
                 onClick={submit}
                 borderRadius={'8px'}
                 color={'white'}
-                bg={'#e70000'}
+                bg={PRIMARY}
                 _hover={{
-                  bg: '#C70606',
+                  bg: PRIMARY_DARK,
                 }}
               >
                 Add

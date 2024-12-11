@@ -6,6 +6,12 @@ import { Flex, Image, Text } from "@chakra-ui/react";
 import axios from "axios";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
+import { COLORS } from "@/constant";
+
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 
 export const getServerSideProps = setup(async (context: any) => {
   return { props: {} };
@@ -67,9 +73,9 @@ export default function VerifyEmailPage() {
               w={'100%'}
               onClick={() => window.location.href = '/login'}
               color={'white'}
-              bg={'#E70000'}
+              bg={PRIMARY}
               _hover={{
-                bg: '#AA0000',
+                bg: PRIMARY_DARK,
               }}
               borderRadius={'8px'}>
               Go back to login page

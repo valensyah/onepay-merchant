@@ -6,6 +6,12 @@ import { Flex, Image, Link, Text, useToast } from '@chakra-ui/react';
 import axios from 'axios';
 import { useRouter } from 'next/router';
 import { useState } from 'react';
+import { COLORS } from "@/constant";
+
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 
 export default function EmailResetPasswordSentPage() {
   const router = useRouter();
@@ -61,9 +67,9 @@ export default function EmailResetPasswordSentPage() {
               mb={'24px'}
               onClick={resendEmail}
               color={'white'}
-              bg={'#E70000'}
+              bg={PRIMARY}
               _hover={{
-                bg: '#AA0000',
+                bg: PRIMARY_DARK,
               }}
               borderRadius={'8px'}
             >
