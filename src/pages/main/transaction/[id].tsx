@@ -93,7 +93,7 @@ export default function (props: WithMerchantPageProps) {
             Back
           </AButton>
         </Flex>
-        Data tidak ditemukan atau terjadi kesalahan
+        Loading
       </TemplateAuth>
     );
   } else {
@@ -130,8 +130,9 @@ export default function (props: WithMerchantPageProps) {
           alignItems={"flex-start"}
           direction={"column"}
           rowGap={"48px"}
+          wrap={'wrap'}
         >
-          <Flex width={"100%"} flex={1} columnGap={"40px"}>
+          <Flex width={"100%"} flex={1} columnGap={"40px"} wrap={'wrap'} direction={'row'} justifyContent={'space-between'}>
             {/* <OrderDetail transaction /> */}
             {loading === false && OrderDetail(transaction)}
             <Flex flex={1} direction={'column'} gap={'40px'}>
@@ -156,7 +157,7 @@ export default function (props: WithMerchantPageProps) {
           <Heading size="md">Order Detail</Heading>
         </CardHeader>
 
-        <CardBody>
+        <CardBody mt={"-20px"}>
           <Stack spacing="4">
             <Box>
               <Flex
@@ -179,18 +180,22 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1}>Order Number</Text>
                 <Text flex={1} fontWeight="bold">{transaction.identifier_id ?? "-"}</Text>
               </Flex>
-              <Flex
-                direction={"row"}
-                borderBottomColor={"#DBD7D7"}
-                borderBottomStyle={"solid"}
-                borderBottomWidth={"1px"}
-                py={2}
-              >
-                <Text flex={1}>Reference ID Third Party</Text>
-                <Text flex={1} fontWeight="bold">
-                  {getReferenceId(transaction)}
-                </Text>
-              </Flex>
+              { 
+                props.merchant.type === "PRODUCTION" &&  (
+                  <Flex
+                  direction={"row"}
+                  borderBottomColor={"#DBD7D7"}
+                  borderBottomStyle={"solid"}
+                  borderBottomWidth={"1px"}
+                  py={2}
+                  >
+                    <Text flex={1}>Reference ID</Text>
+                    <Text flex={1} fontWeight="bold">
+                      {getReferenceId(transaction)}
+                    </Text>
+                  </Flex>
+                )
+              }
               {transaction.data_virtual_account &&
                 transaction.data_virtual_account[0] ? (
                 <Flex
@@ -264,7 +269,10 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Status Transaction</Text>
                 <Text flex={1} fontWeight="bold">
-                  {getStatusStyle(transaction.status)}
+                  {
+
+                    getStatusStyle(getStatus(transaction))
+                  }
                 </Text>
               </Flex>
             </Box>
@@ -280,7 +288,7 @@ export default function (props: WithMerchantPageProps) {
           <Heading size="md">Customer Detail</Heading>
         </CardHeader>
 
-        <CardBody>
+        <CardBody mt={"-20px"}>
           <Stack spacing="4">
             <Box>
               <Flex
@@ -294,7 +302,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={'bold'}>
                   {
                     // Todo : Change to customer name
-                    "-"
+                    transaction.customer_name || "-"
                   }
                 </Text>
               </Flex>
@@ -309,7 +317,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={'bold'}>
                   {
                     // Todo : Change to customer name
-                    "-"
+                     transaction.customer_phone || "-"
                   }
                 </Text>
               </Flex>
@@ -324,7 +332,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={'bold'}>
                   {
                     // Todo : Change to customer name
-                    "-"
+                     transaction.customer_email || "-"
                   }
                 </Text>
               </Flex>
@@ -341,7 +349,7 @@ export default function (props: WithMerchantPageProps) {
           <Heading size="md">Transaction Date</Heading>
         </CardHeader>
 
-        <CardBody>
+        <CardBody mt={"-20px"}>
           <Stack spacing="4">
             <Box>
               <Flex
@@ -389,7 +397,7 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Expired</Text>
                 <Text flex={1} fontWeight={'bold'}>
-                  {transaction?.expired_date ? moment(transaction?.expired_date).format("DD-MM-YYYY, HH:mm") : "-"}
+                  {transaction?.expiry_date ? moment(transaction?.expiry_date).format("DD-MM-YYYY, HH:mm") : "-"}
                 </Text>
               </Flex>
               <Flex
@@ -425,6 +433,47 @@ function getReferenceId(row: Transaction) {
     return row.data_ovo[0].reference_id_third_party;
   } else {
     return "No Reference Available";
+  }
+}
+
+function getStatus(row: Transaction) {
+  if (row.data_qris.length > 0) {
+    return getStatusBasedChannel(row.data_qris);
+  } else if (row.data_virtual_account.length > 0) {
+    return getStatusBasedChannel(row.data_virtual_account);
+  } else if (row.data_ewallet.length > 0) {
+    return getStatusBasedChannel(row.data_ewallet);
+  } else if (row.data_ovo.length > 0) {
+    return getStatusBasedChannel(row.data_ovo);
+  } else {
+    return "No Reference Available";
+  }
+}
+
+function getStatusBasedChannel(row: any) {
+  if (
+    moment.utc(moment()).isAfter(row.expiry_date) &&
+    row.success === false &&
+    row[0].status === 'WAITING_FOR_PAYMENT'
+  ) {
+    return 'EXPIRED';
+  } else if (
+    row.success === true &&
+    row[0].status === 'SETTLED'
+  ) {
+    return 'SETTLED';
+  } else if (
+    row.success === false &&
+    row[0].status === 'PAID'
+  ) {
+    return 'PAID';
+  } else if (
+    row.success === false &&
+    row[0].status === 'FAILED'
+  ) {
+    return 'FAILED';
+  } else {
+    return 'UNPAID';
   }
 }
 

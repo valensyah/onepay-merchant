@@ -535,13 +535,13 @@ export default function (props: WithMerchantPageProps) {
                     let dataJsonFormat;
 
                     if(row.data_qris.length > 0) {
-                      dataJsonFormat = row.data_qris[0].reference_id_third_party;
+                      dataJsonFormat = row.data_qris[0].reference_id_third_party || "-";
                     } else if(row.data_virtual_account.length > 0) {
-                      dataJsonFormat = row.data_virtual_account[0].reference_id_third_party;
+                      dataJsonFormat = row.data_virtual_account[0].reference_id_third_party || "-";
                     } else if(row.data_ewallet.length > 0) {
-                      dataJsonFormat = row.data_ewallet[0].reference_id_third_party;
+                      dataJsonFormat = row.data_ewallet[0].reference_id_third_party || "-";
                     } else if(row.data_ovo.length > 0) {
-                      dataJsonFormat = row.data_ovo[0].reference_id_third_party;
+                      dataJsonFormat = row.data_ovo[0].reference_id_third_party || "-";
                     } else {
                       dataJsonFormat = '-';
                     }
