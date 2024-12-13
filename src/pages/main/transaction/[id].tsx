@@ -151,6 +151,9 @@ export default function (props: WithMerchantPageProps) {
     );
   }
   function OrderDetail(transaction: Transaction) {
+    const status = getStatus(transaction)
+    const final_status = getStatusStyle(status)
+
     return (
       <Card flex={1} borderRadius={24} h={'min'}>
         <CardHeader>
@@ -270,8 +273,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1}>Status Transaction</Text>
                 <Text flex={1} fontWeight="bold">
                   {
-
-                    getStatusStyle(getStatus(transaction))
+                    final_status
                   }
                 </Text>
               </Flex>
@@ -438,38 +440,38 @@ function getReferenceId(row: Transaction) {
 
 function getStatus(row: Transaction) {
   if (row.data_qris.length > 0) {
-    return getStatusBasedChannel(row.data_qris);
+    return getStatusBasedChannel(row.data_qris, row);
   } else if (row.data_virtual_account.length > 0) {
-    return getStatusBasedChannel(row.data_virtual_account);
+    return getStatusBasedChannel(row.data_virtual_account, row);
   } else if (row.data_ewallet.length > 0) {
-    return getStatusBasedChannel(row.data_ewallet);
+    return getStatusBasedChannel(row.data_ewallet, row);
   } else if (row.data_ovo.length > 0) {
-    return getStatusBasedChannel(row.data_ovo);
+    return getStatusBasedChannel(row.data_ovo, row);
   } else {
     return "No Reference Available";
   }
 }
 
-function getStatusBasedChannel(row: any) {
+function getStatusBasedChannel(rowChild: any, row: any) {
   if (
     moment.utc(moment()).isAfter(row.expiry_date) &&
     row.success === false &&
-    row[0].status === 'WAITING_FOR_PAYMENT'
+    rowChild[0].status === 'WAITING_FOR_PAYMENT'
   ) {
     return 'EXPIRED';
   } else if (
     row.success === true &&
-    row[0].status === 'SETTLED'
+    rowChild[0].status === 'SETTLED'
   ) {
     return 'SETTLED';
   } else if (
     row.success === false &&
-    row[0].status === 'PAID'
+    rowChild[0].status === 'PAID'
   ) {
     return 'PAID';
   } else if (
     row.success === false &&
-    row[0].status === 'FAILED'
+    rowChild[0].status === 'FAILED'
   ) {
     return 'FAILED';
   } else {
