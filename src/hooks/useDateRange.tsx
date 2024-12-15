@@ -6,29 +6,25 @@ interface DateRangeContextType {
   setRangeDate: (dates: Date[]) => void;
 }
 
-const DateRangeContext = React.createContext({
-  range_date: [moment().startOf('month').toDate(), moment().endOf('month').toDate()],
-  setRangeDate: (dates: Date[]) => {},
-});
+const DateRangeContext = React.createContext<DateRangeContextType | undefined>(undefined);
 
-export function DateRangeProvider ({ children }: { children: ReactNode }) {
+export function DateRangeProvider({ children }: { children: ReactNode }) {
   const [range_date, setRangeDate] = useState<Date[]>([
     moment().startOf('month').toDate(),
     moment().endOf('month').toDate(),
   ]);
 
+  const updateRangeDate = (dates: Date[]) => {
+    console.log('Updating range_date:', dates);
+    setRangeDate(dates);
+  };
+
   return (
-    <DateRangeContext.Provider value={{ 
-      range_date, 
-      setRangeDate: (dates: Date[]) => {
-        console.log('dates', dates);
-        setRangeDate(dates);
-      },
-    }}>
+    <DateRangeContext.Provider value={{ range_date, setRangeDate: updateRangeDate,}}>
       {children}
     </DateRangeContext.Provider>
   );
-};
+}
 
 export const useDateRange = () => {
   const context = useContext(DateRangeContext);

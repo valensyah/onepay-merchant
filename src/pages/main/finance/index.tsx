@@ -21,8 +21,8 @@ import { TransferHistoryTable } from '@/components/finance/transfer-history-tabl
 import { defaultErrorToastProps } from '@/util';
 import { MerchantTopup } from 'data-design/src/entity/MerchantTopup.entity';
 import axios from 'axios';
+import {  useDateRange } from '@/hooks/useDateRange';
 import moment from 'moment';
-import { DateRangeProvider, useDateRange } from '@/hooks/useDateRange';
 
 export const getServerSideProps = generateGetServerSideProps('Finance');
 
@@ -36,7 +36,6 @@ export default function (props: WithMerchantPageProps) {
     FinanceTabType.TOP_UP,
   );
   const { range_date } = useDateRange();
-  const [isClient, setIsClient] = useState<boolean>(false);
   const [loading_top_up, setLoadingTopUp] = useState<boolean>(false);
   const [merchant_balance_transfer, setMerchantBalanceTransfer] =
     useState<MerchantTopup>(null as any);
@@ -83,167 +82,80 @@ export default function (props: WithMerchantPageProps) {
 
   useEffect(() => {
     getMerchantBalanceTransfer();
-    setIsClient(true);
   }, []);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
-      {isClient && (
-      <DateRangeProvider>
-        <Flex direction={'row'} gap={'12px'}>
-          <Text fontSize={'1.9em'} fontWeight={900} flex={1}>
-            Send & Top Up Money
-          </Text>
-          {/* API Documentation Transfer */}
-          <Button
-            w={'auto'}
-            p={'14px'}
-            borderRadius={10}
-            bgColor={'#2394E5'}
-            bgSize={'revert-layer'}
-            bgRepeat={'no-repeat'}
-            bgPosition={'center'}
-            shadow={'lg'}
-            _hover={{
-              bg: '#AA0000',
-            }}
-            onClick={openPostman}
-          >
-            <Flex mx={'auto'}>
-              <Box mx={'auto'}>
-                <Flex mx={'auto'}>
-                  <Image
-                    my={'auto'}
-                    mr={'20px'}
-                    src="/finance_api_documentation.svg"
-                    width={'22px'}
-                  />
-                  <Text
-                    size={'12px'}
-                    fontWeight={'600'}
-                    my={'auto'}
-                    textColor={'white'}
-                  >
-                    API Documentation Transfer
-                  </Text>
-                </Flex>
-              </Box>
-            </Flex>
-          </Button>
-        </Flex>
-        <Flex gap={'26px'} direction={'row'} my={'35px'}>
-          {/* Balance */}
-          <Box
-            w={'auto'}
-            borderRadius={10}
-            bgColor={'#fff'}
-            bgSize={'revert-layer'}
-            bgRepeat={'no-repeat'}
-            bgPosition={'center'}
-            shadow={'lg'}
-            position={'relative'}
-            minWidth={'413px'}
-          >
-            <Image
-              src="/finance_card_top_right.svg"
-              position={'absolute'}
-              top={0}
-              right={0}
-            />
-            <Flex px={'24px'} py={'16px'} direction={'column'} gap={'22px'}>
-              {/* Title and value */}
-              <Flex direction={'column'}>
-                <Text
-                  size={'17px'}
-                  fontWeight={400}
-                  textColor={'#7E8587'}
-                >
-                  Balance Saldo
-                </Text>
-                {/* Amount */}
-                <SkeletonText
-                  fontSize={'26px'}
-                  fontWeight={700}
-                  color="#2D3748"
-                  isLoaded={!loading}
-                >
-                  {merchant_balance_transfer === null
-                    ? currencyFormatter.format(0)
-                    : `${currencyFormatter.format(Number(merchant_balance_transfer?.balance))}`
-                  }
-                </SkeletonText>
-              </Flex>
-              <Flex direction={'row'} gap={'20px'}>
+      <Flex direction={'row'} gap={'12px'}>
+        <Text fontSize={'1.9em'} fontWeight={900} flex={1}>
+          Send & Top Up Money
+        </Text>
+        {/* API Documentation Transfer */}
+        <Button
+          w={'auto'}
+          p={'14px'}
+          borderRadius={10}
+          bgColor={'#2394E5'}
+          bgSize={'revert-layer'}
+          bgRepeat={'no-repeat'}
+          bgPosition={'center'}
+          shadow={'lg'}
+          _hover={{
+            bg: '#AA0000',
+          }}
+          onClick={openPostman}
+        >
+          <Flex mx={'auto'}>
+            <Box mx={'auto'}>
+              <Flex mx={'auto'}>
                 <Image
-                  src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
-                  width={'40px'}
+                  my={'auto'}
+                  mr={'20px'}
+                  src="/finance_api_documentation.svg"
+                  width={'22px'}
                 />
-                <Flex direction={'column'}>
-                  <Text
-                    color="#E53E3E"
-                    fontSize="17px"
-                    fontWeight={600}
-                  >
-                    {merchant_balance_transfer?.virtual_account ?? 'NO VA'}
-                  </Text>
-                  <Text
-                    fontSize={'11px'}
-                    color="gray.500"
-                  >
-                    Fee admin {merchant_balance_transfer?.topup_fee ?? 'No Fee'}
-                  </Text>
-                </Flex>
-              </Flex>
-            </Flex>
-          </Box>
-          <Box
-            w={'auto'}
-            borderRadius={10}
-            bgColor={'#fff'}
-            bgSize={'revert-layer'}
-            bgRepeat={'no-repeat'}
-            bgPosition={'center'}
-            shadow={'lg'}
-            position={'relative'}
-            minWidth={'413px'}
-          >
-            <Image
-              src="/finance_card_bottom_right.svg"
-              position={'absolute'}
-              bottom={0}
-              right={0}
-            />
-            <Flex px={'16px'} py={'24px'} direction={'column'} gap={'16px'}>
-              {/* Title and value */}
-              <Flex direction={'column'}>
-                <Flex direction={'row'} justifyContent={'space-between'}>
-                  <Text size={'17px'} fontWeight={400} textColor={'#7E8587'}>
-                    Total Volume Success Transfer
-                  </Text>
-                  <Box
-                    w={'28px'}
-                    h={'28px'}
-                    bgColor={'#E700000D'}
-                    borderRadius={'50%'}
-                    display={'flex'}
-                    justifyContent={'center'}
-                    alignItems={'center'}
-                  >
-                    <Image
-                      src="/icons/icon-export-red.svg"
-                      w={'18px'}
-                      h={'18px'}
-                    />
-                  </Box>
-                </Flex>
                 <Text
-                  fontSize={'11px'}
-                  color="gray.500"
-                  fontWeight={400}
+                  size={'12px'}
+                  fontWeight={'600'}
+                  my={'auto'}
+                  textColor={'white'}
                 >
-                  {moment(range_date[0]).format('DD MMM YYYY') ?? "-"} till {moment(range_date[1]).format('DD MMM YYYY') ?? "-"}
+                  API Documentation Transfer
                 </Text>
               </Flex>
+            </Box>
+          </Flex>
+        </Button>
+      </Flex>
+      <Flex gap={'26px'} direction={'row'} my={'35px'}>
+        {/* Balance */}
+        <Box
+          w={'auto'}
+          borderRadius={10}
+          bgColor={'#fff'}
+          bgSize={'revert-layer'}
+          bgRepeat={'no-repeat'}
+          bgPosition={'center'}
+          shadow={'lg'}
+          position={'relative'}
+          minWidth={'413px'}
+        >
+          <Image
+            src="/finance_card_top_right.svg"
+            position={'absolute'}
+            top={0}
+            right={0}
+          />
+          <Flex px={'24px'} py={'16px'} direction={'column'} gap={'22px'}>
+            {/* Title and value */}
+            <Flex direction={'column'}>
+              <Text
+                size={'17px'}
+                fontWeight={400}
+                textColor={'#7E8587'}
+              >
+                Balance Saldo
+              </Text>
               {/* Amount */}
               <SkeletonText
                 fontSize={'26px'}
@@ -257,31 +169,113 @@ export default function (props: WithMerchantPageProps) {
                 }
               </SkeletonText>
             </Flex>
-          </Box>
-        </Flex>
-        <ShadowContainer p={0}>
-          <Flex direction={'column'} w={'100%'} gap={'12px'}>
-            <TabGeneral
-              active={active_tab}
-              onChange={setActiveTab}
-              tabs={[
-                {
-                  label: 'History Topup',
-                  key: FinanceTabType.TOP_UP,
-                },
-                {
-                  label: 'History Transfer',
-                  key: FinanceTabType.TRANSFER,
-                },
-              ]}
-            />
-            {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} />}
-            {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} />}
-            <br />
+            <Flex direction={'row'} gap={'20px'}>
+              <Image
+                src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
+                width={'40px'}
+              />
+              <Flex direction={'column'}>
+                <Text
+                  color="#E53E3E"
+                  fontSize="17px"
+                  fontWeight={600}
+                >
+                  {merchant_balance_transfer?.virtual_account ?? 'NO VA'}
+                </Text>
+                <Text
+                  fontSize={'11px'}
+                  color="gray.500"
+                >
+                  Fee admin {merchant_balance_transfer?.topup_fee ?? 'No Fee'}
+                </Text>
+              </Flex>
+            </Flex>
           </Flex>
-        </ShadowContainer>
-      </DateRangeProvider>
-      )}
+        </Box>
+        <Box
+          w={'auto'}
+          borderRadius={10}
+          bgColor={'#fff'}
+          bgSize={'revert-layer'}
+          bgRepeat={'no-repeat'}
+          bgPosition={'center'}
+          shadow={'lg'}
+          position={'relative'}
+          minWidth={'413px'}
+        >
+          <Image
+            src="/finance_card_bottom_right.svg"
+            position={'absolute'}
+            bottom={0}
+            right={0}
+          />
+          <Flex px={'16px'} py={'24px'} direction={'column'} gap={'16px'}>
+            {/* Title and value */}
+            <Flex direction={'column'}>
+              <Flex direction={'row'} justifyContent={'space-between'}>
+                <Text size={'17px'} fontWeight={400} textColor={'#7E8587'}>
+                  Total Volume Success Transfer
+                </Text>
+                <Box
+                  w={'28px'}
+                  h={'28px'}
+                  bgColor={'#E700000D'}
+                  borderRadius={'50%'}
+                  display={'flex'}
+                  justifyContent={'center'}
+                  alignItems={'center'}
+                >
+                  <Image
+                    src="/icons/icon-export-red.svg"
+                    w={'18px'}
+                    h={'18px'}
+                  />
+                </Box>
+              </Flex>
+              <Text
+                fontSize={'11px'}
+                color="gray.500"
+                fontWeight={400}
+              >
+                 {moment(range_date[0]).format('DD MMM YYYY') ?? "-"} till {moment(range_date[1]).format('DD MMM YYYY') ?? "-"}
+              </Text>
+            </Flex>
+            {/* Amount */}
+            <SkeletonText
+              fontSize={'26px'}
+              fontWeight={700}
+              color="#2D3748"
+              isLoaded={!loading}
+            >
+              {merchant_balance_transfer === null
+                ? currencyFormatter.format(0)
+                : `${currencyFormatter.format(Number(merchant_balance_transfer?.balance))}`
+              }
+            </SkeletonText>
+          </Flex>
+        </Box>
+      </Flex>
+      <ShadowContainer p={0}>
+        <Flex direction={'column'} w={'100%'} gap={'12px'}>
+          <TabGeneral
+            active={active_tab}
+            onChange={setActiveTab}
+            tabs={[
+              {
+                label: 'History Topup',
+                key: FinanceTabType.TOP_UP,
+              },
+              {
+                label: 'History Transfer',
+                key: FinanceTabType.TRANSFER,
+              },
+            ]}
+          />
+          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} />}
+          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} />}
+          <br />
+        </Flex>
+      </ShadowContainer>
     </TemplateAuth>
   );
 }

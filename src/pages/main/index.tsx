@@ -10,11 +10,42 @@ import { defaultErrorToastProps } from '@/util';
 import { currencyFormatter } from '@/components/input-number';
 // import { ModalChoosePaymentMethod } from '@/components/finance/modal-choose-payment-method';
 import { MerchantTopup } from 'data-design/src/entity/MerchantTopup.entity';
+import TotalReportVolume from '@/components/total-report';
+import { useDateRange } from '@/hooks/useDateRange';
+import { XInputRangeDate } from '@/components/form/input/XInputRangeDate';
+
+interface DashboardResponse {
+  merchant_balance: {
+    id: number | null;
+    virtual_account: string | null;
+    balance: number | null;
+    channel_code: string | null;
+    channel_name: string | null;
+    photo_file_name: string | null;
+  };
+  transaction: {
+    total_paid_amount: number | null;
+    count_paid_transaction: number | null;
+    total_settled_amount: number | null;
+    count_settled_transaction: number | null;
+    total_failed_amount: number | null;
+    count_failed_transaction: number | null;
+    total_unpaid_amount: number | null;
+    count_unpaid_transaction: number | null;
+  };
+  send_money: {
+    count_send_money_success: number | null;
+    count_send_money_failed: number | null;
+    count_send_money_on_process: number | null;
+  };
+}
 
 export const getServerSideProps = generateGetServerSideProps('Dashboard');
 
 export default function (props: WithMerchantPageProps) {
   const [loading, setLoading] = useState<boolean>(false);
+  const [loadingDashboard, setLoadingDashboard] = useState<boolean>(false);
+  const [dashboardData, setDashboardData] = useState<DashboardResponse | null>(null);
   const [has_onboarding, setHasOnboarding] = useState<MerchantStatus>(
     MerchantStatus.PENDING,
   );
@@ -24,7 +55,7 @@ export default function (props: WithMerchantPageProps) {
   const [balanceDetails, setBalanceDetails] = useState<{ balance: number, ammountTransaction: number }>({ balance: 0, ammountTransaction: 0 });
   const [merchant_balance_transfer, setMerchantBalanceTransfer] = useState<MerchantTopup>(null as any);
   const [va, setVa] = useState(null);
-
+  const { range_date, setRangeDate } = useDateRange();
 
   const toast = useToast();
 
@@ -54,6 +85,21 @@ export default function (props: WithMerchantPageProps) {
     } finally {
       setLoadingTopUp(false);
       getMerchantBalanceTransfer();
+    }
+  }
+
+  async function getDashboardData() {
+    setLoadingDashboard(true);
+    try {
+      const dashboradResponse = await axios.get<DashboardResponse>('/transaction/main');
+      setDashboardData(dashboradResponse.data);
+    } catch (error: any) {
+      toast({
+        description: error.response.data.toString(),
+        ...defaultErrorToastProps
+      });
+    } finally {
+      setLoadingDashboard(false);
     }
   }
 
@@ -114,24 +160,41 @@ export default function (props: WithMerchantPageProps) {
     getBalance()
     init();
     getMerchantBalanceTransfer();
+    getDashboardData();
   }, []);
+
+
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
-      <Flex direction={'column'} gap={'36px'}>
-        {has_onboarding !== MerchantStatus.VERIFIED &&
-          statusOnbardingLoaded === true && (
-            <Skeleton isLoaded={!loading}>
-              <BadgeUpgradeAccount
-                merchant={props.merchant}
-                hasOnboarding={has_onboarding}
-              />
-            </Skeleton>
-          )}
-        <Text fontSize={{ base: '1em', md: '1.9em' }} fontWeight={900}>
-          Welcome, {props.merchant.name}
-        </Text>
-        {/* <Portal>
+        <Flex direction={'column'} gap={'36px'}>
+          {has_onboarding !== MerchantStatus.VERIFIED &&
+            statusOnbardingLoaded === true && (
+              <Skeleton isLoaded={!loading}>
+                <BadgeUpgradeAccount
+                  merchant={props.merchant}
+                  hasOnboarding={has_onboarding}
+                />
+              </Skeleton>
+            )}
+          <Flex justifyContent={'space-between'}>
+            <Text fontSize={{ base: '1em', md: '1.9em' }} fontWeight={900}>
+              Welcome, {props.merchant.name}
+            </Text>
+            <XInputRangeDate
+              dates={range_date}
+              key='date-range'
+              type='range-date'
+              onDateChange={(date) => {
+                setRangeDate(date);
+              }}
+              style={{
+                backgroundColor: 'white',
+                borderRadius: '16px',
+              }}
+            />
+          </Flex>
+          {/* <Portal>
           {
             <ModalChoosePaymentMethod
               modal={modalPaymentMethod}
@@ -141,228 +204,139 @@ export default function (props: WithMerchantPageProps) {
           }
         </Portal> */}
 
-        <Flex
-          alignItems={'start'}
-          gap={'16px'}
-          direction={{ base: 'column', md: 'row' }}
-          wrap={'wrap'}
-        >
-          {/* Balance Saldo Only On Production */}
-          {props.merchant.type === 'PRODUCTION' && (
-            <Box
-              w={'auto'}
-              p={'32px'}
-              borderRadius={10}
-              bgColor={'#fff'}
-              bgSize={'revert-layer'}
-              bgRepeat={'no-repeat'}
-              bgPosition={'center'}
-              shadow={'lg'}
-              position={'relative'}
-              flex={1}
-              width={'100%'}
-            >
-              <Image
-                src="/finance_card_bottom_left_red.svg"
-                position={'absolute'}
-                bottom={0}
-                left={0}
-              />
-              <Image
-                src="/finance_card_bottom_right_red.svg"
-                position={'absolute'}
-                bottom={0}
-                right={0}
-              />
-              <Flex mb={'40px'}>
-                <Box minWidth={'300px'}>
-                  <Flex>
+          <Flex
+            alignItems={'start'}
+            gap={'16px'}
+            direction={{ base: 'column', md: 'row' }}
+            wrap={'wrap'}
+          >
+            {/* Balance Saldo Only On Production */}
+            {props.merchant.type === 'PRODUCTION' && (
+              <Box
+                w={'auto'}
+                borderRadius={10}
+                bgColor={'#fff'}
+                bgSize={'revert-layer'}
+                bgRepeat={'no-repeat'}
+                bgPosition={'center'}
+                shadow={'lg'}
+                position={'relative'}
+                minW={{
+                  base: '100%',
+                  md: '30%',
+                }}
+                minH={"155px"}
+              >
+                <Image
+                  src="/finance_card_bottom_left_red.svg"
+                  position={'absolute'}
+                  bottom={0}
+                  left={0}
+                />
+                <Image
+                  src="/finance_card_bottom_right_red.svg"
+                  position={'absolute'}
+                  bottom={0}
+                  right={0}
+                />
+                <Flex px={'24px'} py={'16px'} direction={'column'} gap={'30px'}>
+                  <Flex direction={'column'} gap={'10px'}>
+                    <Flex alignItems={'center'} gap={'10px'}>
+                      <Text
+                        size={'17px'}
+                        fontWeight={400}
+                        textColor={'#7E8587'}
+                      >
+                        Available Balance
+                      </Text>
+                      <Image src='/icons/icon-info.svg' w={'16px'} h={'16px'}></Image>
+                    </Flex>
+                    <SkeletonText
+                      fontSize={'26px'}
+                      fontWeight={700}
+                      color="#2D3748"
+                      isLoaded={!loading}
+                    >
+                      {currencyFormatter.format(dashboardData?.merchant_balance?.balance ?? 0)}
+                    </SkeletonText>
+                  </Flex>
+                  <Flex direction={'row'} gap={'20px'}>
+                    <Image
+                      src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
+                      width={'40px'}
+                    />
+                    <Text
+                      color="#555770"
+                      fontSize="17px"
+                      fontWeight={600}
+                    >
+                      {merchant_balance_transfer?.virtual_account ?? 'NO VA'}
+                    </Text>
+                  </Flex>
+                </Flex>
+              </Box>
+            )}
+
+            {/* Balance Volume Transaction */}
+            {props.merchant.type === 'SANDBOX' && (
+              <Box
+                w={'auto'}
+                p={'32px'}
+                borderRadius={10}
+                bgColor={'#fff'}
+                bgSize={'revert-layer'}
+                bgRepeat={'no-repeat'}
+                bgPosition={'center'}
+                shadow={'lg'}
+                position={'relative'}
+                minWidth={'30%'}
+              >
+                <Image
+                  src="/finance_card_bottom_left_blue.svg"
+                  position={'absolute'}
+                  bottom={0}
+                  left={0}
+                />
+                <Image
+                  src="/finance_card_bottom_right_blue.svg"
+                  position={'absolute'}
+                  bottom={0}
+                  right={0}
+                />
+                <Flex mb={'40px'}>
+                  <Box>
                     <Text
                       size={'52px'}
                       fontWeight={500}
                       my={'auto'}
                       textColor={'#7E8587'}
                     >
-                      Available Balance
+                      Total Volume Transaction Sandbox
                     </Text>
-                  </Flex>
-                  <SkeletonText
-                    fontSize={'30px'}
-                    fontWeight={700}
-                    isLoaded={!loading}
-                  >
-                    {merchant_balance_transfer === null &&
-                      currencyFormatter.format(0)}
-                    {merchant_balance_transfer !== null &&
-                      currencyFormatter.format(
-                        Number(merchant_balance_transfer?.balance),
-                      )}
-                  </SkeletonText>
-                  {/* Generate Virtual Account
-                  {merchant_balance_transfer === null && (
-                    <Button
-                      w={'auto'}
-                      p={'14px'}
-                      mt={'24px'}
-                      borderRadius={8}
-                      bgColor={'#EC3F3F'}
-                      bgSize={'revert-layer'}
-                      bgRepeat={'no-repeat'}
-                      bgPosition={'center'}
-                      shadow={'lg'}
-                      _hover={{
-                        bg: '#AA0000',
-                      }}
+                    <SkeletonText
+                      fontSize={'30px'}
+                      fontWeight={700}
+                      isLoaded={!loading}
                     >
-                      <Flex mx={'auto'}>
-                        <Box mx={'auto'}>
-                          <Flex mx={'auto'}>
-                            <Image
-                              my={'auto'}
-                              mr={'20px'}
-                              src="/finance_generate_va.svg"
-                              width={'22px'}
-                            />
-                            <Text
-                              size={'12px'}
-                              fontWeight={600}
-                              my={'auto'}
-                              textColor={'white'}
-                            >
-                              Generate Virtual Account
-                            </Text>
-                          </Flex>
-                        </Box>
-                      </Flex>
-                    </Button>
-                  )} */}
-                  {props.merchant.blocked && (
-                    <Flex mt={'24px'} direction={'column'}>     
-                        <Flex direction={'row'}>
-                          <Flex direction={'column'}>
-                            <Text
-                              fontSize={{ base: '14px', md: '20px' }}
-                              fontWeight={700}
-                              my={'auto'}
-                              textColor={'#2394E5'}
-                            >
-                              Merchant Blocked
-                            </Text>
-                          </Flex>
-                        </Flex>
-                    </Flex>
-                  )}
-                </Box>
-              </Flex>
-            </Box>
-          )}
+                      {currencyFormatter.format(balanceDetails.balance)}
+                    </SkeletonText>
+                  </Box>
+                </Flex>
+              </Box>
+            )}
+            {props.merchant.type === 'PRODUCTION' && (
+              <TotalReportVolume />
+            )}
+          </Flex>
 
-          {/* Balance Volume Transaction */}
-          {props.merchant.type === 'SANDBOX' && (
-            <Box
-              w={'auto'}
-              p={'32px'}
-              borderRadius={10}
-              bgColor={'#fff'}
-              bgSize={'revert-layer'}
-              bgRepeat={'no-repeat'}
-              bgPosition={'center'}
-              shadow={'lg'}
-              position={'relative'}
-              minWidth={'30%'}
-            >
-              <Image
-                src="/finance_card_bottom_left_blue.svg"
-                position={'absolute'}
-                bottom={0}
-                left={0}
-              />
-              <Image
-                src="/finance_card_bottom_right_blue.svg"
-                position={'absolute'}
-                bottom={0}
-                right={0}
-              />
-              <Flex mb={'40px'}>
-                <Box>
-                  <Text
-                    size={'52px'}
-                    fontWeight={500}
-                    my={'auto'}
-                    textColor={'#7E8587'}
-                  >
-                    Total Volume Transaction Sandbox
-                  </Text>
-                  <SkeletonText
-                    fontSize={'30px'}
-                    fontWeight={700}
-                    isLoaded={!loading}
-                  >
-                    {currencyFormatter.format(balanceDetails.balance)}
-                  </SkeletonText>
-                </Box>
-              </Flex>
-            </Box>
-          )}
-          {props.merchant.type === 'PRODUCTION' && (
-            <Box
-              w={'auto'}
-              p={'32px'}
-              borderRadius={10}
-              bgColor={'#fff'}
-              bgSize={'revert-layer'}
-              bgRepeat={'no-repeat'}
-              bgPosition={'center'}
-              shadow={'lg'}
-              position={'relative'}
-              flex={1}
-              width={'100%'}
-            >
-              <Image
-                src="/finance_card_bottom_left_blue.svg"
-                position={'absolute'}
-                bottom={0}
-                left={0}
-              />
-              <Image
-                src="/finance_card_bottom_right_blue.svg"
-                position={'absolute'}
-                bottom={0}
-                right={0}
-              />
-              <Flex mb={'40px'}>
-                <Box>
-                  <Text
-                    size={'52px'}
-                    fontWeight={500}
-                    my={'auto'}
-                    textColor={'#7E8587'}
-                  >
-                    Total Volume Transaction settled this Month
-                  </Text>
-                  <SkeletonText
-                    fontSize={'30px'}
-                    fontWeight={700}
-                    isLoaded={!loading}
-                  >
-                    {currencyFormatter.format(
-                      balanceDetails.ammountTransaction,
-                    )}
-                  </SkeletonText>
-                </Box>
-              </Flex>
-            </Box>
-          )}
-        </Flex>
-
-        <Flex flex={1} direction={'column'}>
-          {/* <Flex mb={'16px'}>
+          <Flex flex={1} direction={'column'}>
+            {/* <Flex mb={'16px'}>
             <Text fontSize={'24px'} fontWeight={800}>
               Explore One-Pay
             </Text>
           </Flex> */}
-          <Flex gap={'24px'}>
-            {/* <DashboardCard
+            <Flex gap={'24px'}>
+              {/* <DashboardCard
               title={'Payment Link'}
               description={
                 'Share a link to your customer to accept money from multiple method'
@@ -372,7 +346,7 @@ export default function (props: WithMerchantPageProps) {
               bglogo={'#EBECFE'}
               href={'main/payment-link/add'}
             /> */}
-            {/* <DashboardCard
+              {/* <DashboardCard
               title={'Bulk Payment Link'}
               description={
                 'Make efficient invoicing and optimize operation with bulk Payment Link'
@@ -381,7 +355,7 @@ export default function (props: WithMerchantPageProps) {
               logo={'/icons/icon-pink-paper.svg'}
               bglogo={'#FFECFC'}
             /> */}
-            {/* <DashboardCard
+              {/* <DashboardCard
               title={'Customize Payment Page'}
               description={
                 'Customize your Payment Page by changing logo and color'
@@ -390,9 +364,9 @@ export default function (props: WithMerchantPageProps) {
               logo={'/icons/icon-green-setting.svg'}
               bglogo={'#EAF9DE'}
             /> */}
+            </Flex>
           </Flex>
         </Flex>
-      </Flex>
     </TemplateAuth>
   );
 }
