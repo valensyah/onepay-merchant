@@ -36,6 +36,7 @@ export default function (props: WithMerchantPageProps) {
     FinanceTabType.TOP_UP,
   );
   const { range_date } = useDateRange();
+  const [isClient, setIsClient] = useState<boolean>(false);
   const [loading_top_up, setLoadingTopUp] = useState<boolean>(false);
   const [merchant_balance_transfer, setMerchantBalanceTransfer] =
     useState<MerchantTopup>(null as any);
@@ -82,10 +83,12 @@ export default function (props: WithMerchantPageProps) {
 
   useEffect(() => {
     getMerchantBalanceTransfer();
+    setIsClient(true);
   }, []);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
+      {isClient && (
       <DateRangeProvider>
         <Flex direction={'row'} gap={'12px'}>
           <Text fontSize={'1.9em'} fontWeight={900} flex={1}>
@@ -278,6 +281,7 @@ export default function (props: WithMerchantPageProps) {
           </Flex>
         </ShadowContainer>
       </DateRangeProvider>
+      )}
     </TemplateAuth>
   );
 }

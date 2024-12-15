@@ -343,6 +343,15 @@ export function TransferHistoryTable() {
                 },
               },
               {
+                label: "Success Date",
+                key: "success_date",
+                renderValue(row: SendMoneyTransaction) {
+                  return row.transaction_date
+                    ? moment(row.transaction_date).format('DD MMMM YYYY HH:mm')
+                    : '-';
+                },
+              },
+              {
                 label: 'Transaction ID',
                 key: 'id',
                 renderValue(row: SendMoneyTransaction) {

@@ -1,4 +1,3 @@
-'use client';
 import React, { useContext, useState, ReactNode } from 'react';
 import moment from 'moment';
 
@@ -31,7 +30,7 @@ export function DateRangeProvider ({ children }: { children: ReactNode }) {
   );
 };
 
-export const useDateRange = (): DateRangeContextType => {
+export const useDateRange = () => {
   const context = useContext(DateRangeContext);
   if (context === undefined) {
     throw new Error('useDateRange must be used within a DateRangeProvider');
