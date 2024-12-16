@@ -1,8 +1,7 @@
-import { Flex, Text, Icon, Tooltip } from '@chakra-ui/react';
-import { InfoIcon } from '@chakra-ui/icons';
-import { FaMoneyBillWave, FaExchangeAlt, FaCheckCircle } from 'react-icons/fa';
+import { Flex, Text, Tooltip, Image } from '@chakra-ui/react';
 import moment from 'moment';
 import { useDateRange } from '@/hooks/useDateRange';
+import { DashboardStatsData } from './interface';
 
 interface ReportCardProps {
   title: string;
@@ -10,17 +9,21 @@ interface ReportCardProps {
   icon: 'paid' | 'settled' | 'success';
 }
 
+interface TotalReportVolumeProps {
+  stats: DashboardStatsData | null;
+}
+
 const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
   const getIcon = () => {
     switch (icon) {
       case 'paid':
-        return { as: FaMoneyBillWave, color: 'gray.600' };
+        return "/icons/icon-money-time.svg";
       case 'settled':
-        return { as: FaExchangeAlt, color: 'teal.500' };
+        return "/icons/icon-money-green.svg";
       case 'success':
-        return { as: FaCheckCircle, color: 'red.500' };
+        return "/icons/icon-export-red.svg";
       default:
-        return { as: FaMoneyBillWave, color: 'gray.600' };
+        return "/icons/icon-money-time.svg";
     }
   };
 
@@ -36,17 +39,12 @@ const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
       direction="column"
     >
       <Flex align="center" gap={'8px'}>
-        <Icon
-          as={getIcon().as}
-          mr={2}
-          fontSize="24px"
-          color={getIcon().color}
-        />
+        <Image src={getIcon()} alt={title} w={'24px'} />
         <Text fontSize={'15px'} fontWeight="400" color="#555770">
           {title}
         </Text>
         <Tooltip label="Information about this metric">
-          <InfoIcon ml={2} color="gray.400" />
+          <Image src='/icons/icon-info.svg' w={'16px'} h={'16px'}></Image>
         </Tooltip>
       </Flex>
       <Flex align="baseline">
@@ -62,10 +60,10 @@ const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
 };
 
 // Main component that contains the title and cards
-const TotalReportVolume = () => {
+const TotalReportVolume = (props: TotalReportVolumeProps) => {
   const { range_date } = useDateRange();
   return (
-    <Flex 
+    <Flex
       px={'20px'}
       py={'8px'}
       flex={1}
@@ -76,36 +74,36 @@ const TotalReportVolume = () => {
       position={'relative'}
       direction={'column'}
       gap={'12px'}
-      >
+    >
       <Flex align="center" gap={'10px'}>
         <Text fontSize={'16px'} fontWeight="700" color="#555770">
           Total Report Volume
         </Text>
         <Text fontSize={'11px'} fontWeight={'300'} color="gray.500">
-        {moment(range_date[0]).format('DD MMM YYYY') ?? "-"} till {moment(range_date[1]).format('DD MMM YYYY') ?? "-"}
+          {moment(range_date[0]).format('DD MMM YYYY') ?? "-"} till {moment(range_date[1]).format('DD MMM YYYY') ?? "-"}
         </Text>
       </Flex>
 
-      <Flex 
-        gap={"10px"} 
-        flexWrap="wrap" 
-        bg={'#F6F6F6'} 
-        p={'10px'} 
+      <Flex
+        gap={"10px"}
+        flexWrap="wrap"
+        bg={'#F6F6F6'}
+        p={'10px'}
         borderRadius={'10px'}
       >
         <ReportCard
           title="Paid Transaction"
-          amount={500000}
+          amount={props.stats?.transaction.total_paid_amount ?? 0}
           icon="paid"
         />
         <ReportCard
           title="Settled Transaction"
-          amount={2500000}
+          amount={props.stats?.transaction.total_settled_amount ?? 0}
           icon="settled"
         />
         <ReportCard
           title="Success Transfer"
-          amount={1000000}
+          amount={props.stats?.transaction.total_paid_amount ?? 0}
           icon="success"
         />
       </Flex>
