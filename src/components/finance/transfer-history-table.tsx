@@ -366,6 +366,13 @@ export function TransferHistoryTable() {
                 },
               },
               {
+                label: 'Reference ID',
+                key: 'reference_id',
+                renderValue(row: SendMoneyTransaction) {
+                  return row.referenceNoThirdParty || '-';
+                },
+              },
+              {
                 label: 'Type',
                 key: 'type',
                 renderValue: (row: SendMoneyTransaction) => {

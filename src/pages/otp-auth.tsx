@@ -19,7 +19,12 @@ import { useRouter } from 'next/router';
 import { useState, useEffect, use } from 'react';
 import { ReCaptchaProvider } from 'next-recaptcha-v3';
 import { AuthActionType } from 'data-design/src/entity/MerchantUserAuth.entity';
+import { COLORS } from "@/constant";
 
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 const RECAPTCHA_SITE_KEY = process.env.RECAPTCHA_SITE_KEY;
 const cookies_name = process.env.KUE_NAME ?? 'e-gate-cookies';
 
@@ -187,9 +192,9 @@ export default function OTPAuthPage(props: any) {
                 w={'50%'}
                 onClick={resendMail}
                 color={'white'}
-                bg={'#2394E5'}
+                bg={PRIMARY}
                 _hover={{
-                  bg: '#AA0000',
+                  bg: PRIMARY_DARK,
                 }}
                 borderRadius={'8px'}
               >

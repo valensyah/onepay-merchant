@@ -199,7 +199,7 @@ export default function OnboardingPage() {
       finance_staff_email: '',
       bank_account: '',
       bank_account_name: '',
-      bank_name: '',
+      bank_name: '' as any,
       bank_name_id: '',
     },
     personal: {
@@ -229,7 +229,7 @@ export default function OnboardingPage() {
       bank_account: '',
       bank_account_name: '',
       bank_name_id: '',
-      bank_name: '',
+      bank_name: '' as any,
       nama_lengkap: '',
     },
   });
@@ -832,13 +832,15 @@ export default function OnboardingPage() {
   ) {
     _setLoading(true);
     try {
-      if( file.type.includes("pdf") ) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
+      if( file.type.includes("pdf") && step === 1) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
 
       const form_data = new FormData();
+      
       form_data.append('file', file);
       if (notSecure) {
         form_data.append('NotSecure', 'true');
       }
+
       const filename: string = (await axios.post('/upload', form_data, { headers: { 'Content-Type': 'multipart/form-data' } })).data;
       // console.log('filename...', filename);
       return filename;
@@ -3128,19 +3130,23 @@ export default function OnboardingPage() {
                       options: convertToOptions(list_bank_name),
                       value: data.personal.bank_name_id,
                       onChange(bank_name_id: any) {
+                        console.log('Selected bank_name_id:', bank_name_id);
                         const selectedBank = list_bank_name.find(
                           (p: MasterChannel) => p.id === bank_name_id, // Match by channel.id
                         );
                     
                         if (selectedBank) {
+                          console.log('Selected Bank:', selectedBank);
                           setData({
                             personal: {
                               ...data.personal,
-                              bank_name_id: selectedBank.id.toString(), // Save the selected `channel.id`
+                              bank_name_id: selectedBank.channel_code.toString(),
+                              bank_name: selectedBank.name,
                             },
                             company: {
                               ...data.company,
-                              bank_name_id: selectedBank.id.toString(), // Mirror in company data
+                              bank_name_id: selectedBank.channel_code.toString(),
+                              bank_name: selectedBank.name,
                             },
                           });
                         }
