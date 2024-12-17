@@ -6,10 +6,11 @@ import { InquiryResponse } from './interface'
 interface DetailAccountProps {
 	inquiryResponse: InquiryResponse | null
 	onContinueTransfer: () => void
+	onBack: () => void
 }
 
 
-export default function DetailAccount({ inquiryResponse, onContinueTransfer }: DetailAccountProps) {
+export default function DetailAccount({ inquiryResponse, onContinueTransfer, onBack }: DetailAccountProps) {
 	return (
 		<Flex
 			borderRadius={'12px'}
@@ -84,6 +85,18 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer }: D
 						</VStack>
 					</GridItem>
 				</Grid>
+
+				{/*Back Button */}
+				<Button
+					bg="transparent"
+					color="#E70000"
+					size="lg"
+					borderRadius="full"
+					px={8}
+					_hover={{ bg: 'red.100' }}
+					onClick={onBack}
+				> Back
+				</Button>
 
 				{/* Continue Button */}
 				<Button

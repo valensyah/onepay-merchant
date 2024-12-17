@@ -35,6 +35,21 @@ interface InquiryResponse {
     amount: number;
 }
 
+interface InquiryHistoryResponse {
+    id: number;
+    reff: string;
+    token: string;
+    customer_name: string;
+    bank_name: string;
+    account_number: string;
+    amount: number;
+    fee_final: number;
+    aditional_fee_final: number;
+    created_at: string;
+    updated_at: string;
+    deleted_at: string | null;
+}
+
 interface WithdrawData {
     bank_name: string;
     account_number: string;
@@ -44,4 +59,4 @@ interface WithdrawData {
 
 
 export { WithdrawStep };
-export type { WithdrawInqeuryRequestData, InquiryResponse, WithdrawData, WithdrawTransferRequestData };
+export type { WithdrawInqeuryRequestData, InquiryResponse, WithdrawData, WithdrawTransferRequestData, InquiryHistoryResponse };

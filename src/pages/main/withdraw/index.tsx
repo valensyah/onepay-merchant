@@ -78,6 +78,13 @@ export default function Withdraw(props: WithMerchantPageProps) {
       });
       return;
     }
+    if(Number(formData.amount) > balance?.balance) {
+      toast({
+        description: 'Insufficient balance.',
+        ...defaultErrorToastProps
+      });
+      return;
+    }
     try {
       const response = await axios.post('/withdraw/inquiry', {
         bank_code: formData.bank_code,
@@ -86,6 +93,10 @@ export default function Withdraw(props: WithMerchantPageProps) {
       })
       const dataInquery = response.data.data as InquiryResponse;
       setInquiryResponse(dataInquery);
+      localStorage.setItem('inquiryResponse', JSON.stringify({
+        ...dataInquery,
+        timer: new Date().getTime() + (1000 * 60 * 5), 
+      }));
       setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
     } catch (err: any) {
       const error_data = err.response?.data;
@@ -120,6 +131,12 @@ export default function Withdraw(props: WithMerchantPageProps) {
     });
     setCurrentStep(WithdrawStep.OTP_VERIFICATION);
   }
+
+  const handleResetToAccountForm = () => {
+    setInquiryResponse(null);
+    localStorage.removeItem('inquiryResponse');
+    setCurrentStep(WithdrawStep.ACCOUNT_FORM);
+  };
 
   const handleResendOtp = async () => {
     try {
@@ -171,6 +188,16 @@ export default function Withdraw(props: WithMerchantPageProps) {
   }
 
   useEffect(() => {
+    const savedInquiryResponse = localStorage.getItem('inquiryResponse');
+    if (savedInquiryResponse) {
+      if (new Date().getTime() > JSON.parse(savedInquiryResponse).timer) {
+        localStorage.removeItem('inquiryResponse');
+        setCurrentStep(WithdrawStep.ACCOUNT_FORM);
+        return;
+      }
+      setInquiryResponse(JSON.parse(savedInquiryResponse));
+      setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
+    }
     getBalance();
   }, []);
 
@@ -190,6 +217,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         return <DetailAccount
           inquiryResponse={inquiryResponse}
           onContinueTransfer={handleContinueTransfer}
+          onBack={handleResetToAccountForm}
         />
       case WithdrawStep.OTP_VERIFICATION:
         return <OtpVerification
