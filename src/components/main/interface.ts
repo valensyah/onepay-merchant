@@ -1,3 +1,9 @@
+export interface DailyTrx {
+  date: Date;
+  value_cash_in: number;
+  value_cash_out: number;
+}
+
 interface DashboardStatsData {
   merchant_balance: {
     id: number | null;
@@ -22,6 +28,7 @@ interface DashboardStatsData {
     count_send_money_failed: number | null;
     count_send_money_on_process: number | null;
   };
+  dailyTrxResults: DailyTrx[];
 }
 
 export type {

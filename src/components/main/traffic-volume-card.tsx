@@ -12,17 +12,12 @@ import {
 import { Box, Text, Flex, useTheme } from '@chakra-ui/react';
 import moment from 'moment';
 import { currencyFormatter } from '../input-number';
-
-interface TransactionData {
-  date: number;
-  cashIn: number;
-  cashOut: number;
-}
+import { DailyTrx } from './interface';
 
 interface Props {
   startDate: Date;
   endDate: Date;
-  data: TransactionData[];
+  data: DailyTrx[];
 }
 
 // Custom Tooltip Component
@@ -114,7 +109,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
           />
           <Line
             type="monotone"
-            dataKey="cashIn"
+            dataKey="value_cash_in"
             stroke="#E53E3E"
             strokeWidth={2}
             dot={false}
@@ -122,7 +117,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
           />
           <Line
             type="monotone"
-            dataKey="cashOut"
+            dataKey="value_cash_out"
             stroke="#3182CE"
             strokeWidth={2}
             dot={false}

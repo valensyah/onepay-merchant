@@ -81,11 +81,17 @@ export default function (props: WithMerchantPageProps) {
       setStatusOnboarding(true);
     }
   }
-  const sampleData = Array.from({ length: 30 }, (_, i) => ({
-    date: i + 1,
-    cashIn: Math.random() * 60000 + 20000,
-    cashOut: Math.random() * 40000 + 15000,
-  }));
+  // const sampleData = Array.from({ length: 30 }, (_, i) => ({
+  //   date: i + 1,
+  //   value_cash_in: Math.floor(Math.random() * 1000000),
+  //   value_cash_out: Math.floor(Math.random() * 1000000),
+  // }));
+
+  const dailyStats = dashboardData?.dailyTrxResults.map((item) => ({
+    date: item.date,
+    value_cash_in: item.value_cash_in,
+    value_cash_out: item.value_cash_out,
+  })); 
 
   useEffect(() => {
     init();
@@ -203,7 +209,7 @@ export default function (props: WithMerchantPageProps) {
           <TrafficVolumeTransaction
             startDate={range_date[0]}
             endDate={range_date[1]}
-            data={sampleData}
+            data={dailyStats ?? []}
           />
           <TotalReportTransaction data={dashboardData} startDate={range_date[0]} endDate={range_date[1]} />
         </Flex>
