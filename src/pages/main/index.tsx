@@ -63,7 +63,7 @@ export default function (props: WithMerchantPageProps) {
     try {
       setMerchantBalanceTransfer(
         (
-          await axios.get('/finance/merchant-balance-transfer')
+          await axios.get('/transaction/main')
         ).data,
       );
     } catch (err: any) {
