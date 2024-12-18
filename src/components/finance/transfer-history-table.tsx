@@ -21,6 +21,7 @@ import { saveAs } from 'file-saver';
 import { Type } from '../../../data-design/src/entity/AssignPaymentMethod.entity';
 import { OnModalReady } from '@/components/modal/ModalInfo';
 import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
+import { useDateRange } from '@/hooks/useDateRange';
 
 export function TransferHistoryTable() {
   const toast = useToast();
@@ -30,10 +31,7 @@ export function TransferHistoryTable() {
     { label: string; value: string }[]
   >([]);
   const [queryBank, setQueryBank] = useState<string>('');
-  const [range_date, setRangeDate] = useState<Date[]>([
-    moment().startOf('month').toDate(),
-    moment().endOf('month').toDate(),
-  ]);
+  const { range_date, setRangeDate } = useDateRange();
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
@@ -342,6 +340,15 @@ export function TransferHistoryTable() {
                 key: 'created_at',
                 renderValue(row: SendMoneyTransaction) {
                   return moment(row.created_at).format('DD MMMM YYYY HH:mm');
+                },
+              },
+              {
+                label: "Success Date",
+                key: "success_date",
+                renderValue(row: SendMoneyTransaction) {
+                  return row.transaction_date
+                    ? moment(row.transaction_date).format('DD MMMM YYYY HH:mm')
+                    : '-';
                 },
               },
               {

@@ -21,6 +21,9 @@ import { TransferHistoryTable } from '@/components/finance/transfer-history-tabl
 import { defaultErrorToastProps } from '@/util';
 import { MerchantTopup } from 'data-design/src/entity/MerchantTopup.entity';
 import axios from 'axios';
+import {  useDateRange } from '@/hooks/useDateRange';
+import moment from 'moment';
+import { DashboardStatsData } from '@/components/main/interface';
 
 export const getServerSideProps = generateGetServerSideProps('Finance');
 
@@ -33,29 +36,34 @@ export default function (props: WithMerchantPageProps) {
   const [active_tab, setActiveTab] = useState<FinanceTabType>(
     FinanceTabType.TOP_UP,
   );
-  const [loading_top_up, setLoadingTopUp] = useState<boolean>(false);
+  const { range_date } = useDateRange();
+  const [isLoadingStats, setIsLoadingStats] = useState<boolean>(false);
+  const [dashboardData, setDashboardData] = useState<DashboardStatsData | null>(null);
   const [merchant_balance_transfer, setMerchantBalanceTransfer] =
     useState<MerchantTopup>(null as any);
   const [bank_code, setBankCode] = useState(null);
   const [loading, setLoading] = useState<boolean>(false);
   const toast = useToast();
 
-  async function createDedicatedVA() {
+  async function getStatsData() {
+    setIsLoadingStats(true);
     try {
-      await axios.post('/finance/create-dedicated-va', {
-        channel_code: bank_code,
+      const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
+        params: {
+          start_date: range_date[0],
+          end_date: range_date[1],
+        },
       });
-    } catch (err: any) {
+      setDashboardData(dashboradResponse.data);
+    } catch (error: any) {
       toast({
-        description: err.response.data.toString(),
-        ...defaultErrorToastProps,
+        description: error.response.data.toString(),
+        ...defaultErrorToastProps
       });
     } finally {
-      setLoadingTopUp(false);
-      getMerchantBalanceTransfer();
+      setIsLoadingStats(false);
     }
   }
-
   async function getMerchantBalanceTransfer() {
     setLoading(true);
 
@@ -79,7 +87,12 @@ export default function (props: WithMerchantPageProps) {
 
   useEffect(() => {
     getMerchantBalanceTransfer();
+    getStatsData();
   }, []);
+
+  useEffect(() => {
+    getStatsData();
+  }, [range_date]);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
@@ -124,11 +137,10 @@ export default function (props: WithMerchantPageProps) {
           </Flex>
         </Button>
       </Flex>
-      <Flex gap={'16px'} direction={'row'} my={'35px'}>
+      <Flex gap={'26px'} direction={'row'} my={'35px'}>
         {/* Balance */}
         <Box
           w={'auto'}
-          p={'32px'}
           borderRadius={10}
           bgColor={'#fff'}
           bgSize={'revert-layer'}
@@ -136,57 +148,129 @@ export default function (props: WithMerchantPageProps) {
           bgPosition={'center'}
           shadow={'lg'}
           position={'relative'}
-          minWidth={'30%'}
+          minWidth={'413px'}
         >
           <Image
             src="/finance_card_top_right.svg"
             position={'absolute'}
             top={0}
             right={0}
+            borderEndRadius={'10px'}
           />
-          <Flex mb={'40px'}>
-            <Box>
-              <Flex>
-                <Text
-                  size={'52px'}
-                  fontWeight={500}
-                  my={'auto'}
-                  textColor={'#7E8587'}
-                >
-                  Available Balance
-                </Text>
-              </Flex>
+          <Flex px={'24px'} py={'16px'} direction={'column'} gap={'22px'}>
+            {/* Title and value */}
+            <Flex direction={'column'}>
+              <Text
+                size={'17px'}
+                fontWeight={400}
+                textColor={'#7E8587'}
+              >
+                Balance Saldo
+              </Text>
+              {/* Amount */}
               <SkeletonText
-                fontSize={'30px'}
+                fontSize={'26px'}
                 fontWeight={700}
+                color="#2D3748"
                 isLoaded={!loading}
               >
-                {merchant_balance_transfer === null &&
-                  currencyFormatter.format(0)}
-                {merchant_balance_transfer !== null &&
-                  currencyFormatter.format(
-                    Number(merchant_balance_transfer?.balance),
-                  )}
+                {merchant_balance_transfer === null
+                  ? currencyFormatter.format(0)
+                  : `${currencyFormatter.format(Number(merchant_balance_transfer?.balance))}`
+                }
               </SkeletonText>
-              {props.merchant.blocked && (
-                <Flex mt={'24px'} direction={'column'}>       
-                  <Flex direction={'row'}>
-                    <Flex direction={'column'}>
-                      <Text
-                        fontSize={'20px'}
-                        fontWeight={700}
-                        my={'auto'}
-                        textColor={'#2394E5'}
-                      >
-                        Merchant Blocked
-                      </Text>
-                    </Flex>
-                  </Flex>
-                </Flex>
-              )}
-            </Box>
+            </Flex>
+            <Flex direction={'row'} gap={'20px'}>
+              <Image
+                src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
+                width={'40px'}
+              />
+              <Flex direction={'column'}>
+                <Text
+                  color="#E53E3E"
+                  fontSize="17px"
+                  fontWeight={600}
+                >
+                  {merchant_balance_transfer?.virtual_account ?? 'NO VA'}
+                </Text>
+                <Text
+                  fontSize={'11px'}
+                  color="gray.500"
+                >
+                  Fee admin {merchant_balance_transfer?.topup_fee ?? 'No Fee'}
+                </Text>
+              </Flex>
+            </Flex>
           </Flex>
         </Box>
+        {isLoadingStats ? (
+          <></>
+        ):(
+          <Box
+          w={'auto'}
+          borderRadius={10}
+          bgColor={'#fff'}
+          bgSize={'revert-layer'}
+          bgRepeat={'no-repeat'}
+          bgPosition={'center'}
+          shadow={'lg'}
+          position={'relative'}
+          minWidth={'413px'}
+          overflow={'hidden'}
+        >
+          <Image
+            src="/finance_card_bottom_right.svg"
+            position={'absolute'}
+            bottom={0}
+            right={0}
+            borderRadius={'10px'}
+          />
+          <Flex px={'16px'} py={'24px'} direction={'column'} gap={'16px'}>
+            {/* Title and value */}
+            <Flex direction={'column'}>
+              <Flex direction={'row'} justifyContent={'space-between'}>
+                <Text size={'17px'} fontWeight={400} textColor={'#7E8587'}>
+                  Total Volume Success Transfer
+                </Text>
+                <Box
+                  w={'28px'}
+                  h={'28px'}
+                  bgColor={'#E700000D'}
+                  borderRadius={'50%'}
+                  display={'flex'}
+                  justifyContent={'center'}
+                  alignItems={'center'}
+                >
+                  <Image
+                    src="/icons/icon-export-red.svg"
+                    w={'18px'}
+                    h={'18px'}
+                  />
+                </Box>
+              </Flex>
+              <Text
+                fontSize={'11px'}
+                color="gray.500"
+                fontWeight={400}
+              >
+                 {moment(range_date[0]).format('DD MMM YYYY') ?? "-"} till {moment(range_date[1]).format('DD MMM YYYY') ?? "-"}
+              </Text>
+            </Flex>
+            {/* Amount */}
+            <SkeletonText
+              fontSize={'26px'}
+              fontWeight={700}
+              color="#2D3748"
+              isLoaded={!loading}
+            >
+              {dashboardData?.transaction === null
+                ? currencyFormatter.format(0)
+                : `${currencyFormatter.format(Number(dashboardData?.transaction.total_paid_amount))}`
+              }
+            </SkeletonText>
+          </Flex>
+        </Box>
+        )}
       </Flex>
       <ShadowContainer p={0}>
         <Flex direction={'column'} w={'100%'} gap={'12px'}>
@@ -204,8 +288,8 @@ export default function (props: WithMerchantPageProps) {
               },
             ]}
           />
-          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable />}
-          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable />}
+          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} />}
+          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} />}
           <br />
         </Flex>
       </ShadowContainer>
