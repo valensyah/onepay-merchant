@@ -25,6 +25,7 @@ enum WithdrawStep {
 }
 
 interface InquiryResponse {
+    aditional_fee_final: number;
     reff: string;
     customer_name: string;
     bank_name: string;
