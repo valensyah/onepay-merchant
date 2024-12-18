@@ -189,7 +189,7 @@ export default function (props: WithMerchantPageProps) {
                     {currencyFormatter.format(dashboardData?.merchant_balance?.balance ?? 0)}
                   </SkeletonText>
                 </Flex>
-                <Flex direction={'row'} gap={'20px'}>
+                {/* <Flex direction={'row'} gap={'20px'}>
                   <Image
                     src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
                     width={'40px'}
@@ -201,16 +201,16 @@ export default function (props: WithMerchantPageProps) {
                   >
                     {merchant_balance_transfer?.virtual_account ?? 'NO VA'}
                   </Text>
-                </Flex>
+                </Flex> */}
               </Flex>
             </Box>
           )}
           <TotalReportVolume stats={dashboardData} />
-          <TrafficVolumeTransaction
+          {/* <TrafficVolumeTransaction
             startDate={range_date[0]}
             endDate={range_date[1]}
             data={dailyStats ?? []}
-          />
+          /> */}
           <TotalReportTransaction data={dashboardData} startDate={range_date[0]} endDate={range_date[1]} />
         </Flex>
       </Flex>

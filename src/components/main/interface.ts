@@ -27,6 +27,7 @@ interface DashboardStatsData {
     count_send_money_success: number | null;
     count_send_money_failed: number | null;
     count_send_money_on_process: number | null;
+    sum_amount_success: number | null;
   };
   dailyTrxResults: DailyTrx[];
 }

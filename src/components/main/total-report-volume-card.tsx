@@ -103,7 +103,7 @@ const TotalReportVolume = (props: TotalReportVolumeProps) => {
         />
         <ReportCard
           title="Success Transfer"
-          amount={props.stats?.transaction.total_paid_amount ?? 0}
+          amount={props.stats?.send_money.sum_amount_success ?? 0}
           icon="success"
         />
       </Flex>
