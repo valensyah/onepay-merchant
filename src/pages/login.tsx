@@ -212,7 +212,7 @@ export default function LoginPage() {
                     alignSelf={'flex-end'}
                     fontWeight={600}
                     fontSize={15}
-                    color={'#E70000'}
+                    color={'#2394E5'}
                     href={login_data.email ? `/forgot-password?email=${login_data.email}` : '/forgot-password'}>
                     Forgot Password ?
                 </Link>
@@ -220,7 +220,7 @@ export default function LoginPage() {
                     isLoading={loading}
                     onClick={login}
                     color = {'white'}
-                    bg={'#E70000'}
+                    bg={'#2394E5'}
                     _hover={{
                         bg: '#AA0000',
                     }}
@@ -241,7 +241,7 @@ export default function LoginPage() {
                     <Link
                         fontWeight={600}
                         fontSize={15}
-                        color={'#E70000'}
+                        color={'#2394E5'}
                         href={'/register'}
                         ml={'1%'}>
                          Sign Up

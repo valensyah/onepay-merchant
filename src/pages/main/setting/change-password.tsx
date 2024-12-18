@@ -139,7 +139,7 @@ export default function (props: WithMerchantPageProps) {
                 isLoading={loading}
                 width={'100%'}
                 onClick={submit}
-                bg={'#E70000'}
+                bg={'#2394E5'}
                 _hover={{
                   bg: '#AA0000',
                 }}

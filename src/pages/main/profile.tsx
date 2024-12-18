@@ -77,13 +77,13 @@ export default function (props: WithMerchantPageProps) {
         </Text>
         <Tabs orientation="vertical" size={"md"} variant='unstyled'>
           <TabList>
-            <Tab _selected={{ color: '#E70000', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #E70000' }} _focus={{ boxShadow: 'inset 4px 0px 0px #E70000 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Business Information</Tab>
+            <Tab _selected={{ color: '#2394E5', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #2394E5' }} _focus={{ boxShadow: 'inset 4px 0px 0px #2394E5 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Business Information</Tab>
             {profile_data?.status !== MerchantStatus.PENDING && <>
               {profile_data?.business_type === BusinessType.LEGAL_ENTITY && <>
-                <Tab _selected={{ color: '#E70000', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #E70000 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>PIC Data</Tab>
+                <Tab _selected={{ color: '#2394E5', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #2394E5 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>PIC Data</Tab>
               </>}
-              <Tab _selected={{ color: '#E70000', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #E70000 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Documents</Tab>
-              <Tab _selected={{ color: '#E70000', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #E70000 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Bank Account</Tab>
+              <Tab _selected={{ color: '#2394E5', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #2394E5 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Documents</Tab>
+              <Tab _selected={{ color: '#2394E5', bg: '#FFFFFF', boxShadow: 'inset 4px 0px 0px #0F4F7F' }} _focus={{ boxShadow: 'inset 4px 0px 0px #2394E5 !important' }} color={'#14142B'} bg={'#FFF'} style={{ justifyContent: 'left', margin: '1px' }} width={'13em'} fontSize={'1.2em'} fontWeight={700} lineHeight={'2.5em'}>Bank Account</Tab>
             </>}
           </TabList>
           <TabPanels>
@@ -134,7 +134,7 @@ export default function (props: WithMerchantPageProps) {
                               h={'30px !important'}
                               color={'white'}
                               isLoading={loading}
-                              bg={'#E70000'}
+                              bg={'#2394E5'}
                               _hover={{
                                 bg: '#AA0000',
                               }}

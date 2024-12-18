@@ -315,7 +315,7 @@ export function TransferHistoryTable() {
             onClick={downloadListTransfer}
             leftIcon={<Image src={'/icons/icon-export.svg'} />}
             color={'white'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}
@@ -363,6 +363,13 @@ export function TransferHistoryTable() {
                 key: 'partner_reff',
                 renderValue(row: SendMoneyTransaction) {
                   return row.partner_reff;
+                },
+              },
+              {
+                label: 'Reference ID',
+                key: 'reference_id',
+                renderValue(row: SendMoneyTransaction) {
+                  return row.referenceNoThirdParty || '-';
                 },
               },
               {

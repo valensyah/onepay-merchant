@@ -249,7 +249,7 @@ export default function (props: WithMerchantPageProps) {
           <Link href={'payment-link/add'}>
             <AButton
               color={'white'}
-              bg={'#E70000'}
+              bg={'#2394E5'}
               _hover={{
                 bg: '#AA0000',
               }}
@@ -312,7 +312,7 @@ export default function (props: WithMerchantPageProps) {
               isLoading={loading_download}
               onClick={downloadListPaymentLink}
               leftIcon={<Image src={'/icons/icon-export.svg'} />}
-              bg={'#E70000'}
+              bg={'#2394E5'}
               _hover={{
                 bg: '#AA0000',
               }}
@@ -449,7 +449,7 @@ export default function (props: WithMerchantPageProps) {
                           fontWeight={400}
                           h={'32px'}
                           fontSize={'.95em'}
-                          bg={'#E70000'}
+                          bg={'#2394E5'}
                           _hover={{
                             bg: '#AA0000',
                           }}

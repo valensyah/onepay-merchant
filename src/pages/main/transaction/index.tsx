@@ -451,7 +451,7 @@ export default function (props: WithMerchantPageProps) {
             onClick={downloadListTransaction}
             leftIcon={<Image src={'/icons/icon-export.svg'} />}
             color={'white'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}
@@ -527,6 +527,26 @@ export default function (props: WithMerchantPageProps) {
                     //   ? parseAfter.partner_reff
                     //   : '-';
                   },
+                },
+                {
+                  label : "Reference ID",
+                  key : "reference_id",
+                  renderValue(row: Transaction) {
+                    let dataJsonFormat;
+
+                    if(row.data_qris.length > 0) {
+                      dataJsonFormat = row.data_qris[0].reference_id_third_party || "-";
+                    } else if(row.data_virtual_account.length > 0) {
+                      dataJsonFormat = row.data_virtual_account[0].reference_id_third_party || "-";
+                    } else if(row.data_ewallet.length > 0) {
+                      dataJsonFormat = row.data_ewallet[0].reference_id_third_party || "-";
+                    } else if(row.data_ovo.length > 0) {
+                      dataJsonFormat = row.data_ovo[0].reference_id_third_party || "-";
+                    } else {
+                      dataJsonFormat = '-';
+                    }
+                    return dataJsonFormat ?? '-';
+                  }
                 },
                 {
                   label: 'Payment Type',
@@ -1341,7 +1361,7 @@ export default function (props: WithMerchantPageProps) {
             <Button
               onClick={modalResend.onClose}
               color={'white'}
-              bgColor={'#E70000'}
+              bgColor={'#2394E5'}
               mr={3}
             >
               Cancel
@@ -1349,8 +1369,8 @@ export default function (props: WithMerchantPageProps) {
             <Button
               isLoading={loading_resend_webhook}
               bgColor={'white'}
-              color={'#E70000'}
-              border={'solid 1px #E70000'}
+              color={'#2394E5'}
+              border={'solid 1px #2394E5'}
               onClick={() => {
                 resendWebhookTransaction(transaction);
               }}

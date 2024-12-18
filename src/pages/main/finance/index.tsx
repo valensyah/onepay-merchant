@@ -92,7 +92,7 @@ export default function (props: WithMerchantPageProps) {
           w={'auto'}
           p={'14px'}
           borderRadius={10}
-          bgColor={'#EC3F3F'}
+          bgColor={'#2394E5'}
           bgSize={'revert-layer'}
           bgRepeat={'no-repeat'}
           bgPosition={'center'}
@@ -144,7 +144,7 @@ export default function (props: WithMerchantPageProps) {
             top={0}
             right={0}
           />
-          <Flex>
+          <Flex mb={'40px'}>
             <Box>
               <Flex>
                 <Text
@@ -168,41 +168,20 @@ export default function (props: WithMerchantPageProps) {
                     Number(merchant_balance_transfer?.balance),
                   )}
               </SkeletonText>
-              {merchant_balance_transfer !== null && (
-                <Flex mt={'24px'} direction={'column'}>
-                  {!props.merchant.blocked ? (
-                    <Flex direction={'row'}>
-                      <Image
-                        my={'auto'}
-                        mr={'20px'}
-                        src={`/logos/${merchant_balance_transfer?.assign_payment_method.channel.photo_file_name}`}
-                        width={'52px'}
-                      />
-                      <Flex direction={'column'}>
-                        <Text
-                          fontSize={'20px'}
-                          fontWeight={700}
-                          my={'auto'}
-                          textColor={'#E70000'}
-                        >
-                          {merchant_balance_transfer?.virtual_account}
-                        </Text>
-                      </Flex>
-                    </Flex>
-                  ):(
+              {props.merchant.blocked && (
+                <Flex mt={'24px'} direction={'column'}>       
                   <Flex direction={'row'}>
                     <Flex direction={'column'}>
                       <Text
                         fontSize={'20px'}
                         fontWeight={700}
                         my={'auto'}
-                        textColor={'#E70000'}
+                        textColor={'#2394E5'}
                       >
                         Merchant Blocked
                       </Text>
                     </Flex>
                   </Flex>
-                  )}
                 </Flex>
               )}
             </Box>

@@ -63,7 +63,7 @@ export default function (props: WithMerchantPageProps) {
     try {
       setMerchantBalanceTransfer(
         (
-          await axios.get('/finance/merchant-balance-transfer')
+          await axios.get('/transaction/main')
         ).data,
       );
     } catch (err: any) {
@@ -145,6 +145,7 @@ export default function (props: WithMerchantPageProps) {
           alignItems={'start'}
           gap={'16px'}
           direction={{ base: 'column', md: 'row' }}
+          wrap={'wrap'}
         >
           {/* Balance Saldo Only On Production */}
           {props.merchant.type === 'PRODUCTION' && (
@@ -173,7 +174,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex>
+              <Flex mb={'40px'}>
                 <Box minWidth={'300px'}>
                   <Flex>
                     <Text
@@ -235,41 +236,20 @@ export default function (props: WithMerchantPageProps) {
                       </Flex>
                     </Button>
                   )} */}
-                  {merchant_balance_transfer !== null && (
-                    <Flex mt={'24px'} direction={'column'}>
-                      {!props.merchant.blocked ? (
-                        <Flex direction={'row'}>
-                          <Image
-                            my={'auto'}
-                            mr={'20px'}
-                            src={`/logos/${merchant_balance_transfer?.assign_payment_method.channel.photo_file_name}`}
-                            width={'52px'}
-                          />
-                          <Flex direction={'column'}>
-                            <Text
-                              fontSize={{ base: '14px', md: '20px' }}
-                              fontWeight={700}
-                              my={'auto'}
-                              textColor={'#E70000'}
-                            >
-                              {merchant_balance_transfer?.virtual_account}
-                            </Text>
-                          </Flex>
-                        </Flex>
-                      ) : (
+                  {props.merchant.blocked && (
+                    <Flex mt={'24px'} direction={'column'}>     
                         <Flex direction={'row'}>
                           <Flex direction={'column'}>
                             <Text
                               fontSize={{ base: '14px', md: '20px' }}
                               fontWeight={700}
                               my={'auto'}
-                              textColor={'#E70000'}
+                              textColor={'#2394E5'}
                             >
                               Merchant Blocked
                             </Text>
                           </Flex>
                         </Flex>
-                      )}
                     </Flex>
                   )}
                 </Box>
@@ -303,7 +283,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex mb={'64px'}>
+              <Flex mb={'40px'}>
                 <Box>
                   <Text
                     size={'52px'}
@@ -350,7 +330,7 @@ export default function (props: WithMerchantPageProps) {
                 bottom={0}
                 right={0}
               />
-              <Flex mb={'64px'}>
+              <Flex mb={'40px'}>
                 <Box>
                   <Text
                     size={'52px'}

@@ -43,6 +43,12 @@ import { TableSearchFilter } from '@/components/table-search-filter/TableSearchF
 import moment from 'moment';
 import 'moment/locale/id';
 import { debounce } from 'lodash';
+import { COLORS } from "@/constant";
+
+const {
+    PRIMARY,
+    PRIMARY_DARK
+} = COLORS;
 
 export const getServerSideProps = generateGetServerSideProps('Customer');
 
@@ -266,6 +272,17 @@ export default function (props: WithMerchantPageProps) {
     initCustomer();
   }, [initCustomer]);
 
+  useEffect(() => {
+    console.log('=====totalpage=====')
+    console.log(total_page, page)
+    if (page >= 1) {
+      console.log('test')
+      setPage(0)
+    }
+  }, [total_page])
+  console.log(list_customer)
+
+
   // const debouncedGetListCustomer = useCallback(
   //   debounce(() => {
   //     getListCustomer();
@@ -314,7 +331,7 @@ export default function (props: WithMerchantPageProps) {
             }}
             color={'white'}
             borderRadius={'8px'}
-            bg={'#E70000'}
+            bg={'#2394E5'}
             _hover={{
               bg: '#AA0000',
             }}
@@ -580,9 +597,9 @@ export default function (props: WithMerchantPageProps) {
                 onClick={submit}
                 borderRadius={'8px'}
                 color={'white'}
-                bg={'#e70000'}
+                bg={PRIMARY}
                 _hover={{
-                  bg: '#C70606',
+                  bg: PRIMARY_DARK,
                 }}
               >
                 Add
