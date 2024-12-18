@@ -258,9 +258,14 @@ export default function Withdraw(props: WithMerchantPageProps) {
         ...transferForm,
         otp,
       });
-      setTransferStatus("success");
-      setOtpInvalid(false);
-      setCurrentStep(WithdrawStep.STATUS);
+      if(response.status === 200) {
+        setTransferStatus("success");
+        setTransferDescription("Transfer success");
+        setOtpInvalid(false);
+        setCurrentStep(WithdrawStep.STATUS);
+      } else {
+        throw new Error(`Unexpected response status: ${response.status}`);
+      }
     } catch (err: any) {
       localStorage.removeItem("otpToken");
       localStorage.removeItem("inquiryResponse");
