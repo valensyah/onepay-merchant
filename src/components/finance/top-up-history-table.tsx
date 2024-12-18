@@ -19,6 +19,7 @@ import JSZip from 'jszip';
 import { saveAs } from 'file-saver';
 import { OnModalReady } from '@/components/modal/ModalInfo';
 import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
+import { useDateRange } from '@/hooks/useDateRange';
 
 export function TopUpHistoryTable() {
   const toast = useToast();
@@ -28,10 +29,7 @@ export function TopUpHistoryTable() {
     { label: string; value: string }[]
   >([]);
   const [queryBank, setQueryBank] = useState<string>('');
-  const [range_date, setRangeDate] = useState<Date[]>([
-    moment().startOf('month').toDate(),
-    moment().endOf('month').toDate(),
-  ]);
+  const { range_date, setRangeDate } = useDateRange();
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);

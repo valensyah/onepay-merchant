@@ -1,4 +1,5 @@
 import { EmotionCacheProvider } from '@/EmotionCacheProvider'
+import { DateRangeProvider } from '@/hooks/useDateRange'
 import '@/styles/globals.css'
 // pages/_app.js
 import { ChakraProvider } from '@chakra-ui/react'
@@ -67,7 +68,9 @@ function MyApp({ Component, pageProps }: any) {
                     <meta name="viewport" content="width=device-width, initial-scale=1" />
                     <link rel="icon" href={'/icons/favicon.svg'} type="image/icon type"></link>
                 </Head>
-                <Component {...pageProps} />
+                <DateRangeProvider>
+                    <Component {...pageProps} />
+                </DateRangeProvider>
             </ChakraProvider>
         </EmotionCacheProvider>
     )
