@@ -180,7 +180,7 @@ export default function (props: WithMerchantPageProps) {
                 }
               </SkeletonText>
             </Flex>
-            <Flex direction={'row'} gap={'20px'}>
+            <Flex direction={'row'} gap={'20px'} visibility={'hidden'}>
               <Image
                 src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
                 width={'40px'}
@@ -263,7 +263,7 @@ export default function (props: WithMerchantPageProps) {
               color="#2D3748"
               isLoaded={!loading}
             >
-              {dashboardData?.transaction === null
+              {!dashboardData?.transaction?.total_paid_amount 
                 ? currencyFormatter.format(0)
                 : `${currencyFormatter.format(Number(dashboardData?.transaction.total_paid_amount))}`
               }
