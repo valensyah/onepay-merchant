@@ -52,7 +52,7 @@ export const NEW_SIDEBAR_DATA: MainSidebarGroup[] = [{
     href: "/main/withdraw",
     logo: "/icons/icon-send.svg",
     logoActive: "/icons/icon-red-send.svg",
-    role: [LegalEntityPICDataType.FINANCE, "ADMIN"],
+    role: ["ADMIN"],
   },
   // {
   //   label: 'Settlement Report',
