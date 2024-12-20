@@ -23,14 +23,16 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer, onB
 			<Box>
 				{/* Title and Subtitle */}
 				<VStack align="flex-start" spacing={2} mb={8}>
-					<Heading as="h1" color="#E70000" size="lg">
+					<Heading as="h1" color="#0085E4" size="lg">
 						Detail Account
 					</Heading>
-					<Text color="gray.600">
+					<Text color="gray.600" mb={5}>
 						Please correct your transaction before proceeding with the transfer
 					</Text>
+					<hr/>
 				</VStack>
 
+				<Text fontWeight="bold" fontSize="xl" mb={5} color={'#0085E4'}>{inquiryResponse?.customer_name}</Text>
 				{/* Details Grid */}
 				<Grid
 					templateColumns="repeat(2, 1fr)"
@@ -102,7 +104,7 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer, onB
 
 				{/* Continue Button */}
 				<Button
-					bg="#E70000"
+					bg="#0085E4"
 					color="white"
 					size="lg"
 					borderRadius="full"
