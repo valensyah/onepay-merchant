@@ -45,7 +45,7 @@ const WithdrawStatus = ({ description, status, detailAccount }: WithdrawStatusPr
           </Flex>
           <Flex direction={'column'} gap={'30px'}>
             <Text fontSize="xl" fontWeight="bold" color={'#E70000'}>
-              PT System House Indonesia
+              { detailAccount?.customer_name }
             </Text>
             {/* Details Grid */}
             <Grid
