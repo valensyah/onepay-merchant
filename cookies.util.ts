@@ -13,10 +13,14 @@ export function getServerTokenCookie(req: any): string | undefined {
   return req.cookies[cookies_name];
 }
 
-async function checkRole (access: any, profile: GetProfile) {
+async function checkRole(access: string[], profile: GetProfile) {
+  console.log('Role:', profile.merchantUser.role);
+  console.log('Access:', access);
   if (!access.includes(profile.merchantUser.role)) {
     return "UNAUTHORIZED";
   }
+
+  return "AUTHORIZED";
 }
 
 export interface GetProfile {
@@ -131,8 +135,8 @@ async function _getServerSideProps(req: any, page_name: any): Promise<GetServerS
         }
       }
     }
-  } else if (page_name === 'Withdraw') {
-    const access = ["ADMIN", LegalEntityPICDataType.FINANCE];
+  } else if (page_name.toLowerCase() === 'withdraw') {
+    const access = ["ADMIN"];
     const roleCheck = await checkRole(access, profile);
     if (roleCheck === "UNAUTHORIZED") {
       return {
@@ -151,7 +155,6 @@ async function _getServerSideProps(req: any, page_name: any): Promise<GetServerS
       }
     }
   }
-
   return {
     props: {
       merchant: profile.merchant,
@@ -181,6 +184,7 @@ function getIpFromRequest(req: any): string{
 export const generateGetServerSideProps = (page_name: string) => setup(async (context: any) => {
   const token = getServerTokenCookie(context);
   console.log(token)
+  console.log('Page Name:',page_name)
 
   if (token) {
     try {
