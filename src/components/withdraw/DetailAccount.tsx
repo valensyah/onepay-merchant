@@ -81,7 +81,9 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer, onB
 								</Text>
 								<Text>
 									<Text as="span" color="gray.400">RP </Text>
-									<Text as="span" color="gray.700">{numberFormatter.format(inquiryResponse?.fee_final || 0)}</Text>
+									<Text as="span" color="gray.700">{numberFormatter.format((Number(inquiryResponse?.fee_final) ?? 0) + 
+									((Number(inquiryResponse?.aditional_fee_final) ?? 0) / 100) *
+									 (Number(inquiryResponse?.amount) ?? 0))}</Text>
 								</Text>
 							</Box>
 						</VStack>

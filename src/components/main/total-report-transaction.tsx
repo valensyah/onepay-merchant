@@ -64,32 +64,34 @@ const TotalReportTransaction: React.FC<Props> = ({ startDate, endDate, data }) =
           borderRadius="xl"
           border="1px solid"
           borderColor="green.100"
+          padding={4}
         >
           <Text fontSize="15px" color="#555770" mb={4} fontWeight={600}>
             Cash in
           </Text>
           <Flex >
             <TransactionCard
-              title="Success"
-              count={data?.transaction.count_paid_transaction ?? 0}
-              amount={data?.transaction.total_paid_amount ?? 0}
+              title="Settled"
+              count={data?.transaction.count_settled_transaction ?? 0}
+              // amount={data?.transaction.total_settled_amount ?? 0}
               isFirst
             />
             <Divider color={'green.100'} orientation="vertical" mx={4} />
             <TransactionCard
               title="Paid"
-              count={data?.transaction.count_settled_transaction ?? 0}
-              amount={data?.transaction.total_settled_amount ?? 0}
+              count={data?.transaction.count_paid_transaction ?? 0}
+              // amount={data?.transaction.total_settled_amount ?? 0}
             />
             <TransactionCard
               title="Failed"
               count={data?.transaction.count_failed_transaction ?? 0}
-              amount={data?.transaction.total_failed_amount ?? 0}
+  
+              // amount={data?.transaction.total_failed_amount ?? 0}
             />
             <TransactionCard
               title="UnPaid"
               count={data?.transaction.count_unpaid_transaction ?? 0}
-              amount={data?.transaction.total_unpaid_amount ?? 0}
+              // amount={data?.transaction.total_unpaid_amount ?? 0}
             />
           </Flex>
         </Box>
