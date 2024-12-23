@@ -55,7 +55,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
   // Transform the data to ensure proper date formatting
   const transformedData = data.map(item => ({
     ...item,
-    date: moment(item.date).format('YYYY-MM-DD'),
+    date: moment(item.date).startOf('day').format('YYYY-MM-DD'),
     value_cash_in: Number(item.value_cash_in) || 0,
     value_cash_out: Number(item.value_cash_out) || 0
   }));
