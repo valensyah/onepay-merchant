@@ -93,6 +93,8 @@ export default function (props: WithMerchantPageProps) {
     value_cash_out: item.value_cash_out,
   })); 
 
+  console.log("dailyStats" , dailyStats);
+
   useEffect(() => {
     init();
     getDashboardStatsData();
@@ -206,11 +208,11 @@ export default function (props: WithMerchantPageProps) {
             </Box>
           )}
           <TotalReportVolume stats={dashboardData} />
-          {/* <TrafficVolumeTransaction
+          <TrafficVolumeTransaction
             startDate={range_date[0]}
             endDate={range_date[1]}
             data={dailyStats ?? []}
-          /> */}
+          />
           <TotalReportTransaction data={dashboardData} startDate={range_date[0]} endDate={range_date[1]} />
         </Flex>
       </Flex>
