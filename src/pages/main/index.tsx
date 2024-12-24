@@ -53,8 +53,8 @@ export default function (props: WithMerchantPageProps) {
     try {
       const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
         params: {
-          start_date: range_date[0],
-          end_date: range_date[1],
+          start_date: moment(range_date[0]).format('YYYY-MM-DD'),
+          end_date: moment(range_date[1]).format('YYYY-MM-DD'),
         },
       });
       setDashboardData(dashboradResponse.data);
