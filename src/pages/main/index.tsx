@@ -16,6 +16,7 @@ import { XInputRangeDate } from '@/components/form/input/XInputRangeDate';
 import { DashboardStatsData } from '@/components/main/interface';
 import TrafficVolumeTransaction from '@/components/main/traffic-volume-card';
 import TotalReportTransaction from '@/components/main/total-report-transaction';
+import moment from 'moment';
 
 
 export const getServerSideProps = generateGetServerSideProps('Dashboard');
@@ -60,7 +61,7 @@ export default function (props: WithMerchantPageProps) {
       setDashboardData(dashboradResponse.data);
     } catch (error: any) {
       toast({
-        description: error.response.data.toString(),
+        description: error.response?.data?.message ?? 'Failed to get dashboard data',
         ...defaultErrorToastProps
       });
     } finally {
