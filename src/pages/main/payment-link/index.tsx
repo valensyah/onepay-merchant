@@ -251,7 +251,7 @@ export default function (props: WithMerchantPageProps) {
               color={'white'}
               bg={'#2394E5'}
               _hover={{
-                bg: '#AA0000',
+                bg: '#0161A5',
               }}
               borderRadius={'8px'}
             >
@@ -314,7 +314,7 @@ export default function (props: WithMerchantPageProps) {
               leftIcon={<Image src={'/icons/icon-export.svg'} />}
               bg={'#2394E5'}
               _hover={{
-                bg: '#AA0000',
+                bg: '#0161A5',
               }}
               borderRadius={'8px'}
               color={'white'}
@@ -451,7 +451,7 @@ export default function (props: WithMerchantPageProps) {
                           fontSize={'.95em'}
                           bg={'#2394E5'}
                           _hover={{
-                            bg: '#AA0000',
+                            bg: '#0161A5',
                           }}
                           borderRadius={'8px'}
                           color={'white'}
@@ -576,7 +576,7 @@ export default function (props: WithMerchantPageProps) {
                   onClick={onClose}
                   bg={'#E70000'}
                   _hover={{
-                    bg: '#AA0000',
+                    bg: '#0161A5',
                   }}
                 >
                   Close

@@ -189,7 +189,7 @@ export default function ResetPasswordPage() {
               color={'white'}
               bg={'#E70000'}
               _hover={{
-                bg: '#AA0000',
+                bg: '#0161A5',
               }}
               borderRadius={'8px'}>
               Change Password

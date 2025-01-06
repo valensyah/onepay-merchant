@@ -114,7 +114,7 @@ export function ModalSuccessPaymentLink(props: ModalSuccessPaymentLinkProps) {
           border={'solid 1px #E70000'}
           bg={'#E70000'}
           _hover={{
-            bg: '#AA0000',
+            bg: '##0161A5',
           }}
           color={'white'}
           onClick={props.onCreateNew}

@@ -58,7 +58,7 @@ export function ModalLoginNotVerified(props: ModalLoginNotVerifiedProps) {
           color={'white'}
           bg={'#E70000'}
           _hover={{
-            bg: '#AA0000',
+            bg: '#0161A5',
           }} isLoading={loading}>
           Resend Email
         </AButton>
