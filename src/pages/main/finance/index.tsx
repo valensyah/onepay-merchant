@@ -34,7 +34,7 @@ enum FinanceTabType {
 
 export default function (props: WithMerchantPageProps) {
   const [active_tab, setActiveTab] = useState<FinanceTabType>(
-    FinanceTabType.TOP_UP,
+    FinanceTabType.TRANSFER,
   );
   const { range_date } = useDateRange();
   const [isLoadingStats, setIsLoadingStats] = useState<boolean>(false);
@@ -278,10 +278,10 @@ export default function (props: WithMerchantPageProps) {
             active={active_tab}
             onChange={setActiveTab}
             tabs={[
-              {
-                label: 'History Topup',
-                key: FinanceTabType.TOP_UP,
-              },
+              // {
+              //   label: 'History Topup',
+              //   key: FinanceTabType.TOP_UP,
+              // },
               {
                 label: 'History Transfer',
                 key: FinanceTabType.TRANSFER,
