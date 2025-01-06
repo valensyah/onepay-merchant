@@ -3246,7 +3246,7 @@ export default function OnboardingPage() {
                 color={'white'}
                 bg={'#E70000'}
                 _hover={{
-                  bg: '#AA0000',
+                  bg: '#0161A5',
                 }}
               >
                 Next
@@ -3261,7 +3261,7 @@ export default function OnboardingPage() {
                   color={'white'}
                   bg={'#E70000'}
                   _hover={{
-                    bg: '#AA0000',
+                    bg: '#0161A5',
                   }}
                 >
                   Submit
@@ -3316,7 +3316,7 @@ export default function OnboardingPage() {
                 color={'white'}
                 bg={'#E70000'}
                 _hover={{
-                  bg: '#AA0000',
+                  bg: '#0161A5',
                 }}
               >
                 Next
@@ -3331,7 +3331,7 @@ export default function OnboardingPage() {
                   color={'white'}
                   bg={'#E70000'}
                   _hover={{
-                    bg: '#AA0000',
+                    bg: '#0161A5',
                   }}
                 >
                   Submit

@@ -196,7 +196,7 @@ export default function (props: WithMerchantPageProps) {
             color={'white'}
             bgColor={'#E70000'}
             _hover={{
-              bg: '#AA0000',
+              bg: '#0161A5',
             }}>
             Export
           </AButton>
