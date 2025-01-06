@@ -45,7 +45,7 @@ import { Transaction } from 'data-design/src/entity/Transaction.entity';
 import moment from 'moment';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
-import { useCallback, useEffect, useState } from 'react';
+import { use, useCallback, useEffect, useState } from 'react';
 import {
   generateGetServerSideProps,
   WithMerchantPageProps,
@@ -54,6 +54,8 @@ import { saveAs } from 'file-saver';
 import JSZip from 'jszip';
 import { ModalInfo, OnModalReady } from "@/components/modal/ModalInfo";
 import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
+import { DashboardStatsData } from '@/components/main/interface';
+import TransactionVolumeCard from '@/components/transaction/TransactionVolumeCard';
 
 export const getServerSideProps = generateGetServerSideProps('Transaction');
 
@@ -77,9 +79,8 @@ const dummyData: dummy = {
 };
 
 export default function (props: WithMerchantPageProps) {
-  const [loading_balance, setLoadingBalance] = useState<boolean>(false);
-  const [loading_total_transaction, setLoadingTotalTransaction] =
-    useState<boolean>(false);
+  const [dashboardData, setDashboardData] = useState<DashboardStatsData | null>(null);
+  const [loading_dashboard, setLoadingDashboard] = useState<boolean>(false);
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [loading_update_status, setLoadingUpdateStatus] =
@@ -87,8 +88,6 @@ export default function (props: WithMerchantPageProps) {
   const [callback_url, setCallbackUrl] = useState<string>('');
   const [loading_resend_webhook, setLoadingResendWebhook] =
     useState<boolean>(false);
-  const [balance, setBalance] = useState<number>(0);
-  const [total_transaction, setTotalTransaction] = useState<number>(0);
   const [list_transaction, setListTransaction] = useState<
     IPagination<Transaction>
   >({
@@ -117,60 +116,28 @@ export default function (props: WithMerchantPageProps) {
   const router = useRouter();
   const toast = useToast();
   let { filter } = router.query;
-
-  async function getBalance() {
-    setLoadingBalance(true);
-
+  
+  async function getDashboardStatsData() {
+    setLoadingDashboard(true);
     try {
-      setBalance(
-        (
-          await axios.get('/balance', {
-            params: {
-              ref_id,
-              status: status_transaction,
-              start_date: moment(range_date[0]).format('YYYY-MM-DD'),
-              end_date: moment(range_date[1]).format('YYYY-MM-DD'),
-              ...(filter && { filter }),
-            },
-          })
-        ).data,
-      );
-    } catch (err: any) {
+      const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
+        params: {
+          start_date: range_date[0],
+          end_date: range_date[1],
+        },
+      });
+      setDashboardData(dashboradResponse.data);
+    } catch (error: any) {
       toast({
-        description: err.response.data.toString(),
-        ...defaultErrorToastProps,
+        description: error.response.data.toString(),
+        ...defaultErrorToastProps
       });
     } finally {
-      setLoadingBalance(false);
+      setLoadingDashboard(false);
     }
   }
 
-  async function getTotalTransaction() {
-    setLoadingTotalTransaction(true);
 
-    try {
-      setTotalTransaction(
-        (
-          await axios.get('/total-transaction', {
-            params: {
-              ref_id,
-              status: status_transaction,
-              start_date: moment(range_date[0]).format('YYYY-MM-DD'),
-              end_date: moment(range_date[1]).format('YYYY-MM-DD'),
-              ...(filter && { filter }),
-            },
-          })
-        ).data,
-      );
-    } catch (err: any) {
-      toast({
-        description: err.response.data.toString(),
-        ...defaultErrorToastProps,
-      });
-    } finally {
-      setLoadingTotalTransaction(false);
-    }
-  }
 
   const getListTransaction = useCallback(async () => {
     setLoading(true);
@@ -302,8 +269,6 @@ export default function (props: WithMerchantPageProps) {
       UpdateVoid.onClose();
       UpdateRefund.onClose();
       getListTransaction();
-      getTotalTransaction();
-      getBalance();
     } catch (err: any) {
       toast({
         description: err.response.data.toString(),
@@ -350,8 +315,6 @@ export default function (props: WithMerchantPageProps) {
       });
       modalResend.onClose();
       getListTransaction();
-      getTotalTransaction();
-      getBalance();
     } catch (err: any) {
       toast({
         description: err.response.data.toString(),
@@ -374,20 +337,20 @@ export default function (props: WithMerchantPageProps) {
       });
       setPage(0);
       setListTransaction({ total: 0, data: [] });
-      setTotalTransaction(0);
-      setBalance(0);
+      setDashboardData(null);
       return;
     }
 
     const fetchData = async () => {
       await getListTransaction();
-      await getTotalTransaction();
-      await getBalance();
+      await getDashboardStatsData();
     };
 
     fetchData();
   }, [ref_id, status_transaction, range_date, page, limit, filter]);
-
+  useEffect(() => {
+    getDashboardStatsData();
+  }, []);
   console.log('list', list_transaction);
 
   return (
@@ -402,33 +365,12 @@ export default function (props: WithMerchantPageProps) {
           {modalResendWebhook(transaction)}
           {/* {modalUpdateStatus(transaction)} */}
         </Portal>
-        <Flex
-          borderRadius={'12px'}
-          bg={'#FFF'}
-          p={'24px 24px'}
-          justify={'space-between'}
-          alignItems={'center'}
-        >
-          <Flex gap={'24px'}>
-            <Image src={'/icons/transaction-balance.svg'} width={'60px'} />
-            <Flex direction={'column'}>
-              <Text fontSize={'.9em'}>Total Volume Settled Transaction</Text>
-              <Skeleton isLoaded={!loading_balance}>
-                <Text fontSize={'24px'} fontWeight={700}>
-                  {currencyFormatter.format(balance)}
-                </Text>
-              </Skeleton>
-            </Flex>
-          </Flex>
-          <Flex direction={'column'}>
-            <Text fontSize={'.9em'}>Transaction Count</Text>
-            <Skeleton isLoaded={!loading_total_transaction}>
-              <Text fontWeight={700} fontSize={'1.2em'} textAlign={'right'}>
-                {numberFormatter.format(total_transaction)}
-              </Text>
-            </Skeleton>
-          </Flex>
-        </Flex>
+        {dashboardData && (
+            <TransactionVolumeCard
+              data={dashboardData}
+              loading_balance={loading_dashboard}
+            />
+        )}
         <Flex
           borderRadius={'12px'}
           bg={'#FFF'}
@@ -472,10 +414,19 @@ export default function (props: WithMerchantPageProps) {
             data={{
               header: [
                 {
-                  label: 'Date and Time',
+                  label: 'Created Date',
                   key: 'created_at',
                   renderValue(row: Transaction) {
                     return moment(row.created_at).format('YYYY-MM-DD HH:mm');
+                  },
+                },
+                {
+                  label: 'Settled Date',
+                  key: 'settled_date',
+                  renderValue(row: Transaction) {
+                    return row.settlement_date
+                      ? moment(row.settlement_date).format('YYYY-MM-DD HH:mm')
+                      : '-';
                   },
                 },
                 {
