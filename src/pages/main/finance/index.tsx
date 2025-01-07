@@ -263,9 +263,9 @@ export default function (props: WithMerchantPageProps) {
               color="#2D3748"
               isLoaded={!loading}
             >
-              {!dashboardData?.transaction?.total_paid_amount 
+              {!dashboardData?.send_money?.sum_amount_success 
                 ? currencyFormatter.format(0)
-                : `${currencyFormatter.format(Number(dashboardData?.transaction.total_paid_amount))}`
+                : `${currencyFormatter.format(Number(dashboardData?.send_money.sum_amount_success))}`
               }
             </SkeletonText>
           </Flex>
