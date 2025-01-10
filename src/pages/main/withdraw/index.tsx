@@ -4,7 +4,7 @@ import {
   generateGetServerSideProps,
   WithMerchantPageProps,
 } from "cookies.util";
-import { useCallback, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { defaultErrorToastProps } from "@/util";
 import {
@@ -320,11 +320,11 @@ export default function Withdraw(props: WithMerchantPageProps) {
   useEffect(() => {
     // Function to handle storage cleanup
     const checkAndClearStorage = () => {
-        const currentPath = window.location.pathname;
-        console.log('Current path:', currentPath); // Debug log
-        
+        const currentPath = window.location.pathname;       
         if (!currentPath.includes('/main/withdraw')) {
-            console.log('Clearing storage - not on withdraw page'); // Debug log
+            clearWithdrawStorage();
+        } 
+        if (currentStep === WithdrawStep.STATUS) {
             clearWithdrawStorage();
         }
     };
@@ -341,7 +341,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         router.events.off('routeChangeStart', checkAndClearStorage);
         checkAndClearStorage();
     };
-  }, [router, clearWithdrawStorage]);
+  }, [router, clearWithdrawStorage, currentStep]);
 
   useEffect(() => {
     const savedInquiryResponse = localStorage.getItem("inquiryResponse");
@@ -360,6 +360,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
     getBalance();
   }, [getBalance, router.pathname, clearWithdrawStorage]);
 
+  
   const renderStep = () => {
     switch (currentStep) {
       case WithdrawStep.ACCOUNT_FORM:
