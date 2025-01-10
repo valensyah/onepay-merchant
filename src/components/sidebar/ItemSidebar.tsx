@@ -16,6 +16,20 @@ export interface ItemSidebarProps {
 }
 
 export function ItemSidebar(props: ItemSidebarProps) {
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (!has_children) {
+        // If navigating away from withdraw, clear storage
+        if (!props.data.href?.includes('/main/withdraw')) {
+            localStorage.removeItem("inquiryResponse");
+            localStorage.removeItem("otpToken");
+        }
+    } else {
+        e.preventDefault();
+        setOpen(!open);
+    }
+};
+
   const router = useRouter();
   const match_router_path = router.query ? router.asPath === props.data.href : router.pathname === props.data.href;
   const match_children_router_path = (props.data.children ?? []).reduce((acc: boolean, curr: SidebarData) => acc || (router.query ? router.asPath === curr.href : router.asPath === curr.href), false);
@@ -38,12 +52,7 @@ export function ItemSidebar(props: ItemSidebarProps) {
         <Flex
           direction={'column'}>
           <Link
-            onClick={() => {
-              if (!has_children) {
-                return;
-              }
-              setOpen(!open);
-            }}
+            onClick={handleClick}
             href={has_children ? undefined : props.data.href}>
             <Flex
               p={'16px 30px'}
