@@ -274,7 +274,7 @@ export default function (props: WithMerchantPageProps) {
           color={'white'}
           bg={'#2394E5'}
           _hover={{
-            bg: '#AA0000',
+            bg: '#0161A5',
           }}
         >
           + Add New User
@@ -630,7 +630,7 @@ export default function (props: WithMerchantPageProps) {
                 onClick={submit}
                 bg={'#2394E5'}
                 _hover={{
-                  bg: '#AA0000',
+                  bg: '#0161A5',
                 }}
               >
                 Save & Send Invitation
@@ -826,7 +826,7 @@ export default function (props: WithMerchantPageProps) {
                 borderRadius={'8px'}
                 bg={'#2394E5'}
                 _hover={{
-                  bg: '#AA0000',
+                  bg: '#0161A5',
                 }}
                 onClick={() => updateMerchantUser(merchantUser)}
               >
