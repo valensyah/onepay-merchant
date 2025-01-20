@@ -315,7 +315,7 @@ export function TransferHistoryTable() {
             color={'white'}
             bg={'#2394E5'}
             _hover={{
-              bg: '#AA0000',
+              bg: '#0161A5',
             }}
             borderRadius={'8px'}
           >

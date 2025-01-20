@@ -16,11 +16,29 @@ export interface ItemSidebarProps {
 }
 
 export function ItemSidebar(props: ItemSidebarProps) {
+
+  const handleClick = (e: React.MouseEvent) => {
+    if (!has_children) {
+        // If navigating away from withdraw, clear storage
+        if (!props.data.href?.includes('/main/withdraw')) {
+            localStorage.removeItem("inquiryResponse");
+            localStorage.removeItem("otpToken");
+        }
+    } else {
+        e.preventDefault();
+        setOpen(!open);
+    }
+};
+
   const router = useRouter();
   const match_router_path = router.query ? router.asPath === props.data.href : router.pathname === props.data.href;
   const match_children_router_path = (props.data.children ?? []).reduce((acc: boolean, curr: SidebarData) => acc || (router.query ? router.asPath === curr.href : router.asPath === curr.href), false);
   const current_path = router.pathname.split('/').slice(0, 3).join('/');
-  const isSamePath = current_path === props.data.href;
+  let isSamePath = false
+  if (router.query && router.query.filter && props.data.href) {
+    const filter = Array.isArray(router.query.filter) ? router.query.filter[0] : router.query.filter;
+    isSamePath = props.data.href.includes(filter);
+  }
   const has_children = (props.data.children ?? []).length > 0;
   const [open, setOpen] = useState<boolean>(match_children_router_path);
   let show = false;
@@ -38,12 +56,7 @@ export function ItemSidebar(props: ItemSidebarProps) {
         <Flex
           direction={'column'}>
           <Link
-            onClick={() => {
-              if (!has_children) {
-                return;
-              }
-              setOpen(!open);
-            }}
+            onClick={handleClick}
             href={has_children ? undefined : props.data.href}>
             <Flex
               p={'16px 30px'}
@@ -61,9 +74,9 @@ export function ItemSidebar(props: ItemSidebarProps) {
                   w={'1.4em'}
                   h={'1.4em'}
                   objectFit={'contain'}
-                  src={match_router_path ? props.data.logoActive : props.data.logo} />}
+                  src={(match_router_path || isSamePath) && (props.level && props.level > 0) ? props.data.logoActive : props.data.logo} />}
                 <Text
-                  color={match_router_path ? '#2394E5' : ''}
+                  color={(match_router_path || isSamePath) && (props.level && props.level > 0) ? '#2394E5' : ''}
                   fontSize={'.9em'}
                   display={{ base: 'none', md: 'block' }}>
                   {props.data.label}
@@ -75,7 +88,7 @@ export function ItemSidebar(props: ItemSidebarProps) {
                 transform={`rotate(${open ? 180 : 0}deg)`}
                 transition={'200ms'}
                 objectFit={'contain'}
-                src={match_router_path ? '/icons/icon-arrow-down-red.svg' : '/icons/icon-arrow-down.svg'} />}
+                src={(match_router_path || isSamePath) && (props.level && props.level > 0) ? '/icons/icon-arrow-down-red.svg' : '/icons/icon-arrow-down.svg'} />}
             </Flex>
           </Link>
           <Box>

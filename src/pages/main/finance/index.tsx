@@ -34,7 +34,7 @@ enum FinanceTabType {
 
 export default function (props: WithMerchantPageProps) {
   const [active_tab, setActiveTab] = useState<FinanceTabType>(
-    FinanceTabType.TOP_UP,
+    FinanceTabType.TRANSFER,
   );
   const { range_date } = useDateRange();
   const [isLoadingStats, setIsLoadingStats] = useState<boolean>(false);
@@ -180,7 +180,7 @@ export default function (props: WithMerchantPageProps) {
                 }
               </SkeletonText>
             </Flex>
-            <Flex direction={'row'} gap={'20px'}>
+            <Flex direction={'row'} gap={'20px'} visibility={'hidden'}>
               <Image
                 src={`/logos/${merchant_balance_transfer?.assign_payment_method?.channel?.photo_file_name?.toLowerCase()}`}
                 width={'40px'}
@@ -263,9 +263,9 @@ export default function (props: WithMerchantPageProps) {
               color="#2D3748"
               isLoaded={!loading}
             >
-              {dashboardData?.transaction === null
+              {!dashboardData?.send_money?.sum_amount_success 
                 ? currencyFormatter.format(0)
-                : `${currencyFormatter.format(Number(dashboardData?.transaction.total_paid_amount))}`
+                : `${currencyFormatter.format(Number(dashboardData?.send_money.sum_amount_success))}`
               }
             </SkeletonText>
           </Flex>
@@ -278,10 +278,10 @@ export default function (props: WithMerchantPageProps) {
             active={active_tab}
             onChange={setActiveTab}
             tabs={[
-              {
-                label: 'History Topup',
-                key: FinanceTabType.TOP_UP,
-              },
+              // {
+              //   label: 'History Topup',
+              //   key: FinanceTabType.TOP_UP,
+              // },
               {
                 label: 'History Transfer',
                 key: FinanceTabType.TRANSFER,

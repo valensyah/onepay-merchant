@@ -16,6 +16,7 @@ import { XInputRangeDate } from '@/components/form/input/XInputRangeDate';
 import { DashboardStatsData } from '@/components/main/interface';
 import TrafficVolumeTransaction from '@/components/main/traffic-volume-card';
 import TotalReportTransaction from '@/components/main/total-report-transaction';
+import moment from 'moment';
 
 
 export const getServerSideProps = generateGetServerSideProps('Dashboard');
@@ -53,14 +54,14 @@ export default function (props: WithMerchantPageProps) {
     try {
       const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
         params: {
-          start_date: range_date[0],
-          end_date: range_date[1],
+          start_date: moment(range_date[0]).format('YYYY-MM-DD'),
+          end_date: moment(range_date[1]).format('YYYY-MM-DD'),
         },
       });
       setDashboardData(dashboradResponse.data);
     } catch (error: any) {
       toast({
-        description: error.response.data.toString(),
+        description: error.response?.data?.message ?? 'Failed to get dashboard data',
         ...defaultErrorToastProps
       });
     } finally {
@@ -92,6 +93,8 @@ export default function (props: WithMerchantPageProps) {
     value_cash_in: item.value_cash_in,
     value_cash_out: item.value_cash_out,
   })); 
+
+  console.log("dailyStats" , dailyStats);
 
   useEffect(() => {
     init();
@@ -206,11 +209,11 @@ export default function (props: WithMerchantPageProps) {
             </Box>
           )}
           <TotalReportVolume stats={dashboardData} />
-          {/* <TrafficVolumeTransaction
+          <TrafficVolumeTransaction
             startDate={range_date[0]}
             endDate={range_date[1]}
             data={dailyStats ?? []}
-          /> */}
+          />
           <TotalReportTransaction data={dashboardData} startDate={range_date[0]} endDate={range_date[1]} />
         </Flex>
       </Flex>

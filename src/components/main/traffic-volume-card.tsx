@@ -32,11 +32,13 @@ const CustomTooltip = ({ active, payload, label }: any) => {
         border="1px solid"
         borderColor="gray.200"
       >
-        <Text fontWeight="bold">
-          {`IDR ${payload[0].value.toLocaleString()}`}
-        </Text>
+        {payload.map((pld: any, index: number) => (
+          <Text key={index} fontWeight="bold" color={pld.stroke}>
+            {`${pld.name}: IDR ${pld.value?.toLocaleString() ?? 0}`}
+          </Text>
+        ))}
         <Text fontSize="sm" color="gray.500">
-          {`${label}-08-2024`}
+          {moment(label).format('DD MMM YYYY')}
         </Text>
       </Box>
     );
@@ -44,11 +46,21 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
+
 const TrafficVolumeTransaction: React.FC<Props> = ({
   startDate,
   endDate,
   data,
 }) => {
+  // Transform the data to ensure proper date formatting
+  const transformedData = data.map(item => ({
+    ...item,
+    date: moment(item.date).startOf('day').format('YYYY-MM-DD'),
+    value_cash_in: Number(item.value_cash_in) || 0,
+    value_cash_out: Number(item.value_cash_out) || 0
+  }));
+
+  console.log("transformedData", transformedData);
 
   // Format Y-axis labels
   const formatYAxis = (value: number) => `${currencyFormatter.format(value)}`;
@@ -93,6 +105,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
             tickLine={false}
             axisLine={false}
             padding={{ left: 30, right: 30 }}
+            tickFormatter={(value) => moment(value).format('DD MMM')}
           />
           <YAxis
             tickFormatter={formatYAxis}

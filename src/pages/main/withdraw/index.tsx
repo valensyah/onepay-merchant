@@ -4,7 +4,7 @@ import {
   generateGetServerSideProps,
   WithMerchantPageProps,
 } from "cookies.util";
-import { useCallback, useEffect, useState } from "react";
+import { use, useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { defaultErrorToastProps } from "@/util";
 import {
@@ -18,7 +18,7 @@ import DetailAccount from "@/components/withdraw/DetailAccount";
 import OtpVerification from "@/components/withdraw/OtpVerification";
 import WithdrawStatus from "@/components/withdraw/WithdrawStatus";
 import { AuthActionType } from "data-design/src/entity/MerchantUserAuth.entity";
-import { useRouter } from "next/router";
+import router, { useRouter } from "next/router";
 import { MerchantTopup } from "data-design/src/entity/MerchantTopup.entity";
 
 export const getServerSideProps = generateGetServerSideProps("Withdraw");
@@ -146,6 +146,22 @@ export default function Withdraw(props: WithMerchantPageProps) {
     }
   };
 
+  const clearWithdrawStorage = useCallback(() => {
+    try {
+        console.log('Storage before clear:', {
+            inquiryResponse: localStorage.getItem('inquiryResponse'),
+            otpToken: localStorage.getItem('otpToken')
+        });
+        
+        localStorage.removeItem("inquiryResponse");
+        localStorage.removeItem("otpToken");
+        
+        console.log('Storage cleared successfully');
+    } catch (error) {
+        console.error('Error clearing storage:', error);
+    }
+  }, []);
+
   const handleContinueTransfer = async () => {
     setTransferForm({
       ...transferForm,
@@ -187,10 +203,10 @@ export default function Withdraw(props: WithMerchantPageProps) {
           action_type: AuthActionType.WITHDRAW,
           otp_token: inquiryResponse?.auth_token,
         });
-  
+
         setOtpResendAttempts(otpResendAttempts + 1);
         console.log("First Resend Response:", response);
-  
+
         if (response.status === 200) {
           localStorage.setItem("otpToken", response.data);
           toast({
@@ -202,17 +218,19 @@ export default function Withdraw(props: WithMerchantPageProps) {
         } else {
           throw new Error(`Unexpected response status: ${response.status}`);
         }
-      }
-      else if (otpResendAttempts > 0 && localStorage.getItem("otpToken") !== null) {
+      } else if (
+        otpResendAttempts > 0 &&
+        localStorage.getItem("otpToken") !== null
+      ) {
         const response = await axios.post("/resend-otp", {
           email: props.merchantUser.email,
           action_type: AuthActionType.WITHDRAW,
           otp_token: localStorage.getItem("otpToken"),
         });
-  
+
         setOtpResendAttempts(otpResendAttempts + 1);
         console.log(`Resend Attempt ${otpResendAttempts + 1}:`, response);
-  
+
         if (response.status === 200) {
           localStorage.setItem("otpToken", response.data);
           toast({
@@ -258,7 +276,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         ...transferForm,
         otp,
       });
-      if(response.status === 200) {
+      if (response.status === 200) {
         setTransferStatus("success");
         setTransferDescription("Transfer success");
         setOtpInvalid(false);
@@ -300,21 +318,49 @@ export default function Withdraw(props: WithMerchantPageProps) {
   };
 
   useEffect(() => {
+    // Function to handle storage cleanup
+    const checkAndClearStorage = () => {
+        const currentPath = window.location.pathname;       
+        if (!currentPath.includes('/main/withdraw')) {
+            clearWithdrawStorage();
+        } 
+        if (currentStep === WithdrawStep.STATUS) {
+            clearWithdrawStorage();
+        }
+    };
+
+    // 1. Handle browser navigation and refresh
+    window.addEventListener('beforeunload', checkAndClearStorage);
+    
+    // 2. Handle router events for any client-side navigation
+    router.events.on('routeChangeStart', checkAndClearStorage);
+
+    // 3. Cleanup function for component unmount
+    return () => {
+        window.removeEventListener('beforeunload', checkAndClearStorage);
+        router.events.off('routeChangeStart', checkAndClearStorage);
+        checkAndClearStorage();
+    };
+  }, [router, clearWithdrawStorage, currentStep]);
+
+  useEffect(() => {
     const savedInquiryResponse = localStorage.getItem("inquiryResponse");
     if (savedInquiryResponse) {
-      if (new Date().getTime() > JSON.parse(savedInquiryResponse).timer) {
+      const parsedResponse = JSON.parse(savedInquiryResponse);
+      if (new Date().getTime() > parsedResponse.timer) {
         localStorage.removeItem("inquiryResponse");
         setCurrentStep(WithdrawStep.ACCOUNT_FORM);
         return;
       }
-      setInquiryResponse(JSON.parse(savedInquiryResponse));
-      setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
-    } else {
-      router.push("/main/withdraw");
-    }
+      if (router.pathname === "/main/withdraw") {
+        setInquiryResponse(parsedResponse);
+        setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
+      }
+    } 
     getBalance();
-  }, [getBalance]);
+  }, [getBalance, router.pathname, clearWithdrawStorage]);
 
+  
   const renderStep = () => {
     switch (currentStep) {
       case WithdrawStep.ACCOUNT_FORM:
