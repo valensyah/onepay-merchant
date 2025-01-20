@@ -14,6 +14,7 @@ import { XInputTime } from "./input/XInputTime";
 import { XFormItem } from "./interface";
 import { XInputCustomFile } from "./input/XInputCustomFile";
 import { XInputReconfirmPassword } from "./input/XInputReconfirmPassword";
+import { XInputTextNumberOnly } from "./input/XInputTextNumberOnly";
 
 interface XFormProps {
   forms: XFormItem[]
@@ -89,6 +90,9 @@ export function XForm(props: XFormProps) {
                       );
                       case 'custom-file': return (
                         <XInputCustomFile {...form} />
+                      );
+                      case 'text-number-only': return (
+                        <XInputTextNumberOnly  {...form} />
                       );
                     }
                   })()

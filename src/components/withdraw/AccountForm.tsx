@@ -212,7 +212,7 @@ export default function AccountForm({ setFormData, initialFormData, merchant, on
 									disabled: true,
 								},
 								{
-									type: "text",
+									type: "text-number-only",
 									key: "account_number",
 									placeholder: "Account Number",
 									label: "Account Number",
@@ -244,7 +244,7 @@ export default function AccountForm({ setFormData, initialFormData, merchant, on
 								})),
 							},
 							{
-								type: "text",
+								type: "text-number-only",
 								key: "account_number",
 								placeholder: "Account Number",
 								label: "Account Number",

@@ -128,6 +128,12 @@ export interface XFormItemRangeDate extends XFormBase {
   onDateChange?(date: Date[]): void
 }
 
+export interface XFormTextNumberOnly extends XFormBase {
+  type: 'text-number-only'
+  value?: string
+  onChange?(value: string): void
+}
+
 export type XFormItem = XFormItemText
  | XFormItemTextarea
  | XFormItemPassword
@@ -143,4 +149,5 @@ export type XFormItem = XFormItemText
  | XFormItemCustomFile
  | XFormItemTime
  | XFormItemRangeDate
- | XFormItemConstant;
+ | XFormItemConstant
+ | XFormTextNumberOnly;
