@@ -116,14 +116,14 @@ export default function (props: WithMerchantPageProps) {
   const router = useRouter();
   const toast = useToast();
   let { filter } = router.query;
-  
+
   async function getDashboardStatsData() {
     setLoadingDashboard(true);
     try {
       const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
         params: {
-          start_date: range_date[0],
-          end_date: range_date[1],
+          start_date: moment(range_date[0]).format('YYYY-MM-DD'),
+          end_date: moment(range_date[1]).format('YYYY-MM-DD'),
         },
       });
       setDashboardData(dashboradResponse.data);
@@ -223,7 +223,7 @@ export default function (props: WithMerchantPageProps) {
 
         bufferList.push(response.data.buffer)
         skip = skip + take;
-        setProgressExport((i / totalFile) *100);
+        setProgressExport((i / totalFile) * 100);
       }
 
       const zip = new JSZip();
@@ -348,9 +348,10 @@ export default function (props: WithMerchantPageProps) {
 
     fetchData();
   }, [ref_id, status_transaction, range_date, page, limit, filter]);
+
   useEffect(() => {
     getDashboardStatsData();
-  }, []);
+  }, [range_date]);
   console.log('list', list_transaction);
 
   return (
@@ -366,10 +367,10 @@ export default function (props: WithMerchantPageProps) {
           {/* {modalUpdateStatus(transaction)} */}
         </Portal>
         {dashboardData && (
-            <TransactionVolumeCard
-              data={dashboardData}
-              loading_balance={loading_dashboard}
-            />
+          <TransactionVolumeCard
+            data={dashboardData}
+            loading_balance={loading_dashboard}
+          />
         )}
         <Flex
           borderRadius={'12px'}
@@ -479,26 +480,26 @@ export default function (props: WithMerchantPageProps) {
                     //   : '-';
                   },
                 },
-                {
-                  label : "Reference ID",
-                  key : "reference_id",
-                  renderValue(row: Transaction) {
-                    let dataJsonFormat;
+                // {
+                //   label : "Reference ID",
+                //   key : "reference_id",
+                //   renderValue(row: Transaction) {
+                //     let dataJsonFormat;
 
-                    if(row.data_qris.length > 0) {
-                      dataJsonFormat = row.data_qris[0].reference_id_third_party || "-";
-                    } else if(row.data_virtual_account.length > 0) {
-                      dataJsonFormat = row.data_virtual_account[0].reference_id_third_party || "-";
-                    } else if(row.data_ewallet.length > 0) {
-                      dataJsonFormat = row.data_ewallet[0].reference_id_third_party || "-";
-                    } else if(row.data_ovo.length > 0) {
-                      dataJsonFormat = row.data_ovo[0].reference_id_third_party || "-";
-                    } else {
-                      dataJsonFormat = '-';
-                    }
-                    return dataJsonFormat ?? '-';
-                  }
-                },
+                //     if(row.data_qris.length > 0) {
+                //       dataJsonFormat = row.data_qris[0].reference_id_third_party || "-";
+                //     } else if(row.data_virtual_account.length > 0) {
+                //       dataJsonFormat = row.data_virtual_account[0].reference_id_third_party || "-";
+                //     } else if(row.data_ewallet.length > 0) {
+                //       dataJsonFormat = row.data_ewallet[0].reference_id_third_party || "-";
+                //     } else if(row.data_ovo.length > 0) {
+                //       dataJsonFormat = row.data_ovo[0].reference_id_third_party || "-";
+                //     } else {
+                //       dataJsonFormat = '-';
+                //     }
+                //     return dataJsonFormat ?? '-';
+                //   }
+                // },
                 {
                   label: 'Payment Type',
                   key: 'type',
@@ -568,17 +569,17 @@ export default function (props: WithMerchantPageProps) {
                     const getStatusStyle = (status: string) => {
                       switch (status) {
                         case 'EXPIRED':
-                          return <Badge colorScheme="red">EXPIRED</Badge>;
+                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>EXPIRED</Badge>;
                         case 'SETTLED':
                           return (
-                            <Badge colorScheme="green">PAID & SETTLED</Badge>
+                            <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID & SETTLED</Badge>
                           );
                         case 'PAID':
-                          return <Badge colorScheme="green">PAID</Badge>;
+                          return <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID</Badge>;
                         case 'UNPAID':
                           return <Badge>UNPAID</Badge>;
                         case 'FAILED':
-                          return <Badge colorScheme="red">FAILED</Badge>;
+                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>FAILED</Badge>;
                         default:
                           return <Badge>UNKNOWN</Badge>;
                       }
