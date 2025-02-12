@@ -116,7 +116,7 @@ export default function (props: WithMerchantPageProps) {
   const router = useRouter();
   const toast = useToast();
   let { filter } = router.query;
-  
+
   async function getDashboardStatsData() {
     setLoadingDashboard(true);
     try {
@@ -223,7 +223,7 @@ export default function (props: WithMerchantPageProps) {
 
         bufferList.push(response.data.buffer)
         skip = skip + take;
-        setProgressExport((i / totalFile) *100);
+        setProgressExport((i / totalFile) * 100);
       }
 
       const zip = new JSZip();
@@ -348,9 +348,10 @@ export default function (props: WithMerchantPageProps) {
 
     fetchData();
   }, [ref_id, status_transaction, range_date, page, limit, filter]);
+
   useEffect(() => {
     getDashboardStatsData();
-  }, []);
+  }, [range_date]);
   console.log('list', list_transaction);
 
   return (
@@ -366,10 +367,10 @@ export default function (props: WithMerchantPageProps) {
           {/* {modalUpdateStatus(transaction)} */}
         </Portal>
         {dashboardData && (
-            <TransactionVolumeCard
-              data={dashboardData}
-              loading_balance={loading_dashboard}
-            />
+          <TransactionVolumeCard
+            data={dashboardData}
+            loading_balance={loading_dashboard}
+          />
         )}
         <Flex
           borderRadius={'12px'}
