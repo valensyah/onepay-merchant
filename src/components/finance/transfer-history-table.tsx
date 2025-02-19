@@ -25,7 +25,6 @@ import { useDateRange } from "@/hooks/useDateRange";
 
 export function TransferHistoryTable() {
   const toast = useToast();
-
   const [q, setQ] = useState<string>("");
   const [optionsBank, setOptionsBank] = useState<
     { label: string; value: string }[]
