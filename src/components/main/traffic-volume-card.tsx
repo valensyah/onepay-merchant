@@ -87,7 +87,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
 
       <ResponsiveContainer width="100%" height="80%">
         <LineChart
-          data={data}
+          data={transformedData}
           margin={{
             top: 20,
             right: 24,
