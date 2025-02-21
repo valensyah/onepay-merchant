@@ -170,11 +170,11 @@ export function TransferHistoryTable() {
       const totalData = list_transfer.total ?? 0;
 
       if (totalData === 0) {
-        console.log(process.env.LIMIT_EXPORT_DATA ?? 25000);
         toast({
           description: "No transactions found for export.",
           ...defaultErrorToastProps,
         });
+        setLoadingDownload(false);
         return;
       }
 
