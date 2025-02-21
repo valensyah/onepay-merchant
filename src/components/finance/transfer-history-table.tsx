@@ -196,6 +196,7 @@ export function TransferHistoryTable() {
             end_date: moment(range_date[1]).format("YYYY-MM-DD"),
             account_name: q,
             bank_id: queryBank,
+            status: status,
           },
         });
 
