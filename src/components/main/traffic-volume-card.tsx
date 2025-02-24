@@ -1,4 +1,4 @@
-import React from 'react';
+import React from "react";
 import {
   LineChart,
   Line,
@@ -8,11 +8,11 @@ import {
   Tooltip,
   Legend,
   ResponsiveContainer,
-} from 'recharts';
-import { Box, Text, Flex, useTheme } from '@chakra-ui/react';
-import moment from 'moment';
-import { currencyFormatter } from '../input-number';
-import { DailyTrx } from './interface';
+} from "recharts";
+import { Box, Text, Flex, useTheme } from "@chakra-ui/react";
+import moment from "moment";
+import { currencyFormatter } from "../input-number";
+import { DailyTrx } from "./interface";
 
 interface Props {
   startDate: Date;
@@ -38,7 +38,7 @@ const CustomTooltip = ({ active, payload, label }: any) => {
           </Text>
         ))}
         <Text fontSize="sm" color="gray.500">
-          {moment(label).format('DD MMM YYYY')}
+          {moment(label).format("DD MMM YYYY")}
         </Text>
       </Box>
     );
@@ -46,21 +46,18 @@ const CustomTooltip = ({ active, payload, label }: any) => {
   return null;
 };
 
-
 const TrafficVolumeTransaction: React.FC<Props> = ({
   startDate,
   endDate,
   data,
 }) => {
   // Transform the data to ensure proper date formatting
-  const transformedData = data.map(item => ({
+  const transformedData = data.map((item) => ({
     ...item,
-    date: moment(item.date).startOf('day').format('YYYY-MM-DD'),
+    date: moment(item.date).startOf("day").format("YYYY-MM-DD"),
     value_cash_in: Number(item.value_cash_in) || 0,
-    value_cash_out: Number(item.value_cash_out) || 0
+    value_cash_out: Number(item.value_cash_out) || 0,
   }));
-
-  console.log("transformedData", transformedData);
 
   // Format Y-axis labels
   const formatYAxis = (value: number) => `${currencyFormatter.format(value)}`;
@@ -72,16 +69,17 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
       boxShadow="sm"
       width="100%"
       height="500px"
-      shadow={'lg'}
-      p={'24px'}
-      gap={'60px'}
+      shadow={"lg"}
+      p={"24px"}
+      gap={"60px"}
     >
       <Flex direction="column">
-        <Text fontSize={'16px'} fontWeight="700" color="#555770">
+        <Text fontSize={"16px"} fontWeight="700" color="#555770">
           Traffic Volume Transaction
         </Text>
-        <Text fontSize={'11px'} fontWeight={'300'} color="gray.500">
-          {moment(startDate).format('DD MMM YYYY') ?? "-"} till {moment(endDate).format('DD MMM YYYY') ?? "-"}
+        <Text fontSize={"11px"} fontWeight={"300"} color="gray.500">
+          {moment(startDate).format("DD MMM YYYY") ?? "-"} till{" "}
+          {moment(endDate).format("DD MMM YYYY") ?? "-"}
         </Text>
       </Flex>
 
@@ -105,7 +103,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
             tickLine={false}
             axisLine={false}
             padding={{ left: 30, right: 30 }}
-            tickFormatter={(value) => moment(value).format('DD MMM')}
+            tickFormatter={(value) => moment(value).format("DD MMM")}
           />
           <YAxis
             tickFormatter={formatYAxis}
@@ -118,7 +116,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
             align="center"
             verticalAlign="top"
             iconType="circle"
-            wrapperStyle={{ paddingBottom: '20px' }}
+            wrapperStyle={{ paddingBottom: "20px" }}
           />
           <Line
             type="monotone"
