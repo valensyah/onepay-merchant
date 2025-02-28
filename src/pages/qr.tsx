@@ -12,10 +12,10 @@ export async function getServerSideProps(context: any) {
     try {
         trans_id = context.query.id;
     } catch (err: any) {
-      console.log(err);
-      return {
-        notFound: true,
-      };
+        console.log(err);
+        return {
+            notFound: true,
+        };
     } finally {
         if (trans_id === undefined) {
             return {
@@ -30,12 +30,12 @@ export async function getServerSideProps(context: any) {
             };
         }
     }
-  }
+}
 
-export default function qr (props: any) {
+export default function qr(props: any) {
     const { Image } = useQRCode();
     const [loading, setLoading] = useState<boolean>(false);
-    const [qrString, setQrString] = useState<string>(' ' as any);
+    const [qrString, setQrString] = useState<string>('');
     const [isFound, setIsFound] = useState<boolean>(false);
 
     console.log(props.trans_id)
@@ -48,11 +48,12 @@ export default function qr (props: any) {
                 setQrString(props.qr_sandbox);
                 setIsFound(true);
             } else {
-                setQrString((await axios.get(`/qr/${props.trans_id}`)).data.qris_text);
+                const response = await axios.get(`/qr/${props.trans_id}`);
+                setQrString(response.data.qris_text);
                 setIsFound(true);
-            }   
+            }
         } catch (error) {
-            window.location.href = '/404'
+            console.log(error);
         } finally {
             setLoading(false);
         }
@@ -63,45 +64,47 @@ export default function qr (props: any) {
     }, []);
 
     return (
-                <Flex 
-                    gap={'12px'}
-                    direction={'column'}
-                    alignItems={'center'}>
-                    <ImageChakra 
-                        src={'/payment_logos/qris.png'}
-                        objectFit={'contain'}
-                        w={'170px'}
-                        mx={'auto'}
-                    />
-                    {loading && (
-                        <Flex
-                        w={'100%'}
-                        h={'100%'}
-                        align={'center'}
-                        justify={'center'}
-                        position={'absolute'}
-                        bg={'#FFF9'}
-                        >
-                        <Spinner mt={'30px'} color="blue" />
-                        </Flex>
-                    )}
-                    {isFound &&  <Image
-                        text={qrString}
-                        options={{
-                            type: 'image/jpeg',
-                            quality: 0.3,
-                            errorCorrectionLevel: 'M',
-                            margin: 3,
-                            scale: 4,
-                            width: 450,
-                            color: {
-                                dark: '#000000',
-                                light: '#FFFFFF',
-                            },
-                        }}
-                    />}
-                   
+        <Flex
+            gap={'12px'}
+            direction={'column'}
+            alignItems={'center'}>
+            <ImageChakra
+                src={'/payment_logos/qris.png'}
+                objectFit={'contain'}
+                w={'170px'}
+                mx={'auto'}
+            />
+            {loading && (
+                <Flex
+                    w={'100%'}
+                    h={'100%'}
+                    align={'center'}
+                    justify={'center'}
+                    position={'absolute'}
+                    bg={'#FFF9'}
+                >
+                    <Spinner mt={'30px'} color="blue" />
                 </Flex>
-            
+            )}
+            {isFound && qrString && (
+                <Image
+                    text={qrString}
+                    options={{
+                        type: 'image/jpeg',
+                        quality: 0.3,
+                        errorCorrectionLevel: 'M',
+                        margin: 3,
+                        scale: 4,
+                        width: 450,
+                        color: {
+                            dark: '#000000',
+                            light: '#FFFFFF',
+                        },
+                    }}
+                />
+            )}
+
+        </Flex>
+
     )
 }
