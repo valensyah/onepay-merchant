@@ -25,7 +25,7 @@ export const getServerSideProps = generateGetServerSideProps("Withdraw");
 
 export default function Withdraw(props: WithMerchantPageProps) {
   const [currentStep, setCurrentStep] = useState<WithdrawStep>(
-    WithdrawStep.ACCOUNT_FORM
+    WithdrawStep.ACCOUNT_FORM,
   );
   const router = useRouter();
   const [inquiryResponse, setInquiryResponse] =
@@ -55,7 +55,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
       otp_token: "",
       otp: "",
       auth_action_type: AuthActionType.WITHDRAW,
-    }
+    },
   );
 
   const [balance, setBalance] = useState<MerchantTopup>(null as any);
@@ -117,7 +117,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         JSON.stringify({
           ...dataInquery,
           timer: new Date().getTime() + 1000 * 60 * 5,
-        })
+        }),
       );
       setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
     } catch (err: any) {
@@ -132,8 +132,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         } else if (typeof err.response.data === "object") {
           error_messages = err.response.data.message || "An error occurred";
         } else {
-          error_messages =
-            err.response.data?.toString() || "An unknown error occurred";
+          error_messages = "An unknown error occurred from server";
         }
       } else {
         error_messages = "Network error or server is unreachable";
@@ -148,17 +147,17 @@ export default function Withdraw(props: WithMerchantPageProps) {
 
   const clearWithdrawStorage = useCallback(() => {
     try {
-        console.log('Storage before clear:', {
-            inquiryResponse: localStorage.getItem('inquiryResponse'),
-            otpToken: localStorage.getItem('otpToken')
-        });
-        
-        localStorage.removeItem("inquiryResponse");
-        localStorage.removeItem("otpToken");
-        
-        console.log('Storage cleared successfully');
+      console.log("Storage before clear:", {
+        inquiryResponse: localStorage.getItem("inquiryResponse"),
+        otpToken: localStorage.getItem("otpToken"),
+      });
+
+      localStorage.removeItem("inquiryResponse");
+      localStorage.removeItem("otpToken");
+
+      console.log("Storage cleared successfully");
     } catch (error) {
-        console.error('Error clearing storage:', error);
+      console.error("Error clearing storage:", error);
     }
   }, []);
 
@@ -292,7 +291,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
       }
       setTransferStatus("failed");
       setTransferDescription(
-        err.response?.data?.message || "Error transferring"
+        err.response?.data?.message || "Error transferring",
       );
       let error_messages = "";
       if (err.response?.data) {
@@ -320,26 +319,26 @@ export default function Withdraw(props: WithMerchantPageProps) {
   useEffect(() => {
     // Function to handle storage cleanup
     const checkAndClearStorage = () => {
-        const currentPath = window.location.pathname;       
-        if (!currentPath.includes('/main/withdraw')) {
-            clearWithdrawStorage();
-        } 
-        if (currentStep === WithdrawStep.STATUS) {
-            clearWithdrawStorage();
-        }
+      const currentPath = window.location.pathname;
+      if (!currentPath.includes("/main/withdraw")) {
+        clearWithdrawStorage();
+      }
+      if (currentStep === WithdrawStep.STATUS) {
+        clearWithdrawStorage();
+      }
     };
 
     // 1. Handle browser navigation and refresh
-    window.addEventListener('beforeunload', checkAndClearStorage);
-    
+    window.addEventListener("beforeunload", checkAndClearStorage);
+
     // 2. Handle router events for any client-side navigation
-    router.events.on('routeChangeStart', checkAndClearStorage);
+    router.events.on("routeChangeStart", checkAndClearStorage);
 
     // 3. Cleanup function for component unmount
     return () => {
-        window.removeEventListener('beforeunload', checkAndClearStorage);
-        router.events.off('routeChangeStart', checkAndClearStorage);
-        checkAndClearStorage();
+      window.removeEventListener("beforeunload", checkAndClearStorage);
+      router.events.off("routeChangeStart", checkAndClearStorage);
+      checkAndClearStorage();
     };
   }, [router, clearWithdrawStorage, currentStep]);
 
@@ -356,11 +355,10 @@ export default function Withdraw(props: WithMerchantPageProps) {
         setInquiryResponse(parsedResponse);
         setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
       }
-    } 
+    }
     getBalance();
   }, [getBalance, router.pathname, clearWithdrawStorage]);
 
-  
   const renderStep = () => {
     switch (currentStep) {
       case WithdrawStep.ACCOUNT_FORM:
