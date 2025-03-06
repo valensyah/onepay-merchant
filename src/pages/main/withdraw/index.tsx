@@ -284,17 +284,36 @@ export default function Withdraw(props: WithMerchantPageProps) {
         throw new Error(`Unexpected response status: ${response.status}`);
       }
     } catch (err: any) {
+      console.log("Error response data:", err.response?.data);
+
       localStorage.removeItem("otpToken");
       localStorage.removeItem("inquiryResponse");
+
       if (err.response?.status === 401) {
         setOtpInvalid(true);
       }
+
       setTransferStatus("failed");
       setTransferDescription(
         err.response?.data?.message || "Error transferring",
       );
+
       let error_messages = "";
-      if (err.response?.data) {
+
+      // Handle the specific validation error format from your backend
+      if (err.response?.data?.errors) {
+        // Extract all error messages from the nested arrays
+        error_messages = err.response.data.errors
+          .map((errorObj: any) => {
+            // Check if errors is an array and extract all messages
+            if (Array.isArray(errorObj.errors)) {
+              return `${errorObj.field}: ${errorObj.errors.join(", ")}`;
+            } else {
+              return `${errorObj.field}: ${errorObj.errors || "Invalid value"}`;
+            }
+          })
+          .join("\n");
+      } else if (err.response?.data) {
         if (Array.isArray(err.response.data)) {
           error_messages = err.response.data
             .map((e: any) => e.message)
