@@ -10,6 +10,7 @@ import {
   Skeleton,
   SkeletonText,
   Text,
+  Tooltip,
   useDisclosure,
   useToast,
 } from "@chakra-ui/react";
@@ -193,11 +194,13 @@ export default function (props: WithMerchantPageProps) {
                     <Text size={"17px"} fontWeight={400} textColor={"#7E8587"}>
                       Available Balance
                     </Text>
-                    <Image
-                      src="/icons/icon-info.svg"
-                      w={"16px"}
-                      h={"16px"}
-                    ></Image>
+                    <Tooltip aria-label="Area Tooltip" label="The amount of funds in an account that are available for withdrawal or transaction, excluding any pending transactions or holds">
+                      <Image
+                        src="/icons/icon-info.svg"
+                        w={"16px"}
+                        h={"16px"}
+                      ></Image>
+                    </Tooltip>
                   </Flex>
                   <SkeletonText
                     fontSize={"26px"}
