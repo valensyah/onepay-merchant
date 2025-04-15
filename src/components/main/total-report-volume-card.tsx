@@ -27,6 +27,19 @@ const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
     }
   };
 
+  const getTooltip = () => {
+    switch (icon) {
+      case 'paid':
+        return "The total value of transactions for which payment has been successfully made or completed but not yet settled or transferred to the merchant";
+      case 'settled':
+        return "The total value of transactions that have been fully processed and settled, meaning the funds have been transferred to the merchant and are available to use";
+      case 'success':
+        return "The total value or amount of transfers that have been successfully completed over a specific period";
+      default:
+        return "Information about this metric";
+    }
+  }
+
   return (
     <Flex
       bg="white"
@@ -43,7 +56,7 @@ const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
         <Text fontSize={'15px'} fontWeight="400" color="#555770">
           {title}
         </Text>
-        <Tooltip label="Information about this metric">
+        <Tooltip label={getTooltip()} aria-label="A tooltip">
           <Image src='/icons/icon-info.svg' w={'16px'} h={'16px'}></Image>
         </Tooltip>
       </Flex>

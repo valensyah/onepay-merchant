@@ -1,36 +1,35 @@
-import { Flex, Image, useToast } from '@chakra-ui/react';
-import { XTable } from '../table/XTable';
-import moment from 'moment';
-import { currencyFormatter } from '../input-number';
-import { BackgroundColumn, FontColor } from '../table/interface';
-import { Pagination } from '../pagination/Pagination';
-import { useCallback, useEffect, useState } from 'react';
-import { defaultErrorToastProps, IPagination } from '@/util';
-import { AButton } from '../button/AButton';
-import { XInputRangeDate } from '../form/input/XInputRangeDate';
+import { Flex, Image, useToast } from "@chakra-ui/react";
+import { XTable } from "../table/XTable";
+import moment from "moment";
+import { currencyFormatter } from "../input-number";
+import { BackgroundColumn, FontColor } from "../table/interface";
+import { Pagination } from "../pagination/Pagination";
+import { useCallback, useEffect, useState } from "react";
+import { defaultErrorToastProps, IPagination } from "@/util";
+import { AButton } from "../button/AButton";
+import { XInputRangeDate } from "../form/input/XInputRangeDate";
 import {
   SendMoneyTransaction,
   SendMoneyTransactionStatus,
-} from 'data-design/src/entity/SendMoneyTransaction.entity';
-import axios from 'axios';
-import { XInputText } from '../form/input/XInputText';
-import { debounce } from 'lodash';
-import { XInputSelect } from '../form/input/XInputSelect';
-import JSZip from 'jszip';
-import { saveAs } from 'file-saver';
-import { Type } from '../../../data-design/src/entity/AssignPaymentMethod.entity';
-import { OnModalReady } from '@/components/modal/ModalInfo';
-import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
-import { useDateRange } from '@/hooks/useDateRange';
+} from "data-design/src/entity/SendMoneyTransaction.entity";
+import axios from "axios";
+import { XInputText } from "../form/input/XInputText";
+import { debounce } from "lodash";
+import { XInputSelect } from "../form/input/XInputSelect";
+import JSZip from "jszip";
+import { saveAs } from "file-saver";
+import { Type } from "../../../data-design/src/entity/AssignPaymentMethod.entity";
+import { OnModalReady } from "@/components/modal/ModalInfo";
+import { ModalExportLoading } from "@/components/modal/ModalExportLoading";
+import { useDateRange } from "@/hooks/useDateRange";
 
 export function TransferHistoryTable() {
   const toast = useToast();
-
-  const [q, setQ] = useState<string>('');
+  const [q, setQ] = useState<string>("");
   const [optionsBank, setOptionsBank] = useState<
     { label: string; value: string }[]
   >([]);
-  const [queryBank, setQueryBank] = useState<string>('');
+  const [queryBank, setQueryBank] = useState<string>("");
   const { range_date, setRangeDate } = useDateRange();
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
@@ -45,6 +44,25 @@ export function TransferHistoryTable() {
   const total_page = Math.ceil(list_transfer.total / limit);
   const [modalExport, setModalExport] = useState<OnModalReady | null>(null);
   const [progressExport, setProgressExport] = useState<number>(0);
+  const [status, setStatus] = useState<string>("");
+  const optionsStatus = [
+    {
+      label: "All status",
+      value: "",
+    },
+    {
+      label: "Success",
+      value: "SUCCESS",
+    },
+    {
+      label: "Failed",
+      value: "FAILED",
+    },
+    {
+      label: "On Process",
+      value: "ON_PROCESS",
+    },
+  ];
 
   const getListTransfer = useCallback(async () => {
     setLoading(true);
@@ -53,23 +71,24 @@ export function TransferHistoryTable() {
       return;
     }
 
-    if (moment(range_date[1]).diff(range_date[0], 'days') >= 90) {
+    if (moment(range_date[1]).diff(range_date[0], "days") >= 90) {
       toast({
-        description: 'Date cannot be over than 3 months',
+        description: "Date cannot be over than 3 months",
         ...defaultErrorToastProps,
       });
       return;
     }
 
     try {
-      const response = await axios.get('/finance/transfer-history', {
+      const response = await axios.get("/finance/transfer-history", {
         params: {
           limit,
           offset: page * limit,
-          start_date: moment(range_date[0]).format('YYYY-MM-DD'),
-          end_date: moment(range_date[1]).format('YYYY-MM-DD'),
+          start_date: moment(range_date[0]).format("YYYY-MM-DD"),
+          end_date: moment(range_date[1]).format("YYYY-MM-DD"),
           account_name: q,
           bank_id: Number(queryBank),
+          status: status,
         },
       });
 
@@ -77,7 +96,7 @@ export function TransferHistoryTable() {
 
       if (response.data.data.length === 0) {
         toast({
-          description: 'Data not found or empty',
+          description: "Data not found or empty",
           ...defaultErrorToastProps,
         });
       }
@@ -89,7 +108,7 @@ export function TransferHistoryTable() {
     } finally {
       setLoading(false);
     }
-  }, [q, range_date, page, limit, toast]);
+  }, [q, range_date, page, limit, toast, queryBank, status]);
 
   const debouncedGetListTopUp = useCallback(debounce(getListTransfer, 300), [
     getListTransfer,
@@ -116,8 +135,8 @@ export function TransferHistoryTable() {
 
       setOptionsBank([
         {
-          label: 'All bank name',
-          value: '',
+          label: "All bank name",
+          value: "",
         },
         ...mappedOptions,
       ]);
@@ -139,9 +158,9 @@ export function TransferHistoryTable() {
       return;
     }
 
-    if (moment(range_date[1]).diff(range_date[0], 'days') >= 90) {
+    if (moment(range_date[1]).diff(range_date[0], "days") >= 90) {
       toast({
-        description: 'Date cannot be over than 3 months',
+        description: "Date cannot be over than 3 months",
         ...defaultErrorToastProps,
       });
       return;
@@ -151,11 +170,11 @@ export function TransferHistoryTable() {
       const totalData = list_transfer.total ?? 0;
 
       if (totalData === 0) {
-        console.log(process.env.LIMIT_EXPORT_DATA ?? 25000);
         toast({
-          description: 'No transactions found for export.',
+          description: "No transactions found for export.",
           ...defaultErrorToastProps,
         });
+        setLoadingDownload(false);
         return;
       }
 
@@ -169,14 +188,15 @@ export function TransferHistoryTable() {
       const bufferList = [];
 
       for (let i = 1; i <= totalFile; i++) {
-        const response = await axios.get('/finance/transfer-export', {
+        const response = await axios.get("/finance/transfer-export", {
           params: {
             limit: take,
             offset: skip,
-            start_date: moment(range_date[0]).format('YYYY-MM-DD'),
-            end_date: moment(range_date[1]).format('YYYY-MM-DD'),
+            start_date: moment(range_date[0]).format("YYYY-MM-DD"),
+            end_date: moment(range_date[1]).format("YYYY-MM-DD"),
             account_name: q,
             bank_id: queryBank,
+            status: status,
           },
         });
 
@@ -193,16 +213,16 @@ export function TransferHistoryTable() {
         i = i + 1;
       });
 
-      const content = await zip.generateAsync({ type: 'blob' });
+      const content = await zip.generateAsync({ type: "blob" });
       setTimeout(() => {
         saveAs(
           content,
-          `Transfer List ${moment().format('DD-MM-YYYY HH-mm-ss')}.zip`,
+          `Transfer List ${moment().format("DD-MM-YYYY HH-mm-ss")}.zip`,
         );
       }, 1000);
       setLoadingDownload(false);
     } catch (err: any) {
-      let errorDescription = '';
+      let errorDescription = "";
       if (err.response.data instanceof ArrayBuffer) {
         const decodedString = new TextDecoder().decode(
           new Uint8Array(err.response.data),
@@ -225,85 +245,95 @@ export function TransferHistoryTable() {
   };
 
   return (
-    <Flex direction={'column'}>
+    <Flex direction={"column"}>
       <Flex
-        borderRadius={'12px'}
-        bg={'#FFF'}
-        p={'18px'}
-        alignItems={'center'}
-        justify={'space-between'}
+        borderRadius={"12px"}
+        bg={"#FFF"}
+        p={"18px"}
+        alignItems={"center"}
+        justify={"space-between"}
       >
-        <Flex alignItems={'center'} gap={'5px'}>
+        <Flex alignItems={"center"} gap={"5px"}>
           <XInputText
             leftItem={
               <Image
-                ml={'12px'}
-                w={'20px'}
-                h={'20px'}
-                objectFit={'contain'}
-                src={'/icons/icon-search.svg'}
+                ml={"12px"}
+                w={"20px"}
+                h={"20px"}
+                objectFit={"contain"}
+                src={"/icons/icon-search.svg"}
               />
             }
-            key={''}
+            key={""}
             value={q}
             onChange={(value: string) => setQ(value)}
-            placeholder={'Search Name/Account/Reff'}
+            placeholder={"Search Name/Account/Reff"}
             style={{
-              paddingTop: '5px',
-              paddingBottom: '5px',
-              paddingLeft: '36px',
-              width: '250px',
-              marginRight: '5px',
+              paddingTop: "5px",
+              paddingBottom: "5px",
+              paddingLeft: "36px",
+              width: "250px",
+              marginRight: "5px",
             }}
           />
 
           <XInputSelect
-            type={'dropdown'}
-            key={''}
+            type={"dropdown"}
+            key={""}
             value={queryBank}
             onChange={setQueryBank}
-            placeholder={'All bank name'}
-            style={{ width: '250px', marginRight: '5px' }}
+            placeholder={"All bank name"}
+            style={{ width: "250px", marginRight: "5px" }}
             options={optionsBank}
+          />
+
+          <XInputSelect
+            type={"dropdown"}
+            key={""}
+            value={status}
+            onChange={setStatus}
+            placeholder={"All status"}
+            style={{ width: "250px", marginRight: "5px" }}
+            options={optionsStatus}
           />
 
           <XInputRangeDate
             rightItem={
               <Image
-                mr={'12px'}
-                w={'20px'}
-                h={'20px'}
-                objectFit={'contain'}
-                src={'/icons/icon-calendar.svg'}
+                mr={"12px"}
+                w={"20px"}
+                h={"20px"}
+                objectFit={"contain"}
+                src={"/icons/icon-calendar.svg"}
               />
             }
-            type={'range-date'}
+            type={"range-date"}
             dates={range_date}
             onDateChange={setRangeDate}
-            key={''}
+            key={""}
             style={{
-              paddingRight: '36px',
-              width: '250px',
-              marginLeft: '5px',
+              paddingRight: "36px",
+              width: "250px",
+              marginLeft: "5px",
             }}
           />
         </Flex>
         <Flex>
           <AButton
             onClick={() => {
-              setQ('');
-              setQueryBank('');
+              setQ("");
+              setQueryBank("");
               setRangeDate([
-                moment().startOf('month').toDate(),
-                moment().endOf('month').toDate(),
+                moment().startOf("month").toDate(),
+                moment().endOf("month").toDate(),
               ]);
             }}
-            bgColor={'white'}
-            color={'#555555'}
-            borderWidth={'1px'}
-            borderColor={'#555555'}
+            bgColor={"white"}
+            color={"#555555"}
+            borderWidth={"1px"}
+            borderColor={"#555555"}
             ml={2}
-            style={{ marginRight: '10px' }}
+            style={{ marginRight: "10px" }}
           >
             Reset
           </AButton>
@@ -311,13 +341,13 @@ export function TransferHistoryTable() {
           <AButton
             isLoading={loading_download}
             onClick={downloadListTransfer}
-            leftIcon={<Image src={'/icons/icon-export.svg'} />}
-            color={'white'}
-            bg={'#2394E5'}
+            leftIcon={<Image src={"/icons/icon-export.svg"} />}
+            color={"white"}
+            bg={"#2394E5"}
             _hover={{
-              bg: '#0161A5',
+              bg: "#0161A5",
             }}
-            borderRadius={'8px'}
+            borderRadius={"8px"}
           >
             Export
           </AButton>
@@ -325,21 +355,21 @@ export function TransferHistoryTable() {
       </Flex>
 
       <Flex
-        borderRadius={'12px'}
-        bg={'#FFF'}
-        p={'18px'}
-        direction={'column'}
-        gap={'12px'}
+        borderRadius={"12px"}
+        bg={"#FFF"}
+        p={"18px"}
+        direction={"column"}
+        gap={"12px"}
       >
         <XTable
           loading={loading}
           data={{
             header: [
               {
-                label: 'Created At',
-                key: 'created_at',
+                label: "Created At",
+                key: "created_at",
                 renderValue(row: SendMoneyTransaction) {
-                  return moment(row.created_at).format('DD MMMM YYYY HH:mm');
+                  return moment(row.created_at).format("DD MMMM YYYY HH:mm");
                 },
               },
               {
@@ -347,83 +377,83 @@ export function TransferHistoryTable() {
                 key: "success_date",
                 renderValue(row: SendMoneyTransaction) {
                   return row.transaction_date
-                    ? moment(row.transaction_date).format('DD MMMM YYYY HH:mm')
-                    : '-';
+                    ? moment(row.transaction_date).format("DD MMMM YYYY HH:mm")
+                    : "-";
                 },
               },
               {
-                label: 'Transaction ID',
-                key: 'id',
+                label: "Transaction ID",
+                key: "id",
                 renderValue(row: SendMoneyTransaction) {
                   return row.id;
                 },
               },
               {
-                label: 'Merchant Reff',
-                key: 'merchant_reff',
+                label: "Merchant Reff",
+                key: "merchant_reff",
                 renderValue(row: SendMoneyTransaction) {
                   return row.merchant_reff;
                 },
               },
               {
-                label: 'Patner Reff',
-                key: 'partner_reff',
+                label: "Patner Reff",
+                key: "partner_reff",
                 renderValue(row: SendMoneyTransaction) {
                   return row.partner_reff;
                 },
               },
               {
-                label: 'Reference ID',
-                key: 'reference_id',
+                label: "Reference ID",
+                key: "reference_id",
                 renderValue(row: SendMoneyTransaction) {
-                  return row.referenceNoThirdParty || '-';
+                  return row.referenceNoThirdParty || "-";
                 },
               },
               {
-                label: 'Type',
-                key: 'type',
+                label: "Type",
+                key: "type",
                 renderValue: (row: SendMoneyTransaction) => {
                   const type = row.pra_disburse?.assign_payment_method?.type;
                   const channel_code =
                     row.pra_disburse?.assign_payment_method?.channel_code;
 
                   if (type === Type.TRANSFER_VA) {
-                    return 'TRANSFER VA';
+                    return "TRANSFER VA";
                   } else if (
                     type === Type.TRANSFER &&
                     [
-                      'OVO',
-                      'GOPAY',
-                      'GOPAYDRIVER',
-                      'SHOPEEPAY',
-                      'LINKAJA',
-                      'DANA',
-                      'KASPRO',
+                      "OVO",
+                      "GOPAY",
+                      "GOPAYDRIVER",
+                      "SHOPEEPAY",
+                      "LINKAJA",
+                      "DANA",
+                      "KASPRO",
                     ].includes(channel_code)
                   ) {
-                    return 'TRANSFER EWALLET';
+                    return "TRANSFER EWALLET";
                   } else {
-                    return 'TRANSFER BANK';
+                    return "TRANSFER BANK";
                   }
                 },
               },
               {
-                label: 'A/N',
-                key: 'atas_nama',
+                label: "A/N",
+                key: "atas_nama",
                 renderValue(row: SendMoneyTransaction) {
-                  return row.account_name ? row.account_name : '-';
+                  return row.account_name ? row.account_name : "-";
                 },
               },
               {
-                label: 'Amount Transfer',
-                key: 'nominal_transfer',
+                label: "Amount Transfer",
+                key: "nominal_transfer",
                 renderValue(row: SendMoneyTransaction) {
                   return currencyFormatter.format(row.amount);
                 },
               },
               {
-                label: 'Service Fee',
-                key: 'service_fee',
+                label: "Service Fee",
+                key: "service_fee",
                 renderValue(row: SendMoneyTransaction) {
                   return currencyFormatter.format(
                     Number(row.fee_final) + Number(row.aditional_fee_final),
@@ -431,8 +461,8 @@ export function TransferHistoryTable() {
                 },
               },
               {
-                label: 'Balance Out',
-                key: 'balance_out',
+                label: "Balance Out",
+                key: "balance_out",
                 renderValue(row: SendMoneyTransaction) {
                   const amount = Number(row.amount) || 0;
                   const transferFee =
@@ -440,21 +470,21 @@ export function TransferHistoryTable() {
                     0;
                   const balanceOut = amount + transferFee;
 
-                  const redTextStyle = { color: 'red' };
+                  const redTextStyle = { color: "red" };
 
                   return (
                     <span style={redTextStyle}>
                       {row.status === SendMoneyTransactionStatus.SUCCESS
                         ? currencyFormatter.format(balanceOut)
-                        : '-'}
+                        : "-"}
                     </span>
                   );
                 },
               },
 
               {
-                label: 'Status',
-                key: 'status',
+                label: "Status",
+                key: "status",
                 renderValue(row: SendMoneyTransaction) {
                   return row.status;
                 },
@@ -470,30 +500,30 @@ export function TransferHistoryTable() {
                 },
                 fontWeightCustom: (row: SendMoneyTransaction) => {
                   return row.status === SendMoneyTransactionStatus.SUCCESS
-                    ? '700'
-                    : '400';
+                    ? "700"
+                    : "400";
                 },
               },
               {
-                label: 'Destination Bank',
-                key: 'payment_channel',
+                label: "Destination Bank",
+                key: "payment_channel",
                 renderValue(row: SendMoneyTransaction) {
                   return (
                     row.pra_disburse?.assign_payment_method?.channel?.name.toUpperCase() ||
-                    '-'
+                    "-"
                   );
                 },
               },
               {
-                label: 'Number Account',
-                key: 'account_number',
+                label: "Number Account",
+                key: "account_number",
                 renderValue(row: SendMoneyTransaction) {
                   return row.account_number;
                 },
               },
               {
-                label: 'Description',
-                key: 'remark',
+                label: "Description",
+                key: "remark",
                 renderValue(row: SendMoneyTransaction) {
                   return row.remark;
                 },
