@@ -93,11 +93,11 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer, onB
 				{/*Back Button */}
 				<Button
 					bg="transparent"
-					color="#E70000"
+					color="#0085E4"
 					size="lg"
 					borderRadius="full"
 					px={8}
-					_hover={{ bg: 'red.100' }}
+					_hover={{ bg: 'red.100', color:"white" }}
 					onClick={onBack}
 				> Back
 				</Button>
