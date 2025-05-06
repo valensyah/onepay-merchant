@@ -2,6 +2,7 @@ import { Box, Flex, VStack, Heading, Grid, GridItem, Text, Button } from '@chakr
 import React from 'react'
 import { numberFormatter } from '../input-number'
 import { InquiryResponse } from './interface'
+import { getBankNameByCode } from './AccountForm'
 
 interface DetailAccountProps {
 	inquiryResponse: InquiryResponse | null
@@ -47,7 +48,9 @@ export default function DetailAccount({ inquiryResponse, onContinueTransfer, onB
 									Bank Name
 								</Text>
 								<Text color="gray.600">
-									{inquiryResponse?.bank_name}
+									{typeof inquiryResponse?.bank_name === 'number' 
+										? getBankNameByCode(inquiryResponse?.bank_name) 
+										: inquiryResponse?.bank_name}
 								</Text>
 							</Box>
 
