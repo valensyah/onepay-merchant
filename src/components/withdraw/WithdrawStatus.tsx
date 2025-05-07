@@ -11,6 +11,7 @@ import {
 } from "@chakra-ui/react";
 import { AButton } from "../button/AButton";
 import { numberFormatter } from "../input-number";
+import { getBankNameByCode } from "./AccountForm";
 
 interface WithdrawStatusProps {
   detailAccount: any;
@@ -57,9 +58,9 @@ const WithdrawStatus = ({
               </Text>
             </Flex>
           </Flex>
-          <Flex direction={'column'} gap={'30px'}>
-            <Text fontSize="xl" fontWeight="bold" color={'#E70000'}>
-              { detailAccount?.customer_name ?? '-' }
+          <Flex direction={"column"} gap={"30px"}>
+            <Text fontSize="xl" fontWeight="bold" color={"#E70000"}>
+              {detailAccount?.customer_name ?? "-"}
             </Text>
             {/* Details Grid */}
             <Grid templateColumns="repeat(2, 1fr)" gap={6} mb={8}>
@@ -70,9 +71,14 @@ const WithdrawStatus = ({
                     <Text fontWeight="bold" fontSize="lg" mb={2}>
                       Bank Name
                     </Text>
-                    <Text color="gray.600">{detailAccount?.bank_name}</Text>
+                    <Text color="gray.600">
+                      {/^\d+$/.test(String(detailAccount?.bank_name))
+                        ? getBankNameByCode(
+                            String(detailAccount?.bank_name).padStart(3, "0")
+                          )
+                        : detailAccount?.bank_name}
+                    </Text>
                   </Box>
-
                   <Box>
                     <Text fontWeight="bold" fontSize="lg" mb={2}>
                       Account Number
