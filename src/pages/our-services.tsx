@@ -8,7 +8,7 @@ import { PartnerEWallet } from '@/components/network-partner/PartnerEWallet'
 import { HomeFooter } from '@/components/footer/home-footer';
 import { parseCookie } from '@/util';
 
-const cookies_name = 'kue-ayolinx';
+const cookies_name = 'kue-company';
 
 export async function getServerSideProps(context: any) {
   console.log(context.req.headers);
@@ -210,7 +210,7 @@ export default function Home(props: WithTokenPageProps) {
         <SimpleGrid columns={2} spacing={3}>
           <Image
             px={'5%'}
-            src='/img_ayolinx_service.png' />
+            src='/img_company_service.png' />
           <VStack
             pt={'25%'}
             ml={{ base: '1em', lg: '0' }}
@@ -221,7 +221,7 @@ export default function Home(props: WithTokenPageProps) {
               fontWeight={800}
               fontSize={'40px'}
               color={'#4E4B66'}>
-              Web Ayolinx Service
+              Web company Service
            </Heading>
            <Text
              pt={'1em'}
@@ -229,7 +229,7 @@ export default function Home(props: WithTokenPageProps) {
              fontWeight={400}
              fontSize={'24px'}
              color={'#6E7191'}>
-             Payment use in online marketplace. There are several source of funds such as: Kas Ayolinx, Credit Card, Debit Card & Wallet.
+             Payment use in online marketplace. There are several source of funds such as: Kas company, Credit Card, Debit Card & Wallet.
            </Text>
           </VStack>
         </SimpleGrid>

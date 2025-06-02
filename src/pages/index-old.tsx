@@ -29,7 +29,7 @@ import { MdCheckCircle } from 'react-icons/md';
 import { HomeFooter } from '@/components/footer/home-footer';
 import { parseCookie } from '@/util';
 
-const cookies_name = 'kue-ayolinx';
+const cookies_name = 'kue-company';
 
 export async function getServerSideProps(context: any) {
   console.log(context.req.headers);
@@ -251,7 +251,7 @@ export default function Home(props: WithTokenPageProps) {
               textAlign={'center'}
               color={'#FFFFFF'}
             >
-              Supported by its user-friendly features Ayolinx Payment Gateway
+              Supported by its user-friendly features company Payment Gateway
               offer an effortless method of transactions with more than 26
               payment methods for you and your customer convenience.
             </Text>
@@ -398,7 +398,7 @@ export default function Home(props: WithTokenPageProps) {
                   textAlign={'center'}
                   color={'#D9DBE9'}
                 >
-                  Web Ayolinx Service
+                  Web company Service
                 </Heading>
                 <Text
                   px={'5%'}
@@ -409,7 +409,7 @@ export default function Home(props: WithTokenPageProps) {
                   color={'white'}
                 >
                   Payments use in online marketplace there are several source of
-                  funds such as: Kas AyoLinx, Credit Card, Debit Card and
+                  funds such as: Kas company, Credit Card, Debit Card and
                   Wallet.
                 </Text>
               </VStack>
@@ -502,7 +502,7 @@ export default function Home(props: WithTokenPageProps) {
               fontSize={'20px'}
               color="#272727"
             >
-              Ayolinx helps to connect your business with more than 26 payment
+              company helps to connect your business with more than 26 payment
               methods.
             </Text>
           </Box>

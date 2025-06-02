@@ -6,7 +6,7 @@ interface NavbarProps {
   cookies: any
 }
 
-const cookies_name = 'kue-ayolinx';
+const cookies_name = 'kue-company';
 
 const LIST_MENU = [{
   label: 'Home',

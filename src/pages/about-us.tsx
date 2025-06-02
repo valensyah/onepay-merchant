@@ -3,7 +3,7 @@ import { Text, Heading, Box, Image, Center, VStack, HStack, Container, SimpleGri
 import { HomeFooter } from '@/components/footer/home-footer';
 import { parseCookie } from '@/util';
 
-const cookies_name = 'kue-ayolinx';
+const cookies_name = 'kue-company';
 
 export async function getServerSideProps(context: any) {
   console.log(context.req.headers);
