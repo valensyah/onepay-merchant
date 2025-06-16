@@ -187,7 +187,7 @@ export default function ResetPasswordPage() {
               mt={'24px'}
               onClick={resetPassword}
               color={'white'}
-              bg={'#E70000'}
+              bg={'#2394E5'}
               _hover={{
                 bg: '#0161A5',
               }}
