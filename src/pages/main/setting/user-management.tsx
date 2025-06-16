@@ -156,10 +156,14 @@ export default function (props: WithMerchantPageProps) {
       DeleteModal.onClose();
       getListMerchantUser();
     } catch (err: any) {
-      toast({
-        description: err.response.data.toString(),
-        ...defaultErrorToastProps
-      });
+      if (err.response && err.response.status === 401) {
+        window.location.href = '/login';
+      } else {
+        toast({
+          description: err.response.data.toString(),
+          ...defaultErrorToastProps
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -195,10 +199,14 @@ export default function (props: WithMerchantPageProps) {
           ...defaultErrorToastProps
         });
       } else {
-        toast({
-          description: err.response.data.toString(),
-          ...defaultErrorToastProps
-        });
+        if (err.response && err.response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          toast({
+            description: err.response.data.toString(),
+            ...defaultErrorToastProps
+          });
+        }
       }
     } finally {
       setLoading(false);
@@ -235,10 +243,14 @@ export default function (props: WithMerchantPageProps) {
           ...defaultErrorToastProps
         });
       } else {
-        toast({
-          description: err.response.data.toString(),
-          ...defaultErrorToastProps
-        });
+        if (err.response && err.response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          toast({
+            description: err.response.data.toString(),
+            ...defaultErrorToastProps
+          });
+        }
       }
     } finally {
       setLoading(false);
