@@ -8,7 +8,7 @@ import {
   Text,
   Button,
 } from "@chakra-ui/react";
-import React from "react";
+import React, { useState } from "react";
 import { numberFormatter } from "../input-number";
 import { InquiryResponse } from "./interface";
 import { getBankNameByCode } from "./AccountForm";
@@ -24,6 +24,26 @@ export default function DetailAccount({
   onContinueTransfer,
   onBack,
 }: DetailAccountProps) {
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+
+  const handleContinueTransfer = async () => {
+    if (isLoading) return; // Prevent multiple clicks
+
+    try {
+      setIsLoading(true);
+      await onContinueTransfer();
+    } catch (error) {
+      console.error("Error continuing transfer:", error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const handleBack = () => {
+    if (isLoading) return; // Prevent going back during processing
+    onBack();
+  };
+
   return (
     <Flex
       borderRadius={"12px"}
@@ -60,7 +80,7 @@ export default function DetailAccount({
                 <Text color="gray.600">
                   {/^\d+$/.test(String(inquiryResponse?.bank_name))
                     ? getBankNameByCode(
-                        String(inquiryResponse?.bank_name).padStart(3, "0")
+                        String(inquiryResponse?.bank_name).padStart(3, "0"),
                       )
                     : inquiryResponse?.bank_name}
                 </Text>
@@ -105,7 +125,7 @@ export default function DetailAccount({
                       (Number(inquiryResponse?.fee_final) ?? 0) +
                         ((Number(inquiryResponse?.aditional_fee_final) ?? 0) /
                           100) *
-                          (Number(inquiryResponse?.amount) ?? 0)
+                          (Number(inquiryResponse?.amount) ?? 0),
                     )}
                   </Text>
                 </Text>
@@ -122,7 +142,8 @@ export default function DetailAccount({
           borderRadius="full"
           px={8}
           _hover={{ bg: "red.100", color: "white" }}
-          onClick={onBack}
+          onClick={handleBack}
+          isLoading={isLoading}
         >
           {" "}
           Back
@@ -136,7 +157,8 @@ export default function DetailAccount({
           borderRadius="full"
           px={8}
           _hover={{ bg: "red.600" }}
-          onClick={onContinueTransfer}
+          onClick={handleContinueTransfer}
+          isLoading={isLoading}
         >
           Continue Transfer
         </Button>
