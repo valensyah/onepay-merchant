@@ -187,12 +187,25 @@ export default function ResetPasswordPage() {
               mt={'24px'}
               onClick={resetPassword}
               color={'white'}
-              bg={'#E70000'}
+              bg={'#2394E5'}
               _hover={{
                 bg: '#0161A5',
               }}
               borderRadius={'8px'}>
               Change Password
+            </AButton>
+            <AButton 
+              w={'100%'}
+              mt={'12px'}
+              onClick={() => router.push('/forgot-password')}
+              variant="outline"
+              color={'#2394E5'}
+              borderColor={'#2394E5'}
+              _hover={{
+                bg: '#E6F4FF',
+              }}
+              borderRadius={'8px'}>
+              Back to Forgot Password page
             </AButton>
           </Flex>
         </WhiteBox>

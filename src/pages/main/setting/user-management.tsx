@@ -156,10 +156,14 @@ export default function (props: WithMerchantPageProps) {
       DeleteModal.onClose();
       getListMerchantUser();
     } catch (err: any) {
-      toast({
-        description: err.response.data.toString(),
-        ...defaultErrorToastProps
-      });
+      if (err.response && err.response.status === 401) {
+        window.location.href = '/login';
+      } else {
+        toast({
+          description: err.response.data.toString(),
+          ...defaultErrorToastProps
+        });
+      }
     } finally {
       setLoading(false);
     }
@@ -195,10 +199,14 @@ export default function (props: WithMerchantPageProps) {
           ...defaultErrorToastProps
         });
       } else {
-        toast({
-          description: err.response.data.toString(),
-          ...defaultErrorToastProps
-        });
+        if (err.response && err.response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          toast({
+            description: err.response.data.toString(),
+            ...defaultErrorToastProps
+          });
+        }
       }
     } finally {
       setLoading(false);
@@ -235,10 +243,14 @@ export default function (props: WithMerchantPageProps) {
           ...defaultErrorToastProps
         });
       } else {
-        toast({
-          description: err.response.data.toString(),
-          ...defaultErrorToastProps
-        });
+        if (err.response && err.response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          toast({
+            description: err.response.data.toString(),
+            ...defaultErrorToastProps
+          });
+        }
       }
     } finally {
       setLoading(false);
@@ -549,11 +561,9 @@ export default function (props: WithMerchantPageProps) {
                           </Text>
                           <Flex>
                             <UnorderedList>
-                              <ListItem>View and export transaction</ListItem>
-                              <ListItem>
-                                View and export settlement report (production mode)
-                              </ListItem>
-                              <ListItem>View fee schema</ListItem>
+                                <ListItem>View and Export Transaction</ListItem>
+                                <ListItem>View and Export Send Money</ListItem>
+                                <ListItem>View Fee Schema</ListItem>
                             </UnorderedList>
                             <Spacer />
                             <Radio
@@ -568,13 +578,12 @@ export default function (props: WithMerchantPageProps) {
                             fontWeight={700}
                             color={'#6E7191'}
                           >
-                            Technic
+                            Technical
                           </Text>
                           <Flex>
                             <UnorderedList>
-                              <ListItem>View integration page</ListItem>
-                              {/* <ListItem>Setting payment page</ListItem> */}
-                              {/* <ListItem>View Activity Log</ListItem> */}
+                                <ListItem>Integrations</ListItem>
+                                <ListItem>Activity Log</ListItem>
                             </UnorderedList>
                             <Spacer />
                             <Radio
@@ -593,11 +602,11 @@ export default function (props: WithMerchantPageProps) {
                           </Text>
                           <Flex>
                             <UnorderedList>
-                              {/* <ListItem>Create payment link</ListItem> */}
-                              <ListItem>View fee schema</ListItem>
-                              <ListItem>
-                                View and export transaction
-                              </ListItem>
+                              <ListItem>View and Export Transaction</ListItem>
+                              <ListItem>View and Export Send Money</ListItem>
+                              <ListItem>Payment Link</ListItem>
+                              <ListItem>Customer</ListItem>
+                              <ListItem>View Fee Schema</ListItem>
                             </UnorderedList>
                             <Spacer />
                             <Radio
@@ -748,11 +757,9 @@ export default function (props: WithMerchantPageProps) {
                             </Text>
                             <Flex>
                               <UnorderedList>
-                                <ListItem>View and export transaction</ListItem>
-                                <ListItem>
-                                  View and export settlement report (production mode)
-                                </ListItem>
-                                <ListItem>View fee schema</ListItem>
+                                <ListItem>View and Export Transaction</ListItem>
+                                <ListItem>View and Export Send Money</ListItem>
+                                <ListItem>View Fee Schema</ListItem>
                               </UnorderedList>
                               <Spacer />
                               <Radio
@@ -767,11 +774,12 @@ export default function (props: WithMerchantPageProps) {
                               fontWeight={700}
                               color={'#6E7191'}
                             >
-                              Technic
+                              Technical
                             </Text>
                             <Flex>
                               <UnorderedList>
-                                <ListItem>View integration page</ListItem>
+                                <ListItem>Integrations</ListItem>
+                                <ListItem>Activity Log</ListItem>
                               </UnorderedList>
                               <Spacer />
                               <Radio
@@ -790,10 +798,11 @@ export default function (props: WithMerchantPageProps) {
                             </Text>
                             <Flex>
                               <UnorderedList>
-                                <ListItem>View fee scheme</ListItem>
-                                <ListItem>
-                                  View and export transaction
-                                </ListItem>
+                                <ListItem>View and Export Transaction</ListItem>
+                                <ListItem>View and Export Send Money</ListItem>
+                                <ListItem>Payment Link</ListItem>
+                                <ListItem>Customer</ListItem>
+                                <ListItem>View Fee Schema</ListItem>
                               </UnorderedList>
                               <Spacer />
                               <Radio
