@@ -123,6 +123,15 @@ export default function LoginPage() {
     }
   }
 
+  useEffect(() => {
+    if (!isOpen) {
+      setLoginData({
+        ...login_data,
+        merchant_id: "",
+      });
+    }
+  }, [isOpen])
+
   return (
     <SimpleGrid columns={{ base: 1, lg: 2 }} maxW={"1920px"}>
       <Flex flex={1} height={"100%"}>
@@ -179,7 +188,7 @@ export default function LoginPage() {
           </Card>
 
           <Flex alignItems={"center"} gap="2">
-            <Switch colorScheme="red" onChange={onToggle} id="pic"></Switch>
+            <Switch colorScheme="blue" onChange={onToggle} id="pic"></Switch>
             <FormLabel htmlFor="pic" my={"auto"} cursor={"pointer"}>
               Login as PIC
             </FormLabel>
