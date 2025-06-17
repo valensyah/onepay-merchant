@@ -88,7 +88,7 @@ export default function AccountForm({
     bank_account_number: "",
   });
   const [account_type, setAccountType] = useState<"merchant" | "other">(
-    "merchant"
+    "merchant",
   );
   const toast = useToast();
 
@@ -145,6 +145,29 @@ export default function AccountForm({
     getListBank();
     getbankAccount();
   }, []);
+
+  // Properly handle check account with loading state
+  const handleCheckAccount = async () => {
+    if (loadingButton) return; // Prevent multiple clicks
+
+    try {
+      setLoadingButton(true);
+      await onCheckAccount();
+    } catch (error: any) {
+      console.error("Error checking account:", error);
+      toast({
+        title: "Error",
+        description:
+          error.response?.data?.message ||
+          "Failed to check account. Please try again.",
+        status: "error",
+        duration: 5000,
+        isClosable: true,
+      });
+    } finally {
+      setLoadingButton(false);
+    }
+  };
 
   return (
     <Flex
@@ -298,7 +321,7 @@ export default function AccountForm({
 
         <Flex direction={"row"}>
           <AButton
-            onClick={onCheckAccount}
+            onClick={handleCheckAccount}
             isLoading={loadingButton}
             borderRadius={"58px"}
             disabled={

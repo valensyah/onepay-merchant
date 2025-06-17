@@ -44,6 +44,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
     amount: 0,
   });
   const [otpResendAttempts, setOtpResendAttempts] = useState<number>(0);
+  const [loading, setLoading] = useState<boolean>(false);
 
   const [transferForm, setTransferForm] = useState<WithdrawTransferRequestData>(
     {
@@ -105,6 +106,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
       return;
     }
     try {
+      setLoading(true);
       const response = await axios.post("/withdraw/inquiry", {
         bank_code: formData.bank_code,
         account_number: formData.account_number,
@@ -120,6 +122,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         }),
       );
       setCurrentStep(WithdrawStep.DETAIL_ACCOUNT);
+      setLoading(false);
     } catch (err: any) {
       localStorage.removeItem("otpToken");
       localStorage.removeItem("inquiryResponse");
