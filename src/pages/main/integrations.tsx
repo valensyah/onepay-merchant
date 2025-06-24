@@ -163,7 +163,8 @@ export default function(props: WithMerchantPageProps) {
           <Flex>
             <Text 
             cursor={'pointer'}
-            onClick={openPostman}>
+            onClick={openPostman}
+            color={'#2198D6'}>
               Open Documentation Page
             </Text>
           </Flex>
