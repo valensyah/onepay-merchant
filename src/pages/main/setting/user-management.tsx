@@ -565,9 +565,10 @@ export default function (props: WithMerchantPageProps) {
                       required: true,
                       value: merchantUser.phone,
                       onChange(phone: string) {
+                        const cleanedPhone = phone.replace(/[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~a-zA-Z]/g, '');
                         setMerchantUser({
                           ...merchantUser,
-                          phone,
+                          phone: cleanedPhone,
                         });
                       },
                     },
@@ -757,9 +758,10 @@ export default function (props: WithMerchantPageProps) {
                       required: true,
                       value: merchantUser.phone,
                       onChange(phone: string) {
+                        const cleanedPhone = phone.replace(/[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~a-zA-Z]/g, '');
                         setMerchantUser({
                           ...merchantUser,
-                          phone,
+                          phone: cleanedPhone,
                         });
                       },
                     },
@@ -990,7 +992,7 @@ export default function (props: WithMerchantPageProps) {
               </AButton>
               <AButton
                 width={40}
-                style={{ backgroundColor: stat === 'Activate' ? '#2198D6' : '#FF3B3B', color: '#FFF' }}
+                style={{ backgroundColor: '#2198D6', color: '#FFF' }}
                 onClick={() => {
                   updateStatusMerchantUser(merchantUser);
                 }}
