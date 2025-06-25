@@ -50,6 +50,7 @@ import axios from 'axios';
 import { defaultErrorToastProps, defaultSuccessToastProps, IPagination } from '@/util';
 import moment from 'moment';
 import { get } from 'http';
+import { MerchantUserStatus } from 'data-design/src/entity/MerchantUserStatus.enum';
 export const getServerSideProps = generateGetServerSideProps(
   'Setting-User-Management',
 );
@@ -81,6 +82,7 @@ export default function (props: WithMerchantPageProps) {
   const AddModal = useDisclosure();
   const DeleteModal = useDisclosure();
   const EditModal = useDisclosure();
+  const StatusModal = useDisclosure();
   const toast = useToast();
 
   const [merchantUser, setMerchantUser] = useState<MerchantUser>({} as any);
@@ -256,6 +258,50 @@ export default function (props: WithMerchantPageProps) {
       setLoading(false);
     }
   }
+  
+  async function updateStatusMerchantUser(row: MerchantUser) {
+    setLoading(true);
+    try {
+      const pl: MerchantUser = (
+        await axios.put(`/merchant-user/${row.id}`, { ...merchantUser, status: row.status === 'ACTIVE' ? 'INACTIVE' : 'ACTIVE' })
+      ).data;
+      StatusModal.onClose();
+      getListMerchantUser();
+    } catch (err: any) {
+      if (Array.isArray(err.response.data)) {
+        toast({
+          render: () => (
+            <Flex>
+              <Box color='white' p={3} bg='red.500' borderRadius='md'>
+                <Flex fontWeight='bold'>
+                  Form Validation Error
+                </Flex>
+                <UnorderedList p={1}>
+                  {
+                    err.response.data.map((item: any, i: number) => (
+                      <ListItem>{item.message}</ListItem>
+                    ))
+                  }
+                </UnorderedList>
+              </Box>
+            </Flex>
+          ),
+          ...defaultErrorToastProps
+        });
+      } else {
+        if (err.response && err.response.status === 401) {
+          window.location.href = '/login';
+        } else {
+          toast({
+            description: err.response.data.toString(),
+            ...defaultErrorToastProps
+          });
+        }
+      }
+    } finally {
+      setLoading(false);
+    }
+  }
 
 
   useEffect(() => {
@@ -277,6 +323,7 @@ export default function (props: WithMerchantPageProps) {
           {modalAdd(merchantUser)}
           {modalDelete(merchantUser)}
           {modalEdit(merchantUser)}
+          {modalStatus(merchantUser)}
         </Portal>
         <AButton
           onClick={() => {
@@ -429,7 +476,7 @@ export default function (props: WithMerchantPageProps) {
                   <Text ml={8}>Edit</Text>
                 </Flex>
                 {
-                  merchantUser.role !== 'ADMIN' &&
+                  merchantUser.role !== 'ADMIN' && !merchantUser.deleted_at &&
                   <Flex
                     align={'center'}
                     position={'relative'}
@@ -451,6 +498,26 @@ export default function (props: WithMerchantPageProps) {
                     <Text ml={8}>Delete</Text>
                   </Flex>
                 }
+                <Flex
+                  align={'center'}
+                  position={'relative'}
+                  cursor={'pointer'}
+                  onClick={() => {
+                    setMerchantUser(merchantUser);
+                    StatusModal.onOpen();
+                  }}
+                >
+                  <Box position={'absolute'} zIndex={99}>
+                    <Image
+                      ml={1}
+                      w={'20px'}
+                      h={'20px'}
+                      objectFit={'contain'}
+                      src={'/icons/icon-edit-action.svg'}
+                    />
+                  </Box>
+                  <Text ml={8}>{ merchantUser.status === "ACTIVE" ? "Deactivate" : "Activate" }</Text>
+                </Flex>
               </Flex>
             </PopoverBody>
           </PopoverContent>
@@ -498,9 +565,10 @@ export default function (props: WithMerchantPageProps) {
                       required: true,
                       value: merchantUser.phone,
                       onChange(phone: string) {
+                        const cleanedPhone = phone.replace(/[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~a-zA-Z]/g, '');
                         setMerchantUser({
                           ...merchantUser,
-                          phone,
+                          phone: cleanedPhone,
                         });
                       },
                     },
@@ -690,9 +758,10 @@ export default function (props: WithMerchantPageProps) {
                       required: true,
                       value: merchantUser.phone,
                       onChange(phone: string) {
+                        const cleanedPhone = phone.replace(/[ `!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?~a-zA-Z]/g, '');
                         setMerchantUser({
                           ...merchantUser,
-                          phone,
+                          phone: cleanedPhone,
                         });
                       },
                     },
@@ -883,6 +952,52 @@ export default function (props: WithMerchantPageProps) {
                 onClick={() => deleteMerchantUser(merchantUser)}
               >
                 Delete
+              </AButton>
+            </Flex>
+          </ModalFooter>
+        </ModalContent>
+      </Modal>
+    );
+  }
+  
+  function modalStatus(merchantUser: MerchantUser) {
+    const stat = merchantUser.status === 'INACTIVE' ? "Activate" : "Deactivate"
+    return (
+      <Modal
+        isOpen={StatusModal.isOpen}
+        onClose={StatusModal.onClose}
+        isCentered
+        size={'md'}
+      >
+        <ModalOverlay />
+        <ModalContent>
+          <ModalBody>
+            <Center flexDirection={'column'}>
+              <Text fontSize={'32px'} fontWeight={'800'} mb={5} mt={30}>
+                { stat }
+              </Text>
+              <Text mb={5}>Are you sure want to { stat } this user?</Text>
+            </Center>
+          </ModalBody>
+          <ModalFooter>
+            <Flex flex={1} justify={'center'} gap={6}>
+              <AButton
+                onClick={StatusModal.onClose}
+                width={40}
+                variant={'outline'}
+                color={'#2198D6'}
+                borderColor={'#2198D6'}
+              >
+                Cancel
+              </AButton>
+              <AButton
+                width={40}
+                style={{ backgroundColor: '#2198D6', color: '#FFF' }}
+                onClick={() => {
+                  updateStatusMerchantUser(merchantUser);
+                }}
+              >
+                { stat }
               </AButton>
             </Flex>
           </ModalFooter>
