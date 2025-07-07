@@ -475,7 +475,7 @@ export default function (props: WithMerchantPageProps) {
                   </Box>
                   <Text ml={8}>Edit</Text>
                 </Flex>
-                {
+                {/* {
                   merchantUser.role !== 'ADMIN' && !merchantUser.deleted_at &&
                   <Flex
                     align={'center'}
@@ -497,7 +497,7 @@ export default function (props: WithMerchantPageProps) {
                     </Box>
                     <Text ml={8}>Delete</Text>
                   </Flex>
-                }
+                } */}
                 <Flex
                   align={'center'}
                   position={'relative'}
