@@ -494,7 +494,7 @@ export default function (props: WithMerchantPageProps) {
                     <Text ml={8}>Delete</Text>
                   </Flex>
                 } */}
-                {merchantUser.status !== "INVITATION_SEND" && (
+                {merchantUser.status !== "INVITATION_SEND" && 
                   <Flex
                     align={"center"}
                     position={"relative"}
@@ -521,7 +521,7 @@ export default function (props: WithMerchantPageProps) {
                     </Text>
                     )
                   </Flex>
-                )}
+                }
               </Flex>
             </PopoverBody>
           </PopoverContent>
