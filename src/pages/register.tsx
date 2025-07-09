@@ -389,7 +389,7 @@ export default function RegisterPage() {
           >
             Saya telah membaca
             <Link
-              color={"#E70000"}
+              color={"#2394e5"}
               target={"_blank"}
               href={"/terms-and-condition"}
             >
@@ -397,7 +397,7 @@ export default function RegisterPage() {
               Syarat & Ketentuan
             </Link>{" "}
             dan{" "}
-            <Link color={"#E70000"} target={"_blank"} href={"/privacy-policy"}>
+            <Link color={"#2394e5"} target={"_blank"} href={"/privacy-policy"}>
               Kebijakan Privasi
             </Link>
             .
@@ -421,7 +421,7 @@ export default function RegisterPage() {
             <Link
               fontWeight={600}
               fontSize={15}
-              color={"#E70000"}
+              color={"#2394e5"}
               href={"/login"}
               ml={"1%"}
             >
