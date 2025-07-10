@@ -5,13 +5,10 @@ import {
   Text,
   Image,
   Button,
-  Divider,
-  Heading,
   RadioGroup,
   Stack,
   Radio,
   SimpleGrid,
-  Link,
   StackDivider,
   ListItem,
   UnorderedList,
@@ -33,14 +30,12 @@ import {
   PopoverBody,
   PopoverContent,
   PopoverTrigger,
-  Code,
   useToast,
 } from "@chakra-ui/react";
 import {
   MerchantUser,
   MerchantUserRole,
 } from "../../../../data-design/src/entity/MerchantUser.entity";
-import { LegalEntityPICDataType } from "../../../../data-design/src/entity/LegalEntityPIC.entity";
 import { useCallback, useEffect, useState } from "react";
 import {
   generateGetServerSideProps,
@@ -50,14 +45,9 @@ import { AButton } from "@/components/button/AButton";
 import { XForm } from "@/components/form/XForm";
 import { XTable } from "@/components/table/XTable";
 import axios from "axios";
-import {
-  defaultErrorToastProps,
-  defaultSuccessToastProps,
-  IPagination,
-} from "@/util";
+import { defaultErrorToastProps, defaultSuccessToastProps } from "@/util";
 import moment from "moment";
-import { get } from "http";
-import { MerchantUserStatus } from "data-design/src/entity/MerchantUserStatus.enum";
+
 export const getServerSideProps = generateGetServerSideProps(
   "Setting-User-Management"
 );
@@ -93,21 +83,6 @@ export default function (props: WithMerchantPageProps) {
   const toast = useToast();
 
   const [merchantUser, setMerchantUser] = useState<MerchantUser>({} as any);
-
-  const monthNames = [
-    "Jan",
-    "Feb",
-    "Mar",
-    "Apr",
-    "May",
-    "Jun",
-    "Jul",
-    "Aug",
-    "Sep",
-    "Oct",
-    "Nov",
-    "Dec",
-  ];
 
   async function resendEmail(row: MerchantUser) {
     console.log(row);
@@ -471,30 +446,7 @@ export default function (props: WithMerchantPageProps) {
                   </Box>
                   <Text ml={8}>Edit</Text>
                 </Flex>
-                {/* {
-                  merchantUser.role !== 'ADMIN' && !merchantUser.deleted_at &&
-                  <Flex
-                    align={'center'}
-                    position={'relative'}
-                    cursor={'pointer'}
-                    onClick={() => {
-                      setMerchantUser(merchantUser);
-                      DeleteModal.onOpen();
-                    }}
-                  >
-                    <Box position={'absolute'} zIndex={99}>
-                      <Image
-                        ml={1}
-                        w={'20px'}
-                        h={'20px'}
-                        objectFit={'contain'}
-                        src={'/icons/icon-delete-action.svg'}
-                      />
-                    </Box>
-                    <Text ml={8}>Delete</Text>
-                  </Flex>
-                } */}
-                {merchantUser.status !== "INVITATION_SEND" && 
+                {merchantUser.status !== "INVITATION_SEND" && (
                   <Flex
                     align={"center"}
                     position={"relative"}
@@ -513,15 +465,13 @@ export default function (props: WithMerchantPageProps) {
                         src={"/icons/icon-edit-action.svg"}
                       />
                     </Box>
-                    (
                     <Text ml={8}>
                       {merchantUser.status === "ACTIVE"
                         ? "Deactivate"
                         : "Activate"}
                     </Text>
-                    )
                   </Flex>
-                }
+                )}
               </Flex>
             </PopoverBody>
           </PopoverContent>
