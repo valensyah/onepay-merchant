@@ -47,6 +47,7 @@ import { XTable } from "@/components/table/XTable";
 import axios from "axios";
 import { defaultErrorToastProps, defaultSuccessToastProps } from "@/util";
 import moment from "moment";
+import { Pagination } from "@/components/pagination/Pagination";
 
 export const getServerSideProps = generateGetServerSideProps(
   "Setting-User-Management"
@@ -409,6 +410,13 @@ export default function (props: WithMerchantPageProps) {
             ],
             data: list_merchant_user.data,
           }}
+        />
+        <Pagination
+          page={page}
+          numberOfPages={Math.ceil(list_merchant_user.total / limit)}
+          limit={limit}
+          onLimitChange={setLimit}
+          onPageChange={setPage}
         />
       </Flex>
     </TemplateAuth>
