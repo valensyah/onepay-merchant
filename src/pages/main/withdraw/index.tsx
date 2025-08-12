@@ -135,7 +135,7 @@ export default function Withdraw(props: WithMerchantPageProps) {
         } else if (typeof err.response.data === "object") {
           error_messages = err.response.data.message || "An error occurred";
         } else {
-          error_messages = err.response;
+          error_messages = err.response.data?.toString() || "An error occurred";
         }
       } else {
         error_messages = "Network error or server is unreachable";
