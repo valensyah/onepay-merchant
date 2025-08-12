@@ -73,9 +73,9 @@ export default function (props: WithMerchantPageProps) {
     total: 0,
     data: [],
   });
-  const [data, setData] = useState<PaymentLinkRequestData>({
+  const [data, setData] = useState<PaymentLinkRequestData>(() => ({
     external_id: '',
-    expiry_time: moment().add(2, 'hours').toISOString(),
+    expiry_time: '', // Set empty initially for SSR
     list_item: [
       {
         name: '',
@@ -83,16 +83,18 @@ export default function (props: WithMerchantPageProps) {
         qty: '' as any,
       },
     ],
-  });
+  }));
   const [customer_type, setCustomerType] = useState<'choose' | 'add'>('choose');
   const [selected_customer, setSelectedCustomer] = useState<any>();
   const [created_pl, setCreatedPL] = useState<PaymentLink>();
-  const [date_optional, setDateOptional] = useState<Date>(
-    moment().add(2, 'hours').toDate(),
-  );
-  const [time_optional, setTimeOptional] = useState<Date>(
-    moment().add(2, 'hours').toDate(),
-  );
+  const [date_optional, setDateOptional] = useState<Date>(() => {
+    if (typeof window === 'undefined') return new Date(); // SSR fallback
+    return moment().add(2, 'hours').toDate();
+  });
+  const [time_optional, setTimeOptional] = useState<Date>(() => {
+    if (typeof window === 'undefined') return new Date(); // SSR fallback
+    return moment().add(2, 'hours').toDate();
+  });
   const total = data.list_item.reduce(
     (acc: number, item: ItemPaymentLinkRequestData) =>
       acc + +item.price * +item.qty,
@@ -104,6 +106,15 @@ export default function (props: WithMerchantPageProps) {
   if (Array.isArray(customer)) {
     return NotFoundPage();
   }
+
+  useEffect(() => {
+    if (!data.expiry_time) {
+      setData((prevData) => ({
+        ...prevData,
+        expiry_time: moment().add(2, 'hours').toISOString(),
+      }));
+    }
+  }, [data.expiry_time]);
 
   function updateDate(date: Date) {
     let time = moment(time_optional, 'HH:mm:ss');
