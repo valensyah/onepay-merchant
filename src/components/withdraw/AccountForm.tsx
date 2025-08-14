@@ -95,7 +95,7 @@ export default function AccountForm({
 
   const getListBank = useCallback(async () => {
     try {
-      const response = await axios.get("/payment-resource/disbursement");
+      const response = await axios.get("/payment-resource/withdraw");
       const listBank = response.data.data.map(
         (item: any) => item.assign_payment_method.channel,
       ) as MasterChannel[];
