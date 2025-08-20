@@ -563,6 +563,13 @@ export default function (props: WithMerchantPageProps) {
                   },
                 },
                 {
+                  label: 'RRN',
+                  key: 'rrn',
+                  renderValue(row: Transaction) {
+                    return row.rrn;
+                  },
+                },
+                {
                   label: 'Status',
                   key: 'status',
                   renderValue: (row: Transaction) => {

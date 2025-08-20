@@ -183,6 +183,16 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1}>Order Number</Text>
                 <Text flex={1} fontWeight="bold">{transaction.identifier_id ?? "-"}</Text>
               </Flex>
+              <Flex
+                direction={"row"}
+                borderBottomColor={"#DBD7D7"}
+                borderBottomStyle={"solid"}
+                borderBottomWidth={"1px"}
+                py={2}
+              >
+                <Text flex={1}>RRN</Text>
+                <Text flex={1} fontWeight="bold">{transaction.rrn ?? "-"}</Text>
+              </Flex>
               { 
                 props.merchant.type === "PRODUCTION" &&  (
                   <Flex
