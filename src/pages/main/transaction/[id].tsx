@@ -20,7 +20,7 @@ import {
 } from "../../../../cookies.util";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { currencyFormatter } from "@/components/input-number";
+import { currencyFormatter, formatRupiah } from "@/components/input-number";
 import { Transaction } from "data-design/src/entity/Transaction.entity";
 import moment from "moment";
 import { defaultErrorToastProps } from "@/util";
@@ -223,7 +223,7 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Amount</Text>
                 <Text flex={1} fontWeight="bold">
-                  {currencyFormatter.format(transaction.amount)}
+                  {formatRupiah(transaction.amount)}
                 </Text>
               </Flex>
               <Flex
@@ -235,7 +235,7 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Fee</Text>
                 <Text flex={1} fontWeight="bold">
-                  {currencyFormatter.format(transaction.fee_final)}
+                  {formatRupiah(transaction.fee_final)}
                 </Text>
               </Flex>
               <Flex
@@ -247,7 +247,7 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Additional Fee</Text>
                 <Text flex={1} fontWeight="bold">
-                  {currencyFormatter.format(transaction.aditional_fee_final)}
+                  {formatRupiah(transaction.aditional_fee_final)}
                 </Text>
               </Flex>
               <Flex
@@ -259,7 +259,7 @@ export default function (props: WithMerchantPageProps) {
               >
                 <Text flex={1}>Final Fee</Text>
                 <Text flex={1} fontWeight="bold" style={{ fontWeight: "bold" }}>
-                  {currencyFormatter.format(transaction.fee_final)}
+                  {formatRupiah(transaction.fee_final)}
                 </Text>
               </Flex>
 

@@ -1,6 +1,6 @@
 import { AButton } from '@/components/button/AButton';
 import { XForm } from '@/components/form/XForm';
-import { currencyFormatter } from '@/components/input-number';
+import { currencyFormatter, formatRupiah } from '@/components/input-number';
 import { Pagination } from '@/components/pagination/Pagination';
 import { XTable } from '@/components/table/XTable';
 import { Disbursement } from 'data-design/src/entity/Disbursement.entity';
@@ -707,10 +707,10 @@ export default function (props: WithMerchantPageProps) {
                       key={i}
                       label={`${item.name} (${
                         item.qty
-                      } x ${currencyFormatter.format(item.price)})`}
+                      } x ${formatRupiah(item.price)})`}
                     >
                       <Text fontWeight={700}>
-                        {currencyFormatter.format(+item.qty * +item.price)}
+                        {formatRupiah(+item.qty * +item.price)}
                       </Text>
                     </PaymentLinkSummaryKV>
                   ),
@@ -748,11 +748,11 @@ export default function (props: WithMerchantPageProps) {
                   </Text>
                 </PaymentLinkSummaryKV>
                 <PaymentLinkSummaryKV label={'Subtotal'}>
-                  <Text>{currencyFormatter.format(total)}</Text>
+                  <Text>{formatRupiah(total)}</Text>
                 </PaymentLinkSummaryKV>
                 <PaymentLinkSummaryKV label={'Total Amount'}>
                   <Text fontWeight={700} fontSize={'1.1em'}>
-                    {currencyFormatter.format(total)}
+                    {formatRupiah(total)}
                   </Text>
                 </PaymentLinkSummaryKV>
               </Flex>

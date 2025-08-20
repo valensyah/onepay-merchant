@@ -1,7 +1,7 @@
 import { Flex, Image, useToast } from "@chakra-ui/react";
 import { XTable } from "../table/XTable";
 import moment from "moment";
-import { currencyFormatter } from "../input-number";
+import { currencyFormatter, formatRupiah } from "../input-number";
 import { BackgroundColumn, FontColor } from "../table/interface";
 import { Pagination } from "../pagination/Pagination";
 import { useCallback, useEffect, useState } from "react";
@@ -448,14 +448,14 @@ export function TransferHistoryTable() {
                 label: "Amount Transfer",
                 key: "nominal_transfer",
                 renderValue(row: SendMoneyTransaction) {
-                  return currencyFormatter.format(row.amount);
+                  return formatRupiah(row.amount);
                 },
               },
               {
                 label: "Service Fee",
                 key: "service_fee",
                 renderValue(row: SendMoneyTransaction) {
-                  return currencyFormatter.format(
+                  return formatRupiah(
                     Number(row.fee_final) + Number(row.aditional_fee_final),
                   );
                 },
@@ -475,7 +475,7 @@ export function TransferHistoryTable() {
                   return (
                     <span style={redTextStyle}>
                       {row.status === SendMoneyTransactionStatus.SUCCESS
-                        ? currencyFormatter.format(balanceOut)
+                        ? formatRupiah(balanceOut)
                         : "-"}
                     </span>
                   );
