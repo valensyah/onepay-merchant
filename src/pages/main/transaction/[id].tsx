@@ -191,7 +191,7 @@ export default function (props: WithMerchantPageProps) {
                 py={2}
               >
                 <Text flex={1}>RRN</Text>
-                <Text flex={1} fontWeight="bold">{transaction.rrn ?? "-"}</Text>
+                <Text flex={1} fontWeight="bold">{transaction?.rrn || "-"}</Text>
               </Flex>
               { 
                 props.merchant.type === "PRODUCTION" &&  (

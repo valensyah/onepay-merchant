@@ -443,9 +443,9 @@ export default function (props: WithMerchantPageProps) {
                 },
                 {
                   label: 'Partner Reff',
-                  key: 'patner_reff',
+                  key: 'partner_reff',
                   renderValue(row: Transaction) {
-                    return row.partner_reff ?? '-';
+                    return row?.partner_reff || '-';
                     // let dataJsonFormat;
 
                     // // QRIS
@@ -566,7 +566,7 @@ export default function (props: WithMerchantPageProps) {
                   label: 'RRN',
                   key: 'rrn',
                   renderValue(row: Transaction) {
-                    return row.rrn;
+                    return row?.rrn || "-";
                   },
                 },
                 {
