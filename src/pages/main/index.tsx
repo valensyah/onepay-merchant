@@ -123,6 +123,10 @@ export default function (props: WithMerchantPageProps) {
     getDashboardStatsData();
   }, [range_date]);
 
+  function formatRupiah(arg0: number): import("react").ReactNode {
+    throw new Error("Function not implemented.");
+  }
+
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
       <Flex direction={"column"} gap={"36px"}>
@@ -208,7 +212,7 @@ export default function (props: WithMerchantPageProps) {
                     color="#2D3748"
                     isLoaded={!loading}
                   >
-                    {currencyFormatter.format(
+                    {formatRupiah(
                       dashboardData?.merchant_balance?.balance ?? 0,
                     )}
                   </SkeletonText>

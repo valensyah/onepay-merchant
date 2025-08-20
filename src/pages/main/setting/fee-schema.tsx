@@ -9,6 +9,7 @@ import axios from 'axios';
 import moment from 'moment';
 import { currencyFormatter } from 'data-design/src/util';
 import { FeeType } from 'data-design/src/entity/fee-type.enum';
+import { formatRupiah } from '@/components/input-number';
 export const getServerSideProps = generateGetServerSideProps('Fee-Schema');
 
 export default function (props: WithMerchantPageProps) {
@@ -90,7 +91,7 @@ export default function (props: WithMerchantPageProps) {
                             if (row.fee_type === FeeType.PERCENT) {
                                 return parseFloat(String(row.fee)).toString() + '%'
                             }
-                            return currencyFormatter.format(row.fee);
+                            return formatRupiah(row.fee);
                         }
                     },
                     {
@@ -100,7 +101,7 @@ export default function (props: WithMerchantPageProps) {
                             if (row.aditional_fee_type === FeeType.PERCENT) {
                                 return parseFloat(String(row.aditional_fee)).toString() + '%'
                             }
-                            return currencyFormatter.format(row.aditional_fee);
+                            return formatRupiah(row.aditional_fee);
                         }
                     },
                     {

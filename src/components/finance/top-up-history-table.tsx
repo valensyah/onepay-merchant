@@ -1,7 +1,7 @@
 import { Flex, Image, Text, useToast } from '@chakra-ui/react';
 import { XTable } from '../table/XTable';
 import moment from 'moment';
-import { currencyFormatter } from '../input-number';
+import { currencyFormatter, formatRupiah } from '../input-number';
 import { BackgroundColumn, FontColor } from '../table/interface';
 import { Pagination } from '../pagination/Pagination';
 import { useCallback, useEffect, useState } from 'react';
@@ -313,14 +313,14 @@ export function TopUpHistoryTable() {
                 label: 'Amount Top Up',
                 key: 'nominal_topup',
                 renderValue(row: TopupTransaction) {
-                  return currencyFormatter.format(row.amount);
+                  return formatRupiah(row.amount);
                 },
               },
               {
                 label: 'Service Fee',
                 key: 'service_fee',
                 renderValue(row: TopupTransaction) {
-                  return currencyFormatter.format(
+                  return formatRupiah(
                     Number(row.fee_final) + Number(row.aditional_fee_final),
                   );
                 },

@@ -3,7 +3,7 @@ import { Box, Flex, IconButton, Image, Link, Popover, PopoverArrow, PopoverBody,
 import axios from "axios";
 import { useEffect, useState } from "react";
 import { XForm } from "../form/XForm";
-import { currencyFormatter } from "../input-number";
+import { currencyFormatter, formatRupiah } from "../input-number";
 import { ProfileFloatingCard } from "../profile-floating-card/ProfileFloatingCard";
 import { OptionData } from "../form/interface";
 import { Notification } from "data-design/src/entity/Notification.entity";
@@ -216,8 +216,8 @@ export function NavbarAuth(props: NavbarAuthProps) {
               <Text
                 fontSize={'.9em'}>
                 Available Balance:
-                {merchant_balance_transfer === null && currencyFormatter.format(0)}
-                {merchant_balance_transfer !== null && currencyFormatter.format(Number(merchant_balance_transfer?.balance))}
+                {merchant_balance_transfer === null && formatRupiah(0)}
+                {merchant_balance_transfer !== null && formatRupiah(Number(merchant_balance_transfer?.balance))}
               </Text>
             </Skeleton>
           </Flex>

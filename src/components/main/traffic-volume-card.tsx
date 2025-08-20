@@ -11,7 +11,7 @@ import {
 } from "recharts";
 import { Box, Text, Flex, useTheme } from "@chakra-ui/react";
 import moment from "moment";
-import { currencyFormatter } from "../input-number";
+import { currencyFormatter, formatRupiah } from "../input-number";
 import { DailyTrx } from "./interface";
 
 interface Props {
@@ -60,7 +60,7 @@ const TrafficVolumeTransaction: React.FC<Props> = ({
   }));
 
   // Format Y-axis labels
-  const formatYAxis = (value: number) => `${currencyFormatter.format(value)}`;
+  const formatYAxis = (value: number) => `${formatRupiah(value)}`;
 
   return (
     <Box

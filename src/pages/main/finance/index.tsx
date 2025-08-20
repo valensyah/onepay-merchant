@@ -12,7 +12,7 @@ import {
   Button,
   useToast,
 } from '@chakra-ui/react';
-import { currencyFormatter } from '@/components/input-number';
+import { currencyFormatter, formatRupiah } from '@/components/input-number';
 import { useEffect, useState } from 'react';
 import { ShadowContainer } from '@/components/shadow-container/ShadowContainer';
 import { TabGeneral } from '@/components/tab-general/TabGeneral';
@@ -175,8 +175,8 @@ export default function (props: WithMerchantPageProps) {
                 isLoaded={!loading}
               >
                 {merchant_balance_transfer === null
-                  ? currencyFormatter.format(0)
-                  : `${currencyFormatter.format(Number(merchant_balance_transfer?.balance))}`
+                  ? formatRupiah(0)
+                  : `${formatRupiah(Number(merchant_balance_transfer?.balance))}`
                 }
               </SkeletonText>
             </Flex>
@@ -264,8 +264,8 @@ export default function (props: WithMerchantPageProps) {
               isLoaded={!loading}
             >
               {!dashboardData?.send_money?.sum_amount_success 
-                ? currencyFormatter.format(0)
-                : `${currencyFormatter.format(Number(dashboardData?.send_money.sum_amount_success))}`
+                ? formatRupiah(0)
+                : `${formatRupiah(Number(dashboardData?.send_money.sum_amount_success))}`
               }
             </SkeletonText>
           </Flex>

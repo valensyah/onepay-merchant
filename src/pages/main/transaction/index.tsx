@@ -2,7 +2,7 @@ import { AButton } from '@/components/button/AButton';
 import { XForm } from '@/components/form/XForm';
 import { XFormLabel } from '@/components/form/XFormLabel';
 import { XInputText } from '@/components/form/input/XInputText';
-import { currencyFormatter, numberFormatter } from '@/components/input-number';
+import { currencyFormatter, formatRupiah, numberFormatter } from '@/components/input-number';
 import { Pagination } from '@/components/pagination/Pagination';
 import { TableSearchFilter } from '@/components/table-search-filter/TableSearchFilter';
 import { XTable } from '@/components/table/XTable';
@@ -534,14 +534,14 @@ export default function (props: WithMerchantPageProps) {
                   label: 'Fee',
                   key: 'fee',
                   renderValue(row: Transaction) {
-                    return currencyFormatter.format(Number(row.fee_final));
+                    return formatRupiah(Number(row.fee_final));
                   },
                 },
                 {
                   label: 'Additional Fee',
                   key: 'additional_fee',
                   renderValue(row: Transaction) {
-                    return currencyFormatter.format(
+                    return formatRupiah(
                       Number(row.aditional_fee_final),
                     );
                   },
@@ -550,7 +550,7 @@ export default function (props: WithMerchantPageProps) {
                   label: 'Total Fee',
                   key: 'fee_final',
                   renderValue(row: Transaction) {
-                    return currencyFormatter.format(
+                    return formatRupiah(
                       Number(row.fee_final) + Number(row.aditional_fee_final),
                     );
                   },
@@ -559,7 +559,7 @@ export default function (props: WithMerchantPageProps) {
                   label: 'Amount',
                   key: 'amount',
                   renderValue(row: Transaction) {
-                    return currencyFormatter.format(row.amount);
+                    return formatRupiah(row.amount);
                   },
                 },
                 {
