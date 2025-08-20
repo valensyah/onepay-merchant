@@ -454,7 +454,7 @@ export default function (props: WithMerchantPageProps) {
                   </Box>
                   <Text ml={8}>Edit</Text>
                 </Flex>
-                {merchantUser.status !== "INVITATION_SEND" && (
+                {merchantUser.status !== "INVITATION_SEND" && merchantUser.status !== "PENDING" && (
                   <Flex
                     align={"center"}
                     position={"relative"}
