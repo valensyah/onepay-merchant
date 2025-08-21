@@ -71,8 +71,8 @@ export function InputNumber(props: InputNumberProps) {
 }
 
 export function formatRupiah(amount: number) {
-  return new Intl.NumberFormat("id-ID", {
-    style: "currency",
-    currency: "IDR",
-  }).format(amount);
+  const numberString = new Intl.NumberFormat("id-ID")
+    .format(amount)
+    .toLocaleString();
+  return "Rp. " + numberString;
 }
