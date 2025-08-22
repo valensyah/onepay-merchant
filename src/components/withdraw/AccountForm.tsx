@@ -2,13 +2,14 @@ import { Flex, Text, useToast, Image } from "@chakra-ui/react";
 import { AButton } from "../button/AButton";
 import { XInputNumber } from "../form/input/XInputNumber";
 import { XForm } from "../form/XForm";
-import { currencyFormatter } from "../input-number";
+import { currencyFormatter, formatRupiah } from "../input-number";
 import { Merchant } from "data-design/src/entity/Merchant.entity";
 import { useCallback, useEffect, useState } from "react";
 import axios from "axios";
 import { defaultErrorToastProps } from "@/util";
 import { WithdrawInqeuryRequestData } from "./interface";
 import { MasterChannel } from "data-design/src/entity/MasterChannel.entity";
+import { PaymentResourceDisbursement } from "../../../data-design/src/entity/PaymentResourceDisbursement.entity";
 
 interface AccountFormProps {
   setFormData: (data: any) => void;
@@ -94,12 +95,15 @@ export default function AccountForm({
 
   const getListBank = useCallback(async () => {
     try {
-      const response = await axios.get("/multi-biller/channel");
-      const listBank = response.data.data as MasterChannel[];
+      const response = await axios.get("/payment-resource/withdraw");
+      const listBank = response.data.data.map(
+        (item: any) => item.assign_payment_method.channel,
+      ) as MasterChannel[];
       setListBankName(listBank);
     } catch (err: any) {
       toast({
-        description: err.response?.data?.toString() || "Error fetching balance",
+        description:
+          err.response?.data?.toString() || "Error fetching list bank",
         ...defaultErrorToastProps,
       });
     }
@@ -314,7 +318,7 @@ export default function AccountForm({
               fontSize={"12px"}
               fontWeight={600}
             >
-              {currencyFormatter.format(balance)}
+              {formatRupiah(balance)}
             </Text>
           </Text>
         </Flex>

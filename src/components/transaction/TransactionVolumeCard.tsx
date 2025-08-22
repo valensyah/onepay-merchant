@@ -1,7 +1,7 @@
 import { Box, Flex, Image, Text, Skeleton, SkeletonText } from '@chakra-ui/react';
 import { DashboardStatsData } from '../main/interface';
 import { is } from 'date-fns/locale';
-import { currencyFormatter } from '../input-number';
+import { currencyFormatter, formatRupiah } from '../input-number';
 
 
 interface TransactionVolumeCardProps {
@@ -24,7 +24,7 @@ const TransactionVolumeCard = (props: TransactionVolumeCardProps) => {
             color="#2D3748"
             isLoaded={!props.loading_balance}
           >
-            {currencyFormatter.format(props.data?.transaction.total_paid_amount ?? 0)}
+            {formatRupiah(props.data?.transaction.total_paid_amount ?? 0)}
           </SkeletonText>
         </Flex>
 
@@ -39,7 +39,7 @@ const TransactionVolumeCard = (props: TransactionVolumeCardProps) => {
             color="#2D3748"
             isLoaded={!props.loading_balance}
           >
-            {currencyFormatter.format(props.data?.transaction.total_settled_amount ?? 0)}
+            {formatRupiah(props.data?.transaction.total_settled_amount ?? 0)}
           </SkeletonText>
         </Flex>
       </Flex>

@@ -1,6 +1,6 @@
 import {AButton} from '@/components/button/AButton';
 import {XForm} from '@/components/form/XForm';
-import {currencyFormatter} from '@/components/input-number';
+import {currencyFormatter, formatRupiah} from '@/components/input-number';
 import {Pagination} from '@/components/pagination/Pagination';
 import {XTable} from '@/components/table/XTable';
 import {Disbursement} from '../../../../data-design/src/entity/Disbursement.entity';
@@ -134,7 +134,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text
                   fontSize={'24px'}
                   fontWeight={700}>
-                  {currencyFormatter.format(list_disbursement.total_amount)}
+                  {formatRupiah(list_disbursement.total_amount)}
                 </Text>
               </Skeleton>
             </Flex>
@@ -240,26 +240,26 @@ export default function (props: WithMerchantPageProps) {
               label: 'Amount',
               key: 'amount',
               renderValue(row: ExtendedDisbursement) {
-                return currencyFormatter.format(Number(row.ammount_Transaction));
+                return formatRupiah(Number(row.ammount_Transaction));
               }
             }, {
               label: 'Fee',
               key: 'disbursement_fee_final',
               renderValue(row: ExtendedDisbursement) {
-                return `${currencyFormatter.format(Number(row.total_transaction_fee))}`
+                return `${formatRupiah(Number(row.total_transaction_fee))}`
               }
             }, {
               label: 'Additional Fee',
               key: 'disbursement_fee_final',
               renderValue(row: ExtendedDisbursement) {
                 // @ts-ignore
-                return `${currencyFormatter.format(row.additional_fee_final)}`
+                return `${formatRupiah(row.additional_fee_final)}`
               }
             }, {
               label: 'Bank Transfer Fee',
               key: 'disbursement_fee',
               renderValue(row: Disbursement) {
-                return `${currencyFormatter.format(row.disbursement_fee)}`
+                return `${formatRupiah(row.disbursement_fee)}`
               }
             }, {
               label: 'Net Amount',
@@ -268,7 +268,7 @@ export default function (props: WithMerchantPageProps) {
               renderValue(row: ExtendedDisbursement) {
                 // @ts-ignore
                 const netAmount = (Number(row.ammount_Transaction) - (Number(row.total_transaction_fee)+ Number(row.additional_fee_final) + Number(row.disbursement_fee)));
-                return `${currencyFormatter.format(netAmount)}`
+                return `${formatRupiah(netAmount)}`
               }
             }, {
               label: 'Status',

@@ -3,21 +3,17 @@ import { BadgeUpgradeAccount } from "@/components/badge-upgrade-account/BadgeUpg
 import { TemplateAuth } from "@/template-auth";
 import {
   Box,
-  Button,
   Flex,
   Image,
-  Portal,
   Skeleton,
   SkeletonText,
   Text,
   Tooltip,
-  useDisclosure,
   useToast,
 } from "@chakra-ui/react";
 import axios from "axios";
 import {
   MerchantStatus,
-  MerchantType,
 } from "data-design/src/entity/Merchant.entity";
 import { useEffect, useState } from "react";
 import {
@@ -25,7 +21,7 @@ import {
   WithMerchantPageProps,
 } from "../../../cookies.util";
 import { defaultErrorToastProps } from "@/util";
-import { currencyFormatter } from "@/components/input-number";
+import { formatRupiah } from "@/components/input-number";
 // import { ModalChoosePaymentMethod } from '@/components/finance/modal-choose-payment-method';
 import { MerchantTopup } from "data-design/src/entity/MerchantTopup.entity";
 import TotalReportVolume from "@/components/main/total-report-volume-card";
@@ -208,7 +204,7 @@ export default function (props: WithMerchantPageProps) {
                     color="#2D3748"
                     isLoaded={!loading}
                   >
-                    {currencyFormatter.format(
+                    {formatRupiah(
                       dashboardData?.merchant_balance?.balance ?? 0,
                     )}
                   </SkeletonText>
