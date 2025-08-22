@@ -1,4 +1,4 @@
-import {currencyFormatter} from '@/components/input-number';
+import {currencyFormatter, formatRupiah} from '@/components/input-number';
 import {Pagination} from '@/components/pagination/Pagination';
 import {XTable} from '@/components/table/XTable';
 import {Disbursement} from '../../../../data-design/src/entity/Disbursement.entity';
@@ -103,19 +103,19 @@ export default function (props: WithMerchantPageProps) {
                 label: 'Fee',
                 key: 'fee_final',
                 renderValue(row: Transaction) {
-                  return currencyFormatter.format(row.fee_final)
+                  return formatRupiah(row.fee_final)
                 }
               }, {
                 label: 'Additional Fee',
                 key: 'aditional_fee_final',
                 renderValue(row: Transaction) {
-                  return currencyFormatter.format(row.aditional_fee_final)
+                  return formatRupiah(row.aditional_fee_final)
                 }
               }, {
                 label: 'Amount',
                 key: 'amount',
                 renderValue(row: Transaction) {
-                  return currencyFormatter.format(row.amount)
+                  return formatRupiah(row.amount)
                 }
               },],
               data: list_disbursement.data

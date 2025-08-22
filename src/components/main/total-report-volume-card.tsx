@@ -2,6 +2,7 @@ import { Flex, Text, Tooltip, Image } from '@chakra-ui/react';
 import moment from 'moment';
 import { useDateRange } from '@/hooks/useDateRange';
 import { DashboardStatsData } from './interface';
+import { formatRupiah } from '../input-number';
 
 interface ReportCardProps {
   title: string;
@@ -61,11 +62,8 @@ const ReportCard = ({ title, amount, icon }: ReportCardProps) => {
         </Tooltip>
       </Flex>
       <Flex align="baseline">
-        <Text fontSize={'16px'} color="#B1BBBD" mr={2}>
-          IDR
-        </Text>
         <Text fontSize="22px" fontWeight="600" color="#555770">
-          {new Intl.NumberFormat('id-ID').format(amount)}
+          { formatRupiah(amount) }
         </Text>
       </Flex>
     </Flex>
@@ -106,17 +104,17 @@ const TotalReportVolume = (props: TotalReportVolumeProps) => {
       >
         <ReportCard
           title="Paid Transaction"
-          amount={props.stats?.transaction.total_paid_amount ?? 0}
+          amount={props.stats?.transaction?.total_paid_amount || 0}
           icon="paid"
         />
         <ReportCard
           title="Settled Transaction"
-          amount={props.stats?.transaction.total_settled_amount ?? 0}
+          amount={props.stats?.transaction?.total_settled_amount || 0}
           icon="settled"
         />
         <ReportCard
           title="Success Transfer"
-          amount={props.stats?.send_money.sum_amount_success ?? 0}
+          amount={props.stats?.send_money?.sum_amount_success || 0}
           icon="success"
         />
       </Flex>

@@ -1,6 +1,7 @@
 import { XInputRangeDate } from '@/components/form/input/XInputRangeDate';
 import { XInputSelect } from '@/components/form/input/XInputSelect';
 import { XInputText } from '@/components/form/input/XInputText';
+import { formatRupiah } from '@/components/input-number';
 import { Pagination } from '@/components/pagination/Pagination';
 import { BackgroundColumn, FontColor } from '@/components/table/interface';
 import { XTable } from '@/components/table/XTable';
@@ -186,14 +187,14 @@ export default function HistoryInquery(props: WithMerchantPageProps) {
                     label: 'Amount Transfer',
                     key: 'nominal_transfer',
                     renderValue(row: InquiryHistory) {
-                      return currencyFormatter.format(row.amount);
+                      return formatRupiah(row.amount);
                     },
                   },
                   {
                     label: 'Service Fee',
                     key: 'service_fee',
                     renderValue(row: InquiryHistory) {
-                      return currencyFormatter.format(
+                      return formatRupiah(
                         Number(row.fee_final) + Number(row.aditional_fee_final),
                       );
                     },
@@ -212,7 +213,7 @@ export default function HistoryInquery(props: WithMerchantPageProps) {
 
                       return (
                         <span style={redTextStyle}>
-                           {currencyFormatter.format(balanceOut)}
+                           {formatRupiah(balanceOut)}
                         </span>
                       );
                     },

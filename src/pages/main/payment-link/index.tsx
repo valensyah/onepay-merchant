@@ -1,6 +1,6 @@
 import { AButton } from '@/components/button/AButton';
 import { XForm } from '@/components/form/XForm';
-import { currencyFormatter } from '@/components/input-number';
+import { currencyFormatter, formatRupiah } from '@/components/input-number';
 import { Pagination } from '@/components/pagination/Pagination';
 import { XTable } from '@/components/table/XTable';
 import { TemplateAuth } from '@/template-auth';
@@ -351,7 +351,7 @@ export default function (props: WithMerchantPageProps) {
                   label: 'Amount',
                   key: 'amount',
                   renderValue(row: any) {
-                    return currencyFormatter.format(row.total_price || 0);
+                    return formatRupiah(row.total_price || 0);
                   },
                 },
                 {
@@ -502,10 +502,10 @@ export default function (props: WithMerchantPageProps) {
                             key={i}
                             label={`${item.name} (${
                               item.qty
-                            } x ${currencyFormatter.format(item.price)})`}
+                            } x ${formatRupiah(item.price)})`}
                           >
                             <Text fontWeight={700}>
-                              {currencyFormatter.format(
+                              {formatRupiah(
                                 +item.qty * +item.price,
                               )}
                             </Text>
@@ -552,14 +552,14 @@ export default function (props: WithMerchantPageProps) {
                       </PaymentLinkSummaryKV>
                       <PaymentLinkSummaryKV label={'Subtotal'}>
                         <Text>
-                          {currencyFormatter.format(
+                          {formatRupiah(
                             payment_link_by_id.total_price,
                           )}
                         </Text>
                       </PaymentLinkSummaryKV>
                       <PaymentLinkSummaryKV label={'Total Amount'}>
                         <Text fontWeight={700} fontSize={'1.1em'}>
-                          {currencyFormatter.format(
+                          {formatRupiah(
                             payment_link_by_id?.total_price,
                           )}
                         </Text>
