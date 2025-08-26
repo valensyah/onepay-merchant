@@ -122,7 +122,7 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
                   onChange={props.onStatusChange}
                   placeholder={'All Status'}
                   style={{ width: '250px' }}
-                  options={option_status}
+                  options={props.options || option_status}
                 />
               )
             }
