@@ -46,39 +46,39 @@ export default function (props: WithMerchantPageProps) {
   const [status_transaction, setStatusTransaction] = useState<string>('all_status');
   const [range_date, setRangeDate] = useState<Date[]>([
     moment().startOf('month').toDate(),
-      moment().endOf('month').toDate(),
+    moment().endOf('month').toDate(),
   ]);
   const [modalExport, setModalExport] = useState<OnModalReady | null>(null);
   const [progressExport, setProgressExport] = useState<number>(0);
   const total_page = Math.ceil(list_balance_history.total / limit);
 
   const SourceOptions =
-  [
-              {
-                label: 'All Status',
-                value: 'all_status',
-              },
-              {
-                label: 'Cash In',
-                value: 'CASH_IN',
-              },
-              {
-                label: 'Cash Out',
-                value: 'CASH_OUT',
-              },
-              {
-                label: 'Refund',
-                value: 'REFUND',
-              },
-              {
-                label: 'Cashback',
-                value: 'CASHBACK',
-              },
-              {
-                label: 'Correction',
-                value: 'CORRECTION',
-              },
-              ]
+    [
+      {
+        label: 'All Type',
+        value: 'all_status',
+      },
+      {
+        label: 'Cash In',
+        value: 'CASH_IN',
+      },
+      {
+        label: 'Cash Out',
+        value: 'CASH_OUT',
+      },
+      {
+        label: 'Refund',
+        value: 'REFUND',
+      },
+      {
+        label: 'Cashback',
+        value: 'CASHBACK',
+      },
+      {
+        label: 'Correction',
+        value: 'CORRECTION',
+      },
+    ]
 
   const toast = useToast();
 
@@ -111,9 +111,9 @@ export default function (props: WithMerchantPageProps) {
       const bufferList = [];
 
       for (let i = 1; i <= totalFile; i++) {
-        const data = await axios.get('/balance-history/export', {
+        const data = await axios.get('/balance/history/export', {
           params: {
-            search: ref_id,
+            reff: ref_id,
             status: status_transaction !== 'all_status' ? status_transaction : undefined,
             start_date: moment(range_date[0]).format('DD/MM/YYYY'),
             end_date: moment(range_date[1]).format('DD/MM/YYYY'),
@@ -206,7 +206,7 @@ export default function (props: WithMerchantPageProps) {
             History Balance
           </Text>
         </Flex>
-        
+
         {/* Search and Filter Section */}
         <Flex
           borderRadius={'12px'}
@@ -215,14 +215,14 @@ export default function (props: WithMerchantPageProps) {
           direction={'column'}
           gap={'12px'}
         >
-            <Flex
+          <Flex
             borderRadius={'12px'}
             bg={'#FFF'}
             p={'12px'}
             alignItems={'center'}
             justify={'space-between'}
             boxShadow={'0px 0px 16px rgba(0, 0, 0, 0.04)'}
-            >
+          >
             <TableSearchFilter
               dates={range_date}
               onDatesChange={setRangeDate}
@@ -269,17 +269,17 @@ export default function (props: WithMerchantPageProps) {
                   },
                 },
                 {
-                  label: 'Partner Reff',
-                  key: 'partner_reff',
-                  renderValue(row: HistoryBalance) {
-                    return row.partner_reff || '-';
-                  },
-                },
-                {
                   label: 'Transaction Time',
                   key: 'transaction_time',
                   renderValue(row: HistoryBalance) {
                     return row.created_at ? moment(row.created_at).format('DD MMM YYYY, HH:mm') : '-';
+                  },
+                },
+                {
+                  label: 'Partner Reff',
+                  key: 'partner_reff',
+                  renderValue(row: HistoryBalance) {
+                    return row.partner_reff || '-';
                   },
                 },
                 {
@@ -311,24 +311,24 @@ export default function (props: WithMerchantPageProps) {
                   key: 'balance_in_out',
                   renderValue(row: HistoryBalance) {
                     let colorScheme = "green";
-                        let sign = "+";
-                        if (row?.source === "CASH_OUT") {
-                          colorScheme = "red";
-                          sign = "-";
-                        } else if (row?.source === "REFUND") {
-                          colorScheme = "grey";
-                          sign = "⏎";
-                        } else if (row?.identifier_id?.includes("DEBIT")) {
-                          colorScheme = "red";
-                          sign = "-"
-                        }
+                    let sign = "+";
+                    if (row?.source === "CASH_OUT") {
+                      colorScheme = "red";
+                      sign = "-";
+                    } else if (row?.source === "REFUND") {
+                      colorScheme = "grey";
+                      sign = "⏎";
+                    } else if (row?.identifier_id?.includes("DEBIT")) {
+                      colorScheme = "red";
+                      sign = "-"
+                    }
 
-                        return (
-                          <Text color={colorScheme}>
-                            {sign}{" "}
-                            {formatRupiah(Number(row?.amount_final))}
-                          </Text>
-                        );
+                    return (
+                      <Text color={colorScheme}>
+                        {sign}{" "}
+                        {formatRupiah(Number(row?.amount_final))}
+                      </Text>
+                    );
                   },
                 },
                 {
