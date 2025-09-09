@@ -41,7 +41,7 @@ export default function (props: WithMerchantPageProps) {
     data: [],
   });
   const [page, setPage] = useState<number>(0);
-  const [limit, setLimit] = useState<number>(20);
+  const [limit, setLimit] = useState<number>(10);
   const [ref_id, setRefId] = useState<string>('');
   const [status_transaction, setStatusTransaction] = useState<string>('all_status');
   const [range_date, setRangeDate] = useState<Date[]>([
