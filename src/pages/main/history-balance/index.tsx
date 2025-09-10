@@ -113,7 +113,7 @@ export default function (props: WithMerchantPageProps) {
       for (let i = 1; i <= totalFile; i++) {
         const data = await axios.get('/balance/history/export', {
           params: {
-            reff: ref_id,
+            search: ref_id,
             status: status_transaction !== 'all_status' ? status_transaction : undefined,
             start_date: moment(range_date[0]).format('DD/MM/YYYY'),
             end_date: moment(range_date[1]).format('DD/MM/YYYY'),
