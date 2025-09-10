@@ -194,6 +194,8 @@ export default function (props: WithMerchantPageProps) {
     }
   }, [ref_id, status_transaction, range_date, limit, page, toast]);
 
+
+
   useEffect(() => {
     getListBalanceHistory();
   }, [getListBalanceHistory]);
@@ -225,13 +227,22 @@ export default function (props: WithMerchantPageProps) {
           >
             <TableSearchFilter
               dates={range_date}
-              onDatesChange={setRangeDate}
+              onDatesChange={(dates) => {
+                setRangeDate(dates);
+                setPage(0);
+              }}
               status={status_transaction}
-              onStatusChange={setStatusTransaction}
+              onStatusChange={(status) => {
+                setStatusTransaction(status);
+                setPage(0);
+              }}
               query={ref_id}
               enabledStatusFilter
               options={SourceOptions}
-              onQueryChange={setRefId}
+              onQueryChange={(value) => {
+                setRefId(value);
+                setPage(0);
+              }}
               placeholder={'Search id, reff..'}
             />
 
