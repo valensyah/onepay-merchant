@@ -113,7 +113,7 @@ export default function (props: WithMerchantPageProps) {
       for (let i = 1; i <= totalFile; i++) {
         const data = await axios.get('/balance/history/export', {
           params: {
-            reff: ref_id,
+            search: ref_id,
             status: status_transaction !== 'all_status' ? status_transaction : undefined,
             start_date: moment(range_date[0]).format('DD/MM/YYYY'),
             end_date: moment(range_date[1]).format('DD/MM/YYYY'),
@@ -194,6 +194,8 @@ export default function (props: WithMerchantPageProps) {
     }
   }, [ref_id, status_transaction, range_date, limit, page, toast]);
 
+
+
   useEffect(() => {
     getListBalanceHistory();
   }, [getListBalanceHistory]);
@@ -225,13 +227,22 @@ export default function (props: WithMerchantPageProps) {
           >
             <TableSearchFilter
               dates={range_date}
-              onDatesChange={setRangeDate}
+              onDatesChange={(dates) => {
+                setRangeDate(dates);
+                setPage(0);
+              }}
               status={status_transaction}
-              onStatusChange={setStatusTransaction}
+              onStatusChange={(status) => {
+                setStatusTransaction(status);
+                setPage(0);
+              }}
               query={ref_id}
               enabledStatusFilter
               options={SourceOptions}
-              onQueryChange={setRefId}
+              onQueryChange={(value) => {
+                setRefId(value);
+                setPage(0);
+              }}
               placeholder={'Search id, reff..'}
             />
 
