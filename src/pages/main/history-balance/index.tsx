@@ -162,6 +162,7 @@ export default function (props: WithMerchantPageProps) {
       setTimeout(() => {
         setLoading(false);
         setProgressExport(0);
+        setLoadingDownload(false);
         modalExport?.close();
       }, 1000);
     }
@@ -194,11 +195,27 @@ export default function (props: WithMerchantPageProps) {
     }
   }, [ref_id, status_transaction, range_date, limit, page, toast]);
 
-
-
   useEffect(() => {
-    getListBalanceHistory();
-  }, [getListBalanceHistory]);
+      if (!range_date[0] || !range_date[1]) {
+        return;
+      }
+  
+      if (moment(range_date[1]).diff(range_date[0], 'days') >= 90) {
+        toast({
+          description: 'Date cannot be over than 3 months',
+          ...defaultErrorToastProps,
+        });
+        setPage(0);
+        setListBalanceHistory({ total: 0, data: [] });
+        return;
+      }
+  
+      const fetchData = async () => {
+        await getListBalanceHistory();
+      };
+  
+      fetchData();
+  }, [ref_id, status_transaction, range_date, limit, page]);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
