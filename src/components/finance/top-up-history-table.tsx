@@ -215,6 +215,12 @@ export function TopUpHistoryTable({ onFilterChange }: Props) {
     }
   };
 
+  useEffect(() => {
+    if (isFirstOpen.current) {
+      isFirstOpen.current = false;
+    }
+  }, []);
+
   return (
     <Flex direction={'column'}>
       <Flex
