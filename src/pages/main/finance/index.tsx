@@ -12,7 +12,7 @@ import {
   Button,
   useToast,
 } from '@chakra-ui/react';
-import { currencyFormatter, formatRupiah } from '@/components/input-number';
+import { formatRupiah } from '@/components/input-number';
 import { useEffect, useState } from 'react';
 import { ShadowContainer } from '@/components/shadow-container/ShadowContainer';
 import { TabGeneral } from '@/components/tab-general/TabGeneral';
@@ -21,7 +21,6 @@ import { TransferHistoryTable } from '@/components/finance/transfer-history-tabl
 import { defaultErrorToastProps } from '@/util';
 import { MerchantTopup } from 'data-design/src/entity/MerchantTopup.entity';
 import axios from 'axios';
-import {  useDateRange } from '@/hooks/useDateRange';
 import moment from 'moment';
 import { DashboardStatsData } from '@/components/main/interface';
 
@@ -36,7 +35,10 @@ export default function (props: WithMerchantPageProps) {
   const [active_tab, setActiveTab] = useState<FinanceTabType>(
     FinanceTabType.TRANSFER,
   );
-  const { range_date } = useDateRange();
+  const [range_date, setRangeDate] = useState<Date[]>([
+    moment().startOf('month').toDate(),
+    moment().endOf('month').toDate(),
+  ]);    
   const [isLoadingStats, setIsLoadingStats] = useState<boolean>(false);
   const [dashboardData, setDashboardData] = useState<DashboardStatsData | null>(null);
   const [merchant_balance_transfer, setMerchantBalanceTransfer] =
@@ -50,8 +52,8 @@ export default function (props: WithMerchantPageProps) {
     try {
       const dashboradResponse = await axios.get<DashboardStatsData>('/transaction/main', {
         params: {
-          start_date: range_date[0],
-          end_date: range_date[1],
+          start_date: moment(range_date[0]).format("YYYY-MM-DD"),
+          end_date: moment(range_date[1]).format("YYYY-MM-DD"),
         },
       });
       setDashboardData(dashboradResponse.data);
