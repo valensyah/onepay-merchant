@@ -23,7 +23,7 @@ import { OnModalReady } from "@/components/modal/ModalInfo";
 import { ModalExportLoading } from "@/components/modal/ModalExportLoading";
 
 type Props = {
-  onFilterChange: () => void;
+  onFilterChange: (range_date: Date[]) => void;
 };
 
 export function TransferHistoryTable({ onFilterChange }: Props) {
@@ -103,7 +103,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
 
       setListTransfer(response.data);
       if (!isFirstOpen.current) {
-        onFilterChange();
+        onFilterChange(range_date);
       }
 
       if (response.data.data.length === 0) {

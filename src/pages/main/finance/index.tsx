@@ -87,6 +87,10 @@ export default function (props: WithMerchantPageProps) {
     window.open(process.env.POSTMAN_DOCUMENTATION, '_blank');
   }
 
+  function handleEmitFilter(range_date: Date[]) {
+    setRangeDate(range_date);
+  }
+
   useEffect(() => {
     getMerchantBalanceTransfer();
   }, []);
@@ -289,8 +293,8 @@ export default function (props: WithMerchantPageProps) {
               },
             ]}
           />
-          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} onFilterChange={getStatsData} />}
-          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} onFilterChange={getStatsData} />}
+          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} onFilterChange={handleEmitFilter} />}
+          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} onFilterChange={handleEmitFilter} />}
           <br />
         </Flex>
       </ShadowContainer>

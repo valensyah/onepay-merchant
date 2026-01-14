@@ -22,7 +22,7 @@ import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
 import { useDateRange } from '@/hooks/useDateRange';
 
 type Props = {
-  onFilterChange: () => void;
+  onFilterChange: (range_date: Date[]) => void;
 };
 
 export function TopUpHistoryTable({ onFilterChange }: Props) {
@@ -77,7 +77,7 @@ export function TopUpHistoryTable({ onFilterChange }: Props) {
 
       setListTopUp(response.data);
       if (!isFirstOpen.current) {
-        onFilterChange();
+        onFilterChange(range_date);
       }
 
       if (response.data.data.length === 0) {
