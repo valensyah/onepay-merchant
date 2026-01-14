@@ -4,7 +4,7 @@ import moment from "moment";
 import { currencyFormatter, formatRupiah } from "../input-number";
 import { BackgroundColumn, FontColor } from "../table/interface";
 import { Pagination } from "../pagination/Pagination";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { defaultErrorToastProps, IPagination } from "@/util";
 import { AButton } from "../button/AButton";
 import { XInputRangeDate } from "../form/input/XInputRangeDate";
@@ -22,7 +22,13 @@ import { Type } from "../../../data-design/src/entity/AssignPaymentMethod.entity
 import { OnModalReady } from "@/components/modal/ModalInfo";
 import { ModalExportLoading } from "@/components/modal/ModalExportLoading";
 
-export function TransferHistoryTable() {
+type Props = {
+  onFilterChange: () => void;
+};
+
+export function TransferHistoryTable({ onFilterChange }: Props) {
+  const isFirstOpen = useRef(true);
+
   const toast = useToast();
   const [q, setQ] = useState<string>("");
   const [optionsBank, setOptionsBank] = useState<
@@ -94,7 +100,11 @@ export function TransferHistoryTable() {
         },
       });
 
+
       setListTransfer(response.data);
+      if (!isFirstOpen.current) {
+        onFilterChange();
+      }
 
       if (response.data.data.length === 0) {
         toast({
@@ -245,6 +255,12 @@ export function TransferHistoryTable() {
       }, 1000);
     }
   };
+
+   useEffect(() => {
+    if (isFirstOpen.current) {
+      isFirstOpen.current = false;
+    }
+  }, []);
 
   return (
     <Flex direction={"column"}>

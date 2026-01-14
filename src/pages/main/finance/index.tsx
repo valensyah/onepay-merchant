@@ -89,7 +89,6 @@ export default function (props: WithMerchantPageProps) {
 
   useEffect(() => {
     getMerchantBalanceTransfer();
-    getStatsData();
   }, []);
 
   useEffect(() => {
@@ -290,8 +289,8 @@ export default function (props: WithMerchantPageProps) {
               },
             ]}
           />
-          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} />}
-          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} />}
+          {active_tab === FinanceTabType.TOP_UP && <TopUpHistoryTable key={'topup'} onFilterChange={getStatsData} />}
+          {active_tab === FinanceTabType.TRANSFER && <TransferHistoryTable key={'tranfer'} onFilterChange={getStatsData} />}
           <br />
         </Flex>
       </ShadowContainer>

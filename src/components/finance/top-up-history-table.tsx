@@ -4,7 +4,7 @@ import moment from 'moment';
 import { currencyFormatter, formatRupiah } from '../input-number';
 import { BackgroundColumn, FontColor } from '../table/interface';
 import { Pagination } from '../pagination/Pagination';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { defaultErrorToastProps, IPagination } from '@/util';
 import { AButton } from '../button/AButton';
 import { XInputRangeDate } from '../form/input/XInputRangeDate';
@@ -21,7 +21,13 @@ import { OnModalReady } from '@/components/modal/ModalInfo';
 import { ModalExportLoading } from '@/components/modal/ModalExportLoading';
 import { useDateRange } from '@/hooks/useDateRange';
 
-export function TopUpHistoryTable() {
+type Props = {
+  onFilterChange: () => void;
+};
+
+export function TopUpHistoryTable({ onFilterChange }: Props) {
+  const isFirstOpen = useRef(true);
+  
   const toast = useToast();
 
   const [q, setQ] = useState<string>('');
@@ -70,6 +76,9 @@ export function TopUpHistoryTable() {
       });
 
       setListTopUp(response.data);
+      if (!isFirstOpen.current) {
+        onFilterChange();
+      }
 
       if (response.data.data.length === 0) {
         toast({
