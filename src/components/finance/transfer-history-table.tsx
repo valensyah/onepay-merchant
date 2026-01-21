@@ -4,7 +4,7 @@ import moment from "moment";
 import { currencyFormatter, formatRupiah } from "../input-number";
 import { BackgroundColumn, FontColor } from "../table/interface";
 import { Pagination } from "../pagination/Pagination";
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { defaultErrorToastProps, IPagination } from "@/util";
 import { AButton } from "../button/AButton";
 import { XInputRangeDate } from "../form/input/XInputRangeDate";
@@ -21,16 +21,24 @@ import { saveAs } from "file-saver";
 import { Type } from "../../../data-design/src/entity/AssignPaymentMethod.entity";
 import { OnModalReady } from "@/components/modal/ModalInfo";
 import { ModalExportLoading } from "@/components/modal/ModalExportLoading";
-import { useDateRange } from "@/hooks/useDateRange";
 
-export function TransferHistoryTable() {
+type Props = {
+  onFilterChange: (range_date: Date[]) => void;
+};
+
+export function TransferHistoryTable({ onFilterChange }: Props) {
+  const isFirstOpen = useRef(true);
+
   const toast = useToast();
   const [q, setQ] = useState<string>("");
   const [optionsBank, setOptionsBank] = useState<
     { label: string; value: string }[]
   >([]);
   const [queryBank, setQueryBank] = useState<string>("");
-  const { range_date, setRangeDate } = useDateRange();
+  const [range_date, setRangeDate] = useState<Date[]>([
+    moment().startOf('month').toDate(),
+    moment().endOf('month').toDate(),
+  ]);  
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
@@ -92,7 +100,11 @@ export function TransferHistoryTable() {
         },
       });
 
+
       setListTransfer(response.data);
+      if (!isFirstOpen.current) {
+        onFilterChange(range_date);
+      }
 
       if (response.data.data.length === 0) {
         toast({
@@ -243,6 +255,12 @@ export function TransferHistoryTable() {
       }, 1000);
     }
   };
+
+   useEffect(() => {
+    if (isFirstOpen.current) {
+      isFirstOpen.current = false;
+    }
+  }, []);
 
   return (
     <Flex direction={"column"}>
