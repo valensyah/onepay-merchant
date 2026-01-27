@@ -122,6 +122,8 @@ export default function (props: WithMerchantPageProps) {
         params: {
           start_date: moment(range_date[0]).format('YYYY-MM-DD'),
           end_date: moment(range_date[1]).format('YYYY-MM-DD'),
+          status: status_transaction,
+          ref_id
         },
       });
       setDashboardData(dashboradResponse.data);
@@ -134,8 +136,6 @@ export default function (props: WithMerchantPageProps) {
       setLoadingDashboard(false);
     }
   }
-
-
 
   const getListTransaction = useCallback(async () => {
     setLoading(true);
@@ -154,7 +154,8 @@ export default function (props: WithMerchantPageProps) {
         },
       });
       setListTransaction(response.data);
-      if (response.data.data.length === 0) {
+      // Only show toast when at page 0 to prevent false positive during filter change race condition
+      if (response.data.data.length === 0 && page === 0) {
         toast({
           description: 'Data tidak ditemukan atau tidak ada transaksi',
           ...defaultErrorToastProps,
@@ -324,6 +325,10 @@ export default function (props: WithMerchantPageProps) {
   }
 
   useEffect(() => {
+    setPage(0);
+  }, [ref_id, status_transaction, range_date, filter]);
+
+  useEffect(() => {
     if (!range_date[0] || !range_date[1]) {
       return;
     }
@@ -346,11 +351,6 @@ export default function (props: WithMerchantPageProps) {
 
     fetchData();
   }, [ref_id, status_transaction, range_date, page, limit, filter]);
-
-  useEffect(() => {
-    getDashboardStatsData();
-  }, [range_date]);
-  console.log('list', list_transaction);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
@@ -570,21 +570,23 @@ export default function (props: WithMerchantPageProps) {
                 {
                   label: 'Status',
                   key: 'status',
-                  renderValue: (row: Transaction) => {
+                  renderValue(trx: Transaction) {
                     const getStatusStyle = (status: string) => {
                       switch (status) {
                         case 'EXPIRED':
-                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>EXPIRED</Badge>;
+                          return <Badge colorScheme="red">EXPIRED</Badge>;
                         case 'SETTLED':
-                          return (
-                            <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID & SETTLED</Badge>
-                          );
+                          return <Badge colorScheme="green">SETTLED</Badge>;
                         case 'PAID':
-                          return <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID</Badge>;
+                          return <Badge colorScheme="green">PAID</Badge>;
                         case 'UNPAID':
                           return <Badge>UNPAID</Badge>;
                         case 'FAILED':
-                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>FAILED</Badge>;
+                          return <Badge colorScheme="red">FAILED</Badge>;
+                        case 'VOID':
+                          return <Badge colorScheme="purple">VOID</Badge>;
+                        case 'REFUND':
+                          return <Badge colorScheme="cyan">REFUND</Badge>;
                         default:
                           return <Badge>UNKNOWN</Badge>;
                       }
@@ -592,40 +594,47 @@ export default function (props: WithMerchantPageProps) {
 
                     const getStatus = (data: any) => {
                       if (
-                        moment.utc(moment()).isAfter(row.expiry_date) &&
-                        row.success === false &&
+                        moment.utc(moment()).isAfter(trx.expiry_date) &&
+                        !trx.success &&
                         data[0].status === 'WAITING_FOR_PAYMENT'
                       ) {
                         return 'EXPIRED';
-                      } else if (
-                        row.success === true &&
-                        data[0].status === 'SETTLED'
-                      ) {
+                      } else if (trx.success && data[0].status === 'SETTLED') {
                         return 'SETTLED';
-                      } else if (
-                        row.success === false &&
-                        data[0].status === 'PAID'
-                      ) {
+                      } else if (!trx.success && data[0].status === 'PAID') {
                         return 'PAID';
-                      } else if (
-                        row.success === false &&
-                        data[0].status === 'FAILED'
-                      ) {
+                      } else if (!trx.success && data[0].status === 'FAILED') {
                         return 'FAILED';
                       } else {
                         return 'UNPAID';
                       }
                     };
 
+                    // Check for void_refund first (highest priority)
+                    if (trx.void_refund && trx.void_refund.length > 0) {
+                      // Directly determine status from void_refund type
+                      if (trx.void_refund[0].type === 'VOID') {
+                        return getStatusStyle('VOID');
+                      } else if (trx.void_refund[0].type === 'REFUND') {
+                        return getStatusStyle('REFUND');
+                      }
+                    }
+
+                    // Then check other data types
                     let status = '';
-                    if (row.data_qris.length > 0) {
-                      status = getStatus(row.data_qris);
-                    } else if (row.data_ewallet.length > 0) {
-                      status = getStatus(row.data_ewallet);
-                    } else if (row.data_virtual_account.length > 0) {
-                      status = getStatus(row.data_virtual_account);
-                    } else if (row.data_ovo.length > 0) {
-                      status = getStatus(row.data_ovo);
+                    if (trx.data_qris && trx.data_qris.length > 0) {
+                      status = getStatus(trx.data_qris);
+                    } else if (trx.data_ewallet && trx.data_ewallet.length > 0) {
+                      status = getStatus(trx.data_ewallet);
+                    } else if (
+                      trx.data_virtual_account &&
+                      trx.data_virtual_account.length > 0
+                    ) {
+                      status = getStatus(trx.data_virtual_account);
+                    } else if (trx.data_ovo && trx.data_ovo.length > 0) {
+                      status = getStatus(trx.data_ovo);
+                    } else {
+                      status = 'UNKNOWN';
                     }
 
                     return getStatusStyle(status);
