@@ -346,6 +346,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
             onClick={() => {
               setQ("");
               setQueryBank("");
+              setStatus("");
               setRangeDate([
                 moment().startOf("month").toDate(),
                 moment().endOf("month").toDate(),
