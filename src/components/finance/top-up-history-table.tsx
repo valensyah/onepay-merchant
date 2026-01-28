@@ -27,7 +27,7 @@ type Props = {
 
 export function TopUpHistoryTable({ onFilterChange }: Props) {
   const isFirstOpen = useRef(true);
-  
+
   const toast = useToast();
 
   const [q, setQ] = useState<string>('');
@@ -106,6 +106,11 @@ export function TopUpHistoryTable({ onFilterChange }: Props) {
       debouncedGetListTopUp.cancel();
     };
   }, [debouncedGetListTopUp]);
+
+  // Reset page to 0 when filters change
+  useEffect(() => {
+    setPage(0);
+  }, [q, queryBank, range_date]);
 
   useEffect(() => {
     setOptionsBank(

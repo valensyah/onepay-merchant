@@ -38,7 +38,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
   const [range_date, setRangeDate] = useState<Date[]>([
     moment().startOf('month').toDate(),
     moment().endOf('month').toDate(),
-  ]);  
+  ]);
   const [loading_download, setLoadingDownload] = useState<boolean>(false);
   const [loading, setLoading] = useState<boolean>(false);
   const [page, setPage] = useState<number>(0);
@@ -132,6 +132,11 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
       debouncedGetListTopUp.cancel();
     };
   }, [debouncedGetListTopUp]);
+
+  // Reset page to 0 when filters change
+  useEffect(() => {
+    setPage(0);
+  }, [q, queryBank, status, range_date]);
 
   async function getOptionsPaymentChannel() {
     setLoading(true);
@@ -256,7 +261,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
     }
   };
 
-   useEffect(() => {
+  useEffect(() => {
     if (isFirstOpen.current) {
       isFirstOpen.current = false;
     }
