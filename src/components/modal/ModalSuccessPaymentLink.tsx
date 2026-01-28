@@ -101,9 +101,9 @@ export function ModalSuccessPaymentLink(props: ModalSuccessPaymentLinkProps) {
         <Button
           flex={1}
           borderRadius={999}
-          border={'solid 1px #E70000'}
+          border={'solid 1px #2394E5'}
           bg={'transparent'}
-          color={'#E70000'}
+          color={'#2394E5'}
           onClick={props.onClose}
         >
           Close
@@ -111,10 +111,10 @@ export function ModalSuccessPaymentLink(props: ModalSuccessPaymentLinkProps) {
         <Button
           flex={1}
           borderRadius={999}
-          border={'solid 1px #E70000'}
-          bg={'#E70000'}
+          border={'solid 1px #2394E5'}
+          bg={'#2394E5'}
           _hover={{
-            bg: '##0161A5',
+            bg: '#0085e4',
           }}
           color={'white'}
           onClick={props.onCreateNew}

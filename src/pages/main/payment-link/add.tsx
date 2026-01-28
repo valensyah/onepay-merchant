@@ -219,42 +219,36 @@ export default function (props: WithMerchantPageProps) {
   }
 
   const getListCustomer = useCallback(async () => {
-  setLoading(true);
-  try {
-    const response = await axios.get('/customer', {
-      params: {
-        limit: Number.MAX_SAFE_INTEGER,
-        offset: 0,
-      },
-    });
-    setListCustomer(response.data.data);
+    setLoading(true);
+    try {
+      // Use the lightweight dropdown endpoint instead of fetching all customer data
+      const response = await axios.get('/customer/dropdown');
+      setListCustomer(response.data.data);
 
-    if (customer) {
-      setSelectedCustomer(customer);
-      const customerDataResponse = await axios.get('/customer', {
-        params: {
-          limit: Number.MAX_SAFE_INTEGER,
-          offset: 0,
-          ref_id: customer,
-        },
+      if (customer) {
+        setSelectedCustomer(customer);
+        // Find customer from the already fetched dropdown list
+        const customer_data = response.data.data.find(
+          (c: Contact) => c.id === Number(customer)
+        );
+        if (customer_data) {
+          setData({
+            ...data,
+            customer_name: customer_data.fullname,
+            customer_email: customer_data.email,
+            customer_phone_number: customer_data.phone_number,
+          });
+        }
+      }
+    } catch (err: any) {
+      toast({
+        description: err.response?.data?.toString() || 'Failed to load customers',
+        ...defaultErrorToastProps,
       });
-      const customer_data: Contact = customerDataResponse.data.data[0];
-      setData({
-        ...data,
-        customer_name: customer_data?.fullname,
-        customer_email: customer_data?.email,
-        customer_phone_number: customer_data?.phone_number,
-      });
+    } finally {
+      setLoading(false);
     }
-  } catch (err: any) {
-    toast({
-      description: err.response.data.toString(),
-      ...defaultErrorToastProps,
-    });
-  } finally {
-    setLoading(false);
-  }
-}, [customer, toast]);
+  }, [customer, toast]);
 
   async function submit() {
     setLoading(true);
@@ -760,9 +754,9 @@ export default function (props: WithMerchantPageProps) {
                 mt={'12px'}
                 borderRadius={'8px'}
                 color={'white'}
-                bg={'#E70000'}
+                bg={'#2394e5'}
                 _hover={{
-                  bg: '#0161A5',
+                  bg: '#0085e4',
                 }}
                 isLoading={loadingButton}
                 onClick={submit}
