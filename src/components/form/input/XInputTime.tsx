@@ -10,7 +10,8 @@ export function XInputTime(props: XInputTimeProps) {
     <XFormLabel 
       prefix={props.prefix}
       label={props.label}
-      required={props.required}>
+      required={props.required}
+      label_color={props.label_color}>
       <Input 
         type={'time'}
         step="1"

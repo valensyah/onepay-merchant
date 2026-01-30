@@ -3,7 +3,8 @@ import { OptionData, XFormItem, XFormItemDropdown } from "../interface";
 import { XFormLabel } from "../XFormLabel";
 
 interface XInputSelectProps extends XFormItemDropdown {
-  chakraStyles?: ChakraStylesConfig<OptionData, false, GroupBase<OptionData>> | undefined
+  chakraStyles?: ChakraStylesConfig<OptionData, false, GroupBase<OptionData>> | undefined;
+  label_color?: string;
 }
 
 export function XInputSelect(props: XInputSelectProps) {
@@ -13,7 +14,8 @@ export function XInputSelect(props: XInputSelectProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Select<OptionData>
         useBasicStyles  
         focusBorderColor="#2394E5"

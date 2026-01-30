@@ -26,6 +26,7 @@ export function XInputFile(props: XInputFileProps) {
       hint={props.hint}
       required={props.required}
       error={props.error}
+      label_color={props.label_color}
     >
       <InputIconContainer
         borderColor={'#D9DBE9'}

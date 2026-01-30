@@ -27,7 +27,7 @@ export function TabWithStep(props: TabWithStepProps) {
         <Text 
           fontWeight={600}
           alignSelf={'center'}
-          color={'#E70000'}>
+          color={'#2394E5'}>
           STEP { step + 1 }/{ total_step }
         </Text>
         <Flex gap={'8px'}>
@@ -37,7 +37,7 @@ export function TabWithStep(props: TabWithStepProps) {
                 key={i}
                 flex={1}
                 h={'4px'}
-                bg={i <= step ? '#E70000' : '#D9DBE9'}
+                bg={i <= step ? '#2394E5' : '#D9DBE9'}
                 borderRadius={999} />
             ))
           }

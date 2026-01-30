@@ -10,7 +10,8 @@ export function XInputTextarea(props: XInputTextareaProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Textarea 
         disabled={props.disabled}
         value={props.value}

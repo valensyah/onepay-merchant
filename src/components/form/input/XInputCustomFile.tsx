@@ -33,6 +33,7 @@ export function XInputCustomFile(props: XInputCustomFileProps) {
       defaultImage={props.defaultImage}
       required={props.required}
       error={props.error}
+      label_color={props.label_color}
     >
       <InputIconContainer
         rightItem={
