@@ -20,6 +20,7 @@ interface XFormProps {
   forms: XFormItem[]
   gap?: string | number
   direction?: 'row' | 'column'
+  label_color?: string
 }
 
 export function XForm(props: XFormProps) {
@@ -39,19 +40,19 @@ export function XForm(props: XFormProps) {
                   (() => {
                     switch (form.type) {
                       case 'text': return (
-                        <XInputText {...form} />
+                        <XInputText {...form} label_color={props.label_color} />
                       );
                       case 'number': return (
-                        <XInputNumber {...form} />
+                        <XInputNumber {...form} label_color={props.label_color} />
                       );
                       case 'password': return (
-                        <XInputPassword {...form} />
+                        <XInputPassword {...form} label_color={props.label_color} />
                       );
                       case 'reconfirm-password': return (
-                        <XInputReconfirmPassword {...form} />
+                        <XInputReconfirmPassword {...form} label_color={props.label_color} />
                       );
                       case 'dropdown': return (
-                        <XInputSelect {...form} chakraStyles={
+                        <XInputSelect {...form} label_color={props.label_color} chakraStyles={
                           {
                             control(x) {
                               return {
@@ -65,34 +66,34 @@ export function XForm(props: XFormProps) {
                         } />
                       );
                       case 'switch': return (
-                        <XInputSwitch {...form} />
+                        <XInputSwitch {...form} label_color={props.label_color} />
                       );
                       case 'multiple-check': return (
-                        <XInputMultipleCheck {...form} />
+                        <XInputMultipleCheck {...form} label_color={props.label_color} />
                       );
                       case 'textarea': return (
-                        <XInputTextarea {...form} />
+                        <XInputTextarea {...form} label_color={props.label_color} />
                       );
                       case 'multivalue': return (
-                        <XInputMultiValue {...form} />
+                        <XInputMultiValue {...form} label_color={props.label_color} />
                       );
                       case 'date': return (
-                        <XInputDate {...form} />
+                        <XInputDate {...form} label_color={props.label_color} />
                       );
                       case 'time': return (
-                        <XInputTime {...form} />
+                        <XInputTime {...form} label_color={props.label_color} />
                       );
                       case 'radio-tick': return (
-                        <XInputRadioTick {...form} />
+                        <XInputRadioTick {...form} label_color={props.label_color} />
                       );
                       case 'file': return (
-                        <XInputFile {...form} />
+                        <XInputFile {...form} label_color={props.label_color} />
                       );
                       case 'custom-file': return (
-                        <XInputCustomFile {...form} />
+                        <XInputCustomFile {...form} label_color={props.label_color} />
                       );
                       case 'text-number-only': return (
-                        <XInputTextNumberOnly  {...form} />
+                        <XInputTextNumberOnly  {...form} label_color={props.label_color} />
                       );
                     }
                   })()

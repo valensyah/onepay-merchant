@@ -26,12 +26,14 @@ export interface XFormBase {
   rightItem?: any
   containerStyle?: CSSProperties
   maxLength?: number
+  label_color?: string
 }
 
 export interface XFormItemText extends XFormBase {
   type?: 'text'
   value?: string
   onChange?(value: string): void
+  label_color?: string
 }
 
 export interface XFormItemFile extends XFormBase {
@@ -40,6 +42,7 @@ export interface XFormItemFile extends XFormBase {
   value?: string
   onChange?(value: any): void
   onClick?(value: any): void
+  label_color?: string
 }
 
 export interface XFormItemCustomFile extends XFormBase {
@@ -50,21 +53,25 @@ export interface XFormItemCustomFile extends XFormBase {
   defaultImage?: string
   onChange?(value: any): void
   onClick?(value: any): void
+  label_color?: string
 }
 
 export interface XFormItemTextarea extends XFormBase {
   type: 'textarea'
   value?: string
+  label_color?: string
 }
 
 export interface XFormItemPassword extends XFormBase {
   type: 'password'
   value?: string
+  label_color?: string
 }
 
 export interface XFormItemReconfirmPassword extends XFormBase {
   type: 'reconfirm-password'
   value?: string
+  label_color?: string
 }
 
 export interface XFormItemNumber extends XFormBase {
@@ -72,33 +79,39 @@ export interface XFormItemNumber extends XFormBase {
   currency?: boolean
   value?: number
   formatter?: Intl.NumberFormat
+  label_color?: string
 }
 
 export interface XFormItemDate extends XFormBase {
   type: 'date'
   value?: Date
+  label_color?: string
 }
 
 export interface XFormItemTime extends XFormBase {
   type: 'time'
   value?: Date
+  label_color?: string
 }
 
 export interface XFormItemDropdown extends XFormBase {
   value?: string | number
   type: 'dropdown'
   options?: OptionData[]
+  label_color?: string
 }
 
 export interface XFormItemRadioTick extends XFormBase {
   value?: string | number
   type: 'radio-tick'
   options?: OptionData[]
+  label_color?: string
 }
 
 export interface XFormItemSwitch extends XFormBase {
   value?: boolean
   type: 'switch'
+  label_color?: string
 }
 
 export interface XFormItemMultipleCheck extends XFormBase {
@@ -106,6 +119,7 @@ export interface XFormItemMultipleCheck extends XFormBase {
   values?: (string | number)[]
   onChange?(values: (string | number)[]): void
   type: 'multiple-check'
+  label_color?: string
 }
 
 export interface XFormItemMultiValue extends XFormBase {
@@ -115,23 +129,27 @@ export interface XFormItemMultiValue extends XFormBase {
   onAddButtonClick?(): void
   renderHeader?(): JSX.Element
   renderRow(value: any, i?: number): JSX.Element
+  label_color?: string
 }
 
 export interface XFormItemConstant extends XFormBase {
   type: 'constant'
   value?: string
+  label_color?: string
 }
 
 export interface XFormItemRangeDate extends XFormBase {
   type: 'range-date'
   dates: Date[]
   onDateChange?(date: Date[]): void
+  label_color?: string
 }
 
 export interface XFormTextNumberOnly extends XFormBase {
   type: 'text-number-only'
   value?: string
   onChange?(value: string): void
+  label_color?: string
 }
 
 export type XFormItem = XFormItemText

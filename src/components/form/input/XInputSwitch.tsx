@@ -10,7 +10,8 @@ export function XInputSwitch(props: XInputSwitchProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Flex>
         <Switch 
           size={'lg'}

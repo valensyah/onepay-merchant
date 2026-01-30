@@ -14,7 +14,8 @@ export function XInputPassword(props: XInputPasswordProps) {
       label={props.label}
       style={{ position: 'relative' }}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Input 
         disabled={props.disabled}
         type={show ? 'text' : 'password'}

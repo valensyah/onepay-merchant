@@ -21,6 +21,7 @@ export function XInputReconfirmPassword(props: XInputReconfirmPasswordProps) {
         required={props.required}
         error={props.error}
         displayError={props.displayError ? props.displayError : true}
+        label_color={props.label_color}
       >
         <InputIconContainer
           leftItem={props.leftItem}

@@ -11,7 +11,8 @@ export function XInputDate(props: XInputDateProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Input 
         type={'date'}
         disabled={props.disabled}

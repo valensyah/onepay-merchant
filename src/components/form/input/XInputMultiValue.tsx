@@ -10,7 +10,8 @@ export function XInputMultiValue(props: XInputMultiValueProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Flex 
         gap={'8px'}
         direction={'column'}>
