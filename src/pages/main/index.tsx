@@ -112,10 +112,12 @@ export default function (props: WithMerchantPageProps) {
 
   useEffect(() => {
     init();
-    getDashboardStatsData();
   }, []);
 
   useEffect(() => {
+    if (!range_date[0] || !range_date[1]) {
+      return;
+    }
     getDashboardStatsData();
   }, [range_date]);
 
