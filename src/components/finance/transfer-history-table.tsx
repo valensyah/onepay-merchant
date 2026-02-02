@@ -120,7 +120,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
     } finally {
       setLoading(false);
     }
-  }, [q, range_date, page, limit, toast, queryBank, status]);
+  }, [q, range_date, page, toast, queryBank, status]);
 
   const debouncedGetListTopUp = useCallback(debounce(getListTransfer, 300), [
     getListTransfer,
@@ -136,7 +136,7 @@ export function TransferHistoryTable({ onFilterChange }: Props) {
   // Reset page to 0 when filters change
   useEffect(() => {
     setPage(0);
-  }, [q, queryBank, status, range_date]);
+  }, [q, queryBank, status, range_date, limit]);
 
   async function getOptionsPaymentChannel() {
     setLoading(true);
