@@ -27,7 +27,7 @@ type Props = {
 
 export function TopUpHistoryTable({ onFilterChange }: Props) {
   const isFirstOpen = useRef(true);
-  
+
   const toast = useToast();
 
   const [q, setQ] = useState<string>('');
@@ -94,7 +94,7 @@ export function TopUpHistoryTable({ onFilterChange }: Props) {
     } finally {
       setLoading(false);
     }
-  }, [q, range_date, page, limit, toast]);
+  }, [q, range_date, page, toast]);
 
   const debouncedGetListTopUp = useCallback(debounce(getListTopUp, 300), [
     getListTopUp,
@@ -106,6 +106,11 @@ export function TopUpHistoryTable({ onFilterChange }: Props) {
       debouncedGetListTopUp.cancel();
     };
   }, [debouncedGetListTopUp]);
+
+  // Reset page to 0 when filters change
+  useEffect(() => {
+    setPage(0);
+  }, [q, queryBank, range_date, limit]);
 
   useEffect(() => {
     setOptionsBank(
