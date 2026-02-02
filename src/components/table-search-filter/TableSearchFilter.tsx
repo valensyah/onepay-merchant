@@ -50,6 +50,14 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
       {
         label: 'FAILED',
         value: 'FAILED'
+      },
+      {
+        label: 'VOID',
+        value: 'VOIDED'
+      },
+      {
+        label: 'REFUND',
+        value: 'REFUNDED'
       }
     ]);
 
