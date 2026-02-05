@@ -122,6 +122,8 @@ export default function (props: WithMerchantPageProps) {
         params: {
           start_date: moment(range_date[0]).format('YYYY-MM-DD'),
           end_date: moment(range_date[1]).format('YYYY-MM-DD'),
+          status: status_transaction,
+          ref_id
         },
       });
       setDashboardData(dashboradResponse.data);
@@ -134,8 +136,6 @@ export default function (props: WithMerchantPageProps) {
       setLoadingDashboard(false);
     }
   }
-
-
 
   const getListTransaction = useCallback(async () => {
     setLoading(true);
@@ -154,7 +154,8 @@ export default function (props: WithMerchantPageProps) {
         },
       });
       setListTransaction(response.data);
-      if (response.data.data.length === 0) {
+      // Only show toast when at page 0 to prevent false positive during filter change race condition
+      if (response.data.data.length === 0 && page === 0) {
         toast({
           description: 'Data tidak ditemukan atau tidak ada transaksi',
           ...defaultErrorToastProps,
@@ -324,6 +325,10 @@ export default function (props: WithMerchantPageProps) {
   }
 
   useEffect(() => {
+    setPage(0);
+  }, [ref_id, status_transaction, range_date, filter]);
+
+  useEffect(() => {
     if (!range_date[0] || !range_date[1]) {
       return;
     }
@@ -346,11 +351,6 @@ export default function (props: WithMerchantPageProps) {
 
     fetchData();
   }, [ref_id, status_transaction, range_date, page, limit, filter]);
-
-  useEffect(() => {
-    getDashboardStatsData();
-  }, [range_date]);
-  console.log('list', list_transaction);
 
   return (
     <TemplateAuth merchant={props.merchant} merchantUser={props.merchantUser}>
@@ -444,60 +444,8 @@ export default function (props: WithMerchantPageProps) {
                   key: 'partner_reff',
                   renderValue(row: Transaction) {
                     return row?.partner_reff || '-';
-                    // let dataJsonFormat;
-
-                    // // QRIS
-                    // if (row.data_qris.length > 0) {
-                    //   dataJsonFormat =
-                    //     row.data_qris[0].transaction_id_third_party;
-                    // }
-
-                    // // Virtual Account
-                    // if (row.data_virtual_account.length > 0) {
-                    //   dataJsonFormat =
-                    //     row.data_virtual_account[0].transaction_id_third_party;
-                    // }
-
-                    // // E-wallet
-                    // if (row.data_ewallet.length > 0) {
-                    //   dataJsonFormat =
-                    //     row.data_ewallet[0].transaction_id_third_party;
-                    // }
-
-                    // // OVO
-                    // if (row.data_ovo.length > 0) {
-                    //   dataJsonFormat =
-                    //     row.data_ovo[0].transaction_id_third_party;
-                    // }
-
-                    // let parseAfter = dataJsonFormat
-                    //   ? JSON.parse(dataJsonFormat)
-                    //   : null;
-                    // return parseAfter && parseAfter.partner_reff
-                    //   ? parseAfter.partner_reff
-                    //   : '-';
                   },
                 },
-                // {
-                //   label : "Reference ID",
-                //   key : "reference_id",
-                //   renderValue(row: Transaction) {
-                //     let dataJsonFormat;
-
-                //     if(row.data_qris.length > 0) {
-                //       dataJsonFormat = row.data_qris[0].reference_id_third_party || "-";
-                //     } else if(row.data_virtual_account.length > 0) {
-                //       dataJsonFormat = row.data_virtual_account[0].reference_id_third_party || "-";
-                //     } else if(row.data_ewallet.length > 0) {
-                //       dataJsonFormat = row.data_ewallet[0].reference_id_third_party || "-";
-                //     } else if(row.data_ovo.length > 0) {
-                //       dataJsonFormat = row.data_ovo[0].reference_id_third_party || "-";
-                //     } else {
-                //       dataJsonFormat = '-';
-                //     }
-                //     return dataJsonFormat ?? '-';
-                //   }
-                // },
                 {
                   label: 'Payment Type',
                   key: 'type',
@@ -514,18 +462,6 @@ export default function (props: WithMerchantPageProps) {
                         </Text>
                       </Flex>
                     );
-
-                    /*
-                    let method;
-
-                    if (row.type.available_payment_method.group === 'Virtual Account') {
-                      method = `${row.type.available_payment_method.name} - ${row.data_virtual_account[0]?.virtual_account_number ?? 'null'}`
-                    } else if (row.type.available_payment_method.group === 'QRIS') {
-                      method = row.type.available_payment_method.name
-                    }
-
-                    return method
-                    */
                   },
                 },
                 {
@@ -570,63 +506,52 @@ export default function (props: WithMerchantPageProps) {
                 {
                   label: 'Status',
                   key: 'status',
-                  renderValue: (row: Transaction) => {
+                  renderValue(trx: Transaction) {
                     const getStatusStyle = (status: string) => {
                       switch (status) {
                         case 'EXPIRED':
-                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>EXPIRED</Badge>;
+                          return <Badge colorScheme="red">EXPIRED</Badge>;
                         case 'SETTLED':
-                          return (
-                            <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID & SETTLED</Badge>
-                          );
+                          return <Badge colorScheme="green">SETTLED</Badge>;
                         case 'PAID':
-                          return <Badge colorScheme="green" borderRadius="md" padding={'4px 8px'}>PAID</Badge>;
+                          return <Badge colorScheme="green">PAID</Badge>;
                         case 'UNPAID':
                           return <Badge>UNPAID</Badge>;
                         case 'FAILED':
-                          return <Badge colorScheme="red" borderRadius="md" padding={'4px 8px'}>FAILED</Badge>;
+                          return <Badge colorScheme="red">FAILED</Badge>;
+                        case 'VOID':
+                          return <Badge colorScheme="purple">VOID</Badge>;
+                        case 'REFUND':
+                          return <Badge colorScheme="cyan">REFUND</Badge>;
                         default:
                           return <Badge>UNKNOWN</Badge>;
                       }
                     };
 
-                    const getStatus = (data: any) => {
+                    const getStatus = (transaction: Transaction) => {
                       if (
-                        moment.utc(moment()).isAfter(row.expiry_date) &&
-                        row.success === false &&
-                        data[0].status === 'WAITING_FOR_PAYMENT'
+                        moment.utc(moment()).isSameOrAfter(transaction.expiry_date) &&
+                        !transaction.success &&
+                        transaction.status === 'WAITING_FOR_PAYMENT'
                       ) {
                         return 'EXPIRED';
-                      } else if (
-                        row.success === true &&
-                        data[0].status === 'SETTLED'
-                      ) {
+                      } else if (transaction.status === 'SETTLED') {
                         return 'SETTLED';
-                      } else if (
-                        row.success === false &&
-                        data[0].status === 'PAID'
-                      ) {
+                      } else if (transaction.status === 'PAID') {
                         return 'PAID';
-                      } else if (
-                        row.success === false &&
-                        data[0].status === 'FAILED'
-                      ) {
+                      } else if (transaction.status === 'FAILED') {
                         return 'FAILED';
+                      } else if (transaction.status === 'VOIDED') {
+                        return 'VOID';
+                      } else if (transaction.status === 'REFUNDED') {
+                        return 'REFUND';
                       } else {
                         return 'UNPAID';
                       }
                     };
 
-                    let status = '';
-                    if (row.data_qris.length > 0) {
-                      status = getStatus(row.data_qris);
-                    } else if (row.data_ewallet.length > 0) {
-                      status = getStatus(row.data_ewallet);
-                    } else if (row.data_virtual_account.length > 0) {
-                      status = getStatus(row.data_virtual_account);
-                    } else if (row.data_ovo.length > 0) {
-                      status = getStatus(row.data_ovo);
-                    }
+                    // Get status from transaction
+                    const status = getStatus(trx);
 
                     return getStatusStyle(status);
                   },
@@ -635,15 +560,51 @@ export default function (props: WithMerchantPageProps) {
                   label: 'Action',
                   key: 'id',
                   renderValue(row: Transaction) {
-                    // QRIS
-                    if (row.data_qris.length > 0) {
-                      if (
-                        (moment.utc(moment()).isAfter(row.expiry_date) &&
-                          row.success !== true &&
-                          row.data_qris[0].status === 'WAITING_FOR_PAYMENT') ||
-                        row.data_qris[0].status === 'FAILED'
-                      ) {
-                        return (
+                    // Determine action based on transaction.status
+                    if (
+                      (moment.utc(moment()).isSameOrAfter(row.expiry_date) &&
+                        row.success !== true &&
+                        row.status === 'WAITING_FOR_PAYMENT') ||
+                      row.status === 'FAILED'
+                    ) {
+                      return (
+                        <Tooltip
+                          hasArrow
+                          label="Detail Transaction"
+                          bg="red.600"
+                        >
+                          <Image
+                            cursor={'pointer'}
+                            width={'25px'}
+                            src={'/icons/detail-transaction.svg'}
+                            onClick={() => {
+                              window.location.href = `transaction/${row.id}`;
+                            }}
+                          />
+                        </Tooltip>
+                      );
+                    } else if (
+                      row.status === 'SETTLED' &&
+                      row.success === true
+                    ) {
+                      return (
+                        <Flex direction={'row'} align={'center'} gap={'8px'}>
+                          <Tooltip
+                            hasArrow
+                            label="Resend Webhook"
+                            bg="red.600"
+                          >
+                            <Image
+                              cursor={'pointer'}
+                              width={'25px'}
+                              src={'/icons/resend-status-transaction.svg'}
+                              onClick={() => {
+                                setTransaction(row);
+                                setCallbackUrl('');
+                                modalResend.onOpen();
+                              }}
+                            />
+                          </Tooltip>
                           <Tooltip
                             hasArrow
                             label="Detail Transaction"
@@ -658,599 +619,83 @@ export default function (props: WithMerchantPageProps) {
                               }}
                             />
                           </Tooltip>
-                        );
-                      } else if (
-                        row.data_qris[0].status === 'SETTLED' &&
-                        row.success === true
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (row.data_qris[0].status === 'PAID') {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (
-                        row.data_qris[0].status === 'WAITING_FOR_PAYMENT'
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      }
+                        </Flex>
+                      );
+                    } else if (row.status === 'PAID') {
+                      return (
+                        <Flex direction={'row'} align={'center'} gap={'8px'}>
+                          <Tooltip
+                            hasArrow
+                            label="Resend Webhook"
+                            bg="red.600"
+                          >
+                            <Image
+                              cursor={'pointer'}
+                              width={'25px'}
+                              src={'/icons/resend-status-transaction.svg'}
+                              onClick={() => {
+                                setTransaction(row);
+                                setCallbackUrl('');
+                                modalResend.onOpen();
+                              }}
+                            />
+                          </Tooltip>
+                          <Tooltip
+                            hasArrow
+                            label="Detail Transaction"
+                            bg="red.600"
+                          >
+                            <Image
+                              cursor={'pointer'}
+                              width={'25px'}
+                              src={'/icons/detail-transaction.svg'}
+                              onClick={() => {
+                                window.location.href = `transaction/${row.id}`;
+                              }}
+                            />
+                          </Tooltip>
+                        </Flex>
+                      );
+                    } else if (
+                      row.status === 'WAITING_FOR_PAYMENT'
+                    ) {
+                      return (
+                        <Flex direction={'row'} align={'center'} gap={'8px'}>
+                          <Tooltip
+                            hasArrow
+                            label="Detail Transaction"
+                            bg="red.600"
+                          >
+                            <Image
+                              cursor={'pointer'}
+                              width={'25px'}
+                              src={'/icons/detail-transaction.svg'}
+                              onClick={() => {
+                                window.location.href = `transaction/${row.id}`;
+                              }}
+                            />
+                          </Tooltip>
+                        </Flex>
+                      );
                     }
 
-                    // Virtual Account
-                    if (row.data_virtual_account.length > 0) {
-                      if (
-                        (moment.utc(moment()).isAfter(row.expiry_date) &&
-                          row.success !== true &&
-                          row.data_virtual_account[0].status ===
-                          'WAITING_FOR_PAYMENT') ||
-                        row.data_virtual_account[0].status === 'FAILED'
-                      ) {
-                        return (
-                          <Tooltip
-                            hasArrow
-                            label="Detail Transaction"
-                            bg="red.600"
-                          >
-                            <Image
-                              cursor={'pointer'}
-                              width={'25px'}
-                              src={'/icons/detail-transaction.svg'}
-                              onClick={() => {
-                                window.location.href = `transaction/${row.id}`;
-                              }}
-                            />
-                          </Tooltip>
-                        );
-                      } else if (
-                        row.data_virtual_account[0].status === 'SETTLED' &&
-                        row.success === true
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (
-                        row.data_virtual_account[0].status === 'PAID'
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (
-                        row.data_virtual_account[0].status ===
-                        'WAITING_FOR_PAYMENT'
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      }
-                    }
-
-                    // E-Wallet
-                    if (row.data_ewallet.length > 0) {
-                      if (
-                        (moment.utc(moment()).isAfter(row.expiry_date) &&
-                          row.success !== true &&
-                          row.data_ewallet[0].status ===
-                          'WAITING_FOR_PAYMENT') ||
-                        row.data_ewallet[0].status === 'FAILED'
-                      ) {
-                        return (
-                          <Tooltip
-                            hasArrow
-                            label="Detail Transaction"
-                            bg="red.600"
-                          >
-                            <Image
-                              cursor={'pointer'}
-                              width={'25px'}
-                              src={'/icons/detail-transaction.svg'}
-                              onClick={() => {
-                                window.location.href = `transaction/${row.id}`;
-                              }}
-                            />
-                          </Tooltip>
-                        );
-                      } else if (
-                        row.data_ewallet[0].status === 'SETTLED' &&
-                        row.success === true
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (row.data_ewallet[0].status === 'PAID') {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (
-                        row.data_ewallet[0].status === 'WAITING_FOR_PAYMENT'
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      }
-                    }
-
-                    // OVO
-                    if (row.data_ovo.length > 0) {
-                      if (
-                        (moment.utc(moment()).isAfter(row.expiry_date) &&
-                          row.success !== true &&
-                          row.data_ovo[0].status === 'WAITING_FOR_PAYMENT') ||
-                        row.data_ovo[0].status === 'FAILED'
-                      ) {
-                        return (
-                          <Tooltip
-                            hasArrow
-                            label="Detail Transaction"
-                            bg="red.600"
-                          >
-                            <Image
-                              cursor={'pointer'}
-                              width={'25px'}
-                              src={'/icons/detail-transaction.svg'}
-                              onClick={() => {
-                                window.location.href = `transaction/${row.id}`;
-                              }}
-                            />
-                          </Tooltip>
-                        );
-                      } else if (
-                        row.data_ovo[0].status === 'SETTLED' &&
-                        row.success === true
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (row.data_ovo[0].status === 'PAID') {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            <Tooltip
-                              hasArrow
-                              label="Resend Webhook"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/resend-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalResend.onOpen();
-                                }}
-                              />
-                            </Tooltip>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      } else if (
-                        row.data_ovo[0].status === 'WAITING_FOR_PAYMENT'
-                      ) {
-                        return (
-                          <Flex direction={'row'} align={'center'} gap={'8px'}>
-                            {/* <Tooltip
-                              hasArrow
-                              label="Update Status"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/update-status-transaction.svg'}
-                                onClick={() => {
-                                  setTransaction(row);
-                                  setCallbackUrl('');
-                                  modalUpdate.onOpen();
-                                }}
-                              />
-                            </Tooltip> */}
-                            <Tooltip
-                              hasArrow
-                              label="Detail Transaction"
-                              bg="red.600"
-                            >
-                              <Image
-                                cursor={'pointer'}
-                                width={'25px'}
-                                src={'/icons/detail-transaction.svg'}
-                                onClick={() => {
-                                  window.location.href = `transaction/${row.id}`;
-                                }}
-                              />
-                            </Tooltip>
-                          </Flex>
-                        );
-                      }
-                    }
+                    // Default fallback
+                    return (
+                      <Tooltip
+                        hasArrow
+                        label="Detail Transaction"
+                        bg="red.600"
+                      >
+                        <Image
+                          cursor={'pointer'}
+                          width={'25px'}
+                          src={'/icons/detail-transaction.svg'}
+                          onClick={() => {
+                            window.location.href = `transaction/${row.id}`;
+                          }}
+                        />
+                      </Tooltip>
+                    );
                   },
                 },
               ],

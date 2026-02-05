@@ -115,8 +115,8 @@ export default function (props: WithMerchantPageProps) {
           params: {
             search: ref_id,
             status: status_transaction !== 'all_status' ? status_transaction : undefined,
-            start_date: moment(range_date[0]).format('DD/MM/YYYY'),
-            end_date: moment(range_date[1]).format('DD/MM/YYYY'),
+            start_date: moment(range_date[0]).format('YYYY-MM-DD'),
+            end_date: moment(range_date[1]).format('YYYY-MM-DD'),
             limit: take,
             offset: skip,
           },
@@ -177,8 +177,8 @@ export default function (props: WithMerchantPageProps) {
             params: {
               search: ref_id,
               status: status_transaction !== 'all_status' ? status_transaction : undefined,
-              start_date: moment(range_date[0]).format('DD/MM/YYYY'),
-              end_date: moment(range_date[1]).format('DD/MM/YYYY'),
+              start_date: moment(range_date[0]).format('YYYY-MM-DD'),
+              end_date: moment(range_date[1]).format('YYYY-MM-DD'),
               limit,
               offset: page * limit,
             },

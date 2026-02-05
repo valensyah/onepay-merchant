@@ -25,7 +25,8 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
           zIndex={-1}
           w={'100%'}
           h={'100vh'}
-          bg={'#EFEBF1'}>
+          bg={'#EFEBF1'}
+          >
           <Image 
             position={'absolute'}
             bottom={0}
@@ -41,24 +42,28 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
         </Box>
         <Flex 
           direction={'column'}
-          p={'42px 24px'}>
+          p={'78px 31px'}
+          style={{
+            background: "linear-gradient(357.39deg, #60EFFF 3.12%, #279CCA 98.02%)",
+          }}
+          h={'100vh'}
+          align={'center'}
+        >
           <Link href={'/'}>
             <Image 
               objectFit={'contain'}
-              w={'130px'}
-              ml={'7%'}
-              boxSize={{ base:'70px', lg:'110px'}}
-              mx={'auto'}
-              mt={'12%'}
-              src={'/icons/logo.svg'} />
+              w={{ base: '160px', lg: '261px' }}
+              src={'/icons/logo-onboarding.png'} />
           </Link>
           <Flex
             direction={'column'}
-            p={'30px'}>
+            pb={'30px'}
+            pt={'80px'}>
             <Text 
               fontSize={'25px'}
               fontWeight={700}
-              align={'center'}>
+              align={'center'}
+              color={'#FFFFFF'}>
               Upgrade Your Merchant, Gain More Profits!
             </Text>
           </Flex>
@@ -66,20 +71,20 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
                 alignItems={'flex-start'}
                 justify={'flex-start'} 
                 mt={'5px'}
-                pl={'10%'}
                 gap={'18px'}>
               <Flex direction={'row'}>
                 <Image 
                   objectFit={'contain'}
                   boxSize={{ base:'70px', lg:'35px'}}
                   my={'auto'}
-                  src={'/icons/icon-check-onboarding.png'} />
+                  src={'/icons/icon-check-onboarding.svg'} />
                 <Text 
                   fontSize={'20px'}
                   fontWeight={500}
                   ml={'6%'}
                   alignItems={'start'}
-                  my={'auto'}>
+                  my={'auto'}
+                  color={'#FFFFFF'}>
                   Create payment links more easily
                 </Text>
               </Flex>
@@ -88,13 +93,14 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
                   objectFit={'contain'}
                   boxSize={{ base:'70px', lg:'35px'}}
                   my={'auto'}
-                  src={'/icons/icon-check-onboarding.png'} />
+                  src={'/icons/icon-check-onboarding.svg'} />
                 <Text 
                   fontSize={'20px'}
                   fontWeight={500}
                   ml={'6%'}
                   alignItems={'start'}
-                  my={'auto'}>
+                  my={'auto'}
+                  color={'#FFFFFF'}>
                   Offers multiple payment channels
                 </Text>
               </Flex>
@@ -103,13 +109,14 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
                   objectFit={'contain'}
                   boxSize={{ base:'70px', lg:'35px'}}
                   my={'auto'}
-                  src={'/icons/icon-check-onboarding.png'} />
+                  src={'/icons/icon-check-onboarding.svg'} />
                 <Text 
                   fontSize={'20px'}
                   fontWeight={500}
                   ml={'6%'}
                   alignItems={'start'}
-                  my={'auto'}>
+                  my={'auto'}
+                  color={'#FFFFFF'}>
                   Easily customize your payment experience
                 </Text>
               </Flex>
@@ -118,13 +125,14 @@ export function StaticSideBackground(props: StaticSideBackgroundProps) {
                   objectFit={'contain'}
                   boxSize={{ base:'70px', lg:'35px'}}
                   my={'auto'}
-                  src={'/icons/icon-check-onboarding.png'} />
+                  src={'/icons/icon-check-onboarding.svg'} />
                 <Text 
                   fontSize={'20px'}
                   fontWeight={500}
                   ml={'6%'}
                   alignItems={'start'}
-                  my={'auto'}>
+                  my={'auto'}
+                  color={'#FFFFFF'}>
                   Fraud detection system for secure payment prevent
                 </Text>
               </Flex>

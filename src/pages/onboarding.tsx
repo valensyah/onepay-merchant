@@ -352,14 +352,14 @@ export default function OnboardingPage() {
       //   ).data,
       // );
       setListBankName(
-      (
-        await axios.get('/multi-biller/channel', {
-          params: { 
-            type: Type.WITHDRAW
-            
-           },
-        })
-      ).data.data,
+        (
+          await axios.get('/multi-biller/channel', {
+            params: {
+              type: Type.WITHDRAW
+
+            },
+          })
+        ).data.data,
       )
       setListProvince((await axios.get('/address/province')).data);
       setListEntityDetail(
@@ -832,10 +832,10 @@ export default function OnboardingPage() {
   ) {
     _setLoading(true);
     try {
-      if( file.type.includes("pdf") && step === 1) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
+      if (file.type.includes("pdf") && step === 1) throw { response: { data: 'only accept jpg or jpeg or png format.' } };
 
       const form_data = new FormData();
-      
+
       form_data.append('file', file);
       if (notSecure) {
         form_data.append('NotSecure', 'true');
@@ -1543,6 +1543,7 @@ export default function OnboardingPage() {
                 What is your Business Type?
               </Text>
               <XForm
+                label_color="#2394E5"
                 forms={[
                   {
                     key: 'entity_type',
@@ -1604,9 +1605,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Business Logo',
+
                           hint: 'Must be at least 300x300 px, smaller than 10 MB and jpg or jpeg or png format.',
                           key: 'business_logo',
                           image: companyLogo,
@@ -1647,6 +1650,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Business Name',
+
                           key: 'business_name',
                           error: errors['business_name'],
                           placeholder: 'Business Name',
@@ -1666,6 +1670,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Company Name',
+
                           key: 'company_name',
                           error: errors['company_name'],
                           placeholder: 'Company Name',
@@ -1684,6 +1689,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Which industry your business in Company?',
+
                           key: 'business_line_id',
                           error: errors['business_line_id'],
                           placeholder: 'Select one',
@@ -1703,6 +1709,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'How many employees are there in your company?',
+
                           key: 'number_of_employees_id',
                           error: errors['number_of_employees_id'],
                           placeholder:
@@ -1724,10 +1731,12 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label:
                             'What is your avarage transaction size per Month?',
+
                           key: 'transaction_size_monthly_id',
                           error: errors['transaction_size_monthly_id'],
                           placeholder:
@@ -1786,6 +1795,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'What is your role?',
+
                           key: 'pic_role_id',
                           error: errors['pic_role_id'],
                           placeholder: 'Select one',
@@ -1805,6 +1815,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Please enter your mobile number',
+
                           key: 'pic_phone_number',
                           error: errors['pic_phone_number'],
                           placeholder: 'Please enter your mobile number',
@@ -1837,9 +1848,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Provinsi',
+
                           key: 'province_id',
                           error: errors['province_id'],
                           placeholder: 'Pilih',
@@ -1867,6 +1880,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Kota/Kabupaten',
+
                           key: 'city_id',
                           error: errors['city_id'],
                           placeholder: 'Pilih',
@@ -1895,9 +1909,11 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Kecamatan',
+
                           key: 'district_id',
                           error: errors['district_id'],
                           placeholder: 'Pilih',
@@ -1925,6 +1941,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Kelurahan',
+
                           key: 'subdistrict_id',
                           error: errors['subdistrict_id'],
                           placeholder: 'Pilih',
@@ -1955,9 +1972,11 @@ export default function OnboardingPage() {
                   </Flex>
                   <Flex mb={'120px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Alamat',
+
                           key: 'address',
                           error: errors['address'],
                           placeholder: 'Alamat',
@@ -1987,9 +2006,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Business Logo',
+
                           hint: 'Must be at least 300x300 px, smaller than 10 MB and jpg or jpeg or png format.',
                           key: 'business_logo',
                           image: companyLogo,
@@ -2030,6 +2051,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Business Name',
+
                           key: 'business_name',
                           error: errors['business_name'],
                           placeholder: 'Business Name',
@@ -2049,6 +2071,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Which industry your business in?',
+
                           key: 'business_line_id',
                           error: errors['business_line_id'],
                           placeholder: 'Select one',
@@ -2068,6 +2091,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'How many employees are there in your company?',
+
                           key: 'number_of_employees_id',
                           error: errors['number_of_employees_id'],
                           placeholder:
@@ -2089,10 +2113,12 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label:
                             'What is your avarage transaction size per Month?',
+
                           key: 'transaction_size_monthly_id',
                           error: errors['transaction_size_monthly_id'],
                           placeholder:
@@ -2151,6 +2177,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'What is your role?',
+
                           key: 'pic_role_id',
                           error: errors['pic_role_id'],
                           placeholder: 'Select one',
@@ -2170,6 +2197,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Please enter your mobile number',
+
                           key: 'pic_phone_number',
                           error: errors['pic_phone_number'],
                           placeholder: 'Please enter your mobile number',
@@ -2196,9 +2224,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Provinsi',
+
                           key: 'province_id',
                           error: errors['province_id'],
                           placeholder: 'Pilih',
@@ -2226,6 +2256,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Kota/Kabupaten',
+
                           key: 'city_id',
                           error: errors['city_id'],
                           placeholder: 'Pilih',
@@ -2254,9 +2285,11 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Kecamatan',
+
                           key: 'district_id',
                           error: errors['district_id'],
                           placeholder: 'Pilih',
@@ -2284,6 +2317,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Kelurahan',
+
                           key: 'subdistrict_id',
                           error: errors['subdistrict_id'],
                           placeholder: 'Pilih',
@@ -2314,9 +2348,11 @@ export default function OnboardingPage() {
                   </Flex>
                   <Flex mb={'120px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Alamat',
+
                           key: 'address',
                           error: errors['address'],
                           placeholder: 'Alamat',
@@ -2352,9 +2388,11 @@ export default function OnboardingPage() {
                         PIC Business
                       </Text>
                       <XForm
+                        label_color="#2394E5"
                         forms={[
                           {
                             label: 'Name',
+
                             key: 'business_staff_name',
                             error: errors['business_staff_name'],
                             placeholder: 'Name',
@@ -2373,6 +2411,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Mobile Number',
+
                             key: 'business_staff_phone',
                             error: errors['business_staff_phone'],
                             placeholder: 'Mobile Number',
@@ -2392,6 +2431,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Email',
+
                             key: 'business_staff_email',
                             error: errors['business_staff_email'],
                             placeholder: 'Email',
@@ -2417,9 +2457,11 @@ export default function OnboardingPage() {
                         PIC Technic
                       </Text>
                       <XForm
+                        label_color="#2394E5"
                         forms={[
                           {
                             label: 'Name',
+
                             required: true,
                             key: 'technic_staff_name',
                             error: errors['technic_staff_name'],
@@ -2438,6 +2480,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Mobile Number',
+
                             key: 'technic_staff_phone',
                             error: errors['technic_staff_phone'],
                             placeholder: 'Mobile Number',
@@ -2457,6 +2500,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Email',
+
                             key: 'technic_staff_email',
                             error: errors['technic_staff_email'],
                             placeholder: 'Email',
@@ -2485,9 +2529,11 @@ export default function OnboardingPage() {
                         PIC Finance
                       </Text>
                       <XForm
+                        label_color="#2394E5"
                         forms={[
                           {
                             label: 'Name',
+
                             key: 'finance_staff_name',
                             error: errors['finance_staff_name'],
                             placeholder: 'Name',
@@ -2506,6 +2552,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Mobile Number',
+
                             key: 'finance_staff_phone',
                             error: errors['finance_staff_phone'],
                             placeholder: 'Mobile Number',
@@ -2525,6 +2572,7 @@ export default function OnboardingPage() {
                           },
                           {
                             label: 'Email',
+
                             key: 'finance_staff_email',
                             error: errors['finance_staff_email'],
                             placeholder: 'Email',
@@ -2560,9 +2608,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Akta Pendirian',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'akta_pendirian',
                           error: errors['akta_pendirian'],
@@ -2598,6 +2648,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'NIB Perusahaan',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'nib_perusahaan',
                           error: errors['nib_perusahaan'],
@@ -2633,6 +2684,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nomor NIB/TDB/SIUP',
+
                           key: 'nomor_nib_tdp_siup',
                           error: errors['nomor_nib_tdp_siup'],
                           placeholder: 'Nomor NIB/TDB/SIUP',
@@ -2652,6 +2704,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Identitas Pribadi Komisaris / Direksi',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'identitas_pribadi_komisaris_direksi',
                           error: errors['identitas_pribadi_komisaris_direksi'],
@@ -2688,6 +2741,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nama Lengkap',
+
                           key: 'nama_lengkap_komisaris',
                           error: errors['nama_lengkap_komisaris'],
                           placeholder: 'Nama Lengkap',
@@ -2706,6 +2760,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'NIK',
+
                           key: 'nomor_nik_komisaris',
                           error: errors['nomor_nik_komisaris'],
                           placeholder: 'NIK',
@@ -2726,6 +2781,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'NPWP Komisaris / Direksi',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'npwp_komisaris_direksi',
                           error: errors['npwp_komisaris_direksi'],
@@ -2763,9 +2819,11 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Surat Izin Operasional',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'surat_izin_operasional',
                           error: errors['surat_izin_operasional'],
@@ -2802,6 +2860,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'NPWP Perusahaan',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'npwp_perusahaan',
                           error: errors['npwp_perusahaan'],
@@ -2837,6 +2896,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nomor Pokok Wajib Pajak Perusahaan',
+
                           key: 'nomor_npwp_perusahaan',
                           error: errors['nomor_npwp_perusahaan'],
                           placeholder: 'Nomor Pokok Wajib Pajak Perusahaan',
@@ -2857,6 +2917,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Surat Kuasa',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'surat_kuasa',
                           error: errors['surat_kuasa'],
@@ -2892,6 +2953,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Akta Perubahan',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'akta_perubahan',
                           error: errors['akta_perubahan'],
@@ -2939,9 +3001,11 @@ export default function OnboardingPage() {
                   </Text>
                   <Flex gap={'24px'}>
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Foto KTP',
+
                           hint: 'Must be smaller than 3 MB.',
                           key: 'ktp',
                           error: errors['ktp'],
@@ -2977,6 +3041,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nama Lengkap',
+
                           key: 'nama_lengkap',
                           error: errors['nama_lengkap'],
                           placeholder: 'Nama Lengkap',
@@ -2995,6 +3060,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nomor KTP',
+
                           key: 'nomor_ktp',
                           error: errors['nomor_ktp'],
                           placeholder: 'Nomor KTP',
@@ -3015,6 +3081,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'NPWP',
+
                           hint: 'Must be smaller than 10 MB and only accept pdf, jpg or jpeg or png.',
                           key: 'npwp',
                           error: errors['npwp'],
@@ -3050,6 +3117,7 @@ export default function OnboardingPage() {
                         },
                         {
                           label: 'Nomor Pokok Wajib Pajak',
+
                           key: 'nomor_npwp',
                           error: errors['nomor_npwp'],
                           placeholder: 'Nomor Pokok Wajib Pajak',
@@ -3071,9 +3139,11 @@ export default function OnboardingPage() {
                       ]}
                     />
                     <XForm
+                      label_color="#2394E5"
                       forms={[
                         {
                           label: 'Selfie with KTP',
+
                           hint: 'Must be smaller than 3 MB.',
                           key: 'ktp_selfie',
                           error: errors['ktp_selfie'],
@@ -3119,9 +3189,11 @@ export default function OnboardingPage() {
               </Text>
               <Flex gap={'24px'}>
                 <XForm
+                  label_color="#2394E5"
                   forms={[
                     {
                       label: 'Bank',
+
                       key: 'bank_name_id',
                       error: errors['bank_name_id'],
                       placeholder: 'Bank',
@@ -3134,7 +3206,7 @@ export default function OnboardingPage() {
                         const selectedBank = list_bank_name.find(
                           (p: MasterChannel) => p.id === bank_name_id, // Match by channel.id
                         );
-                    
+
                         if (selectedBank) {
                           console.log('Selected Bank:', selectedBank);
                           setData({
@@ -3154,6 +3226,7 @@ export default function OnboardingPage() {
                     },
                     {
                       label: 'Account Number',
+
                       key: 'bank_account',
                       error: errors['bank_account'],
                       placeholder: 'Account Number',
@@ -3176,6 +3249,7 @@ export default function OnboardingPage() {
                     },
                     {
                       label: 'Bank Account Name',
+
                       key: 'bank_account_name',
                       error: errors['bank_account_name'],
                       placeholder: 'Bank Account Name',
@@ -3244,9 +3318,10 @@ export default function OnboardingPage() {
                 onClick={nextStep}
                 p={'12px 48px !important'}
                 color={'white'}
-                bg={'#E70000'}
+                bg={'#2394E5'}
                 _hover={{
                   bg: '#0161A5',
+                  color: 'white'
                 }}
               >
                 Next
@@ -3259,9 +3334,10 @@ export default function OnboardingPage() {
                   onClick={submit}
                   p={'12px 48px !important'}
                   color={'white'}
-                  bg={'#E70000'}
+                  bg={'#2394E5'}
                   _hover={{
                     bg: '#0161A5',
+                    color: 'white'
                   }}
                 >
                   Submit
@@ -3314,9 +3390,10 @@ export default function OnboardingPage() {
                 onClick={nextStep}
                 p={'12px 48px !important'}
                 color={'white'}
-                bg={'#E70000'}
+                bg={'#2394E5'}
                 _hover={{
                   bg: '#0161A5',
+                  color: 'white'
                 }}
               >
                 Next
@@ -3329,9 +3406,10 @@ export default function OnboardingPage() {
                   onClick={submit}
                   p={'12px 48px !important'}
                   color={'white'}
-                  bg={'#E70000'}
+                  bg={'#2394E5'}
                   _hover={{
                     bg: '#0161A5',
+                    color: 'white'
                   }}
                 >
                   Submit
