@@ -12,6 +12,7 @@ interface XFormLabelProps {
   children: any;
   error?: string;
   displayError?: boolean;
+  label_color?: string;
 }
 
 export function XFormLabel(props: XFormLabelProps) {
@@ -45,7 +46,7 @@ export function XFormLabel(props: XFormLabelProps) {
               <Text fontWeight={500} color={'#A0A3BD'} fontSize={'.9em'}>
                 {props.label}
                 {props.required && (
-                  <span style={{ color: 'red', marginLeft: '4px' }}>*</span>
+                  <span style={{ color: props.label_color ? props.label_color : 'red', marginLeft: '4px' }}>*</span>
                 )}
               </Text>
             )}
@@ -73,7 +74,7 @@ export function XFormLabel(props: XFormLabelProps) {
             <Text fontWeight={500} color={'#A0A3BD'} fontSize={'.9em'}>
               {props.label}
               {props.required && (
-                <span style={{ color: 'red', marginLeft: '4px' }}>*</span>
+                <span style={{ color: props.label_color ?? 'red', marginLeft: '4px' }}>*</span>
               )}
             </Text>
           )}

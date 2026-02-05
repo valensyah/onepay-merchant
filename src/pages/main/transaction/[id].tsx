@@ -20,7 +20,7 @@ import {
 } from "../../../../cookies.util";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
-import { currencyFormatter, formatRupiah } from "@/components/input-number";
+import { formatRupiah } from "@/components/input-number";
 import { Transaction } from "data-design/src/entity/Transaction.entity";
 import moment from "moment";
 import { defaultErrorToastProps } from "@/util";
@@ -32,22 +32,26 @@ export default function (props: WithMerchantPageProps) {
   const router = useRouter();
   const { id } = router.query;
   const toast = useToast();
-  function getStatusStyle(status: string) {
+  const getStatusStyle = (status: string) => {
     switch (status) {
-      case "EXPIRED":
+      case 'EXPIRED':
         return <Badge colorScheme="red">EXPIRED</Badge>;
-      case "SETTLED":
-        return <Badge colorScheme="green">PAID & SETTLED</Badge>;
-      case "PAID":
+      case 'SETTLED':
+        return <Badge colorScheme="green">SETTLED</Badge>;
+      case 'PAID':
         return <Badge colorScheme="green">PAID</Badge>;
-      case "UNPAID":
+      case 'UNPAID':
         return <Badge>UNPAID</Badge>;
-      case "FAILED":
+      case 'FAILED':
         return <Badge colorScheme="red">FAILED</Badge>;
+      case 'VOID':
+        return <Badge colorScheme="purple">VOID</Badge>;
+      case 'REFUND':
+        return <Badge colorScheme="cyan">REFUND</Badge>;
       default:
         return <Badge>UNKNOWN</Badge>;
     }
-  }
+  };
 
   async function getTransactionDetail() {
     setLoading(true);
@@ -218,8 +222,7 @@ export default function (props: WithMerchantPageProps) {
                   </Text>
                 </Flex>
               )}
-              {transaction.data_virtual_account &&
-              transaction.data_virtual_account[0] ? (
+              {transaction.virtual_account_number ? (
                 <Flex
                   direction={"row"}
                   borderBottomColor={"#DBD7D7"}
@@ -229,7 +232,7 @@ export default function (props: WithMerchantPageProps) {
                 >
                   <Text flex={1}>Virtual Account Number</Text>
                   <Text flex={1} fontWeight="bold">
-                    {transaction.data_virtual_account[0].virtual_account_number}
+                    {transaction.virtual_account_number}
                   </Text>
                 </Flex>
               ) : null}
@@ -280,7 +283,7 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight="bold" style={{ fontWeight: "bold" }}>
                   {formatRupiah(
                     (Number(transaction.fee_final) || 0) +
-                      (Number(transaction.aditional_fee_final) || 0),
+                    (Number(transaction.aditional_fee_final) || 0),
                   )}
                 </Text>
               </Flex>
@@ -385,8 +388,8 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={"bold"}>
                   {transaction?.created_at
                     ? moment(transaction?.created_at).format(
-                        "DD-MM-YYYY, HH:mm",
-                      )
+                      "DD-MM-YYYY, HH:mm",
+                    )
                     : "-"}
                 </Text>
               </Flex>
@@ -401,8 +404,8 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={"bold"}>
                   {transaction?.payment_date
                     ? moment(transaction?.payment_date).format(
-                        "DD-MM-YYYY, HH:mm",
-                      )
+                      "DD-MM-YYYY, HH:mm",
+                    )
                     : "-"}
                 </Text>
               </Flex>
@@ -417,8 +420,8 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={"bold"}>
                   {transaction?.settlement_date
                     ? moment(transaction?.settlement_date).format(
-                        "DD-MM-YYYY, HH:mm",
-                      )
+                      "DD-MM-YYYY, HH:mm",
+                    )
                     : "-"}
                 </Text>
               </Flex>
@@ -433,8 +436,8 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={"bold"}>
                   {transaction?.expiry_date
                     ? moment(transaction?.expiry_date).format(
-                        "DD-MM-YYYY, HH:mm",
-                      )
+                      "DD-MM-YYYY, HH:mm",
+                    )
                     : "-"}
                 </Text>
               </Flex>
@@ -449,8 +452,8 @@ export default function (props: WithMerchantPageProps) {
                 <Text flex={1} fontWeight={"bold"}>
                   {transaction?.failed_date
                     ? moment(transaction?.failed_date).format(
-                        "DD-MM-YYYY, HH:mm",
-                      )
+                      "DD-MM-YYYY, HH:mm",
+                    )
                     : "-"}
                 </Text>
               </Flex>
@@ -463,50 +466,30 @@ export default function (props: WithMerchantPageProps) {
 }
 
 function getReferenceId(row: Transaction) {
-  if (row.data_qris.length > 0) {
-    return row.data_qris[0].reference_id_third_party;
-  } else if (row.data_virtual_account.length > 0) {
-    return row.data_virtual_account[0].reference_id_third_party;
-  } else if (row.data_ewallet.length > 0) {
-    return row.data_ewallet[0].reference_id_third_party;
-  } else if (row.data_ovo.length > 0) {
-    return row.data_ovo[0].reference_id_third_party;
-  } else {
-    return "No Reference Available";
-  }
+  return row.reference_id_third_party || "-";
 }
 
-function getStatus(row: Transaction) {
-  if (row.data_qris.length > 0) {
-    return getStatusBasedChannel(row.data_qris, row);
-  } else if (row.data_virtual_account.length > 0) {
-    return getStatusBasedChannel(row.data_virtual_account, row);
-  } else if (row.data_ewallet.length > 0) {
-    return getStatusBasedChannel(row.data_ewallet, row);
-  } else if (row.data_ovo.length > 0) {
-    return getStatusBasedChannel(row.data_ovo, row);
-  } else {
-    return "No Reference Available";
-  }
-}
-
-function getStatusBasedChannel(rowChild: any, row: any) {
+const getStatus = (transaction: Transaction) => {
   if (
-    moment.utc(moment()).isAfter(row.expiry_date) &&
-    row.success === false &&
-    rowChild[0].status === "WAITING_FOR_PAYMENT"
+    moment.utc(moment()).isSameOrAfter(transaction.expiry_date) &&
+    !transaction.success &&
+    transaction.status === 'WAITING_FOR_PAYMENT'
   ) {
-    return "EXPIRED";
-  } else if (row.success === true && rowChild[0].status === "SETTLED") {
-    return "SETTLED";
-  } else if (row.success === false && rowChild[0].status === "PAID") {
-    return "PAID";
-  } else if (row.success === false && rowChild[0].status === "FAILED") {
-    return "FAILED";
+    return 'EXPIRED';
+  } else if (transaction.status === 'SETTLED') {
+    return 'SETTLED';
+  } else if (transaction.status === 'PAID') {
+    return 'PAID';
+  } else if (transaction.status === 'FAILED') {
+    return 'FAILED';
+  } else if (transaction.status === 'VOIDED') {
+    return 'VOID';
+  } else if (transaction.status === 'REFUNDED') {
+    return 'REFUND';
   } else {
-    return "UNPAID";
+    return 'UNPAID';
   }
-}
+};
 
 const HistoryDetail = ({ transaction }: TransactionDetailProps) => {
   return (

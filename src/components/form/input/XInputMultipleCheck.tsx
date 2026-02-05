@@ -33,7 +33,8 @@ export function XInputMultipleCheck(props: XInputMultipleCheckProps) {
       prefix={props.prefix}
       label={props.label}
       required={props.required}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Flex>
         <Flex 
           flex={1}

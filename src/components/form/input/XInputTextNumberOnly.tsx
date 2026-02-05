@@ -13,7 +13,8 @@ export function XInputTextNumberOnly(props: XInputTextProps) {
       label={props.label}
       required={props.required}
       error={props.error}
-      displayError={props.displayError ? props.displayError : true}>
+      displayError={props.displayError ? props.displayError : true}
+      label_color={props.label_color}>
       <InputIconContainer
         leftItem={props.leftItem}
         style={props.containerStyle}>

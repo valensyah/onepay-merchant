@@ -14,7 +14,8 @@ export function XInputRadioTick(props: XInputRadioTickProps) {
       style={{
         marginTop: props.continue ? '-12px' : ''
       }}
-      error={props.error}>
+      error={props.error}
+      label_color={props.label_color}>
       <Flex gap={'12px'}>
         {
           list_option.map((option: OptionData, i: number) => (
@@ -24,7 +25,9 @@ export function XInputRadioTick(props: XInputRadioTickProps) {
               label={option.label}
               iconLabel={(option.adds ?? {})['icon']}
               onTick={() => props.onChange && props.onChange(option.value)}
-              disabled={props.disabled} />
+              disabled={props.disabled} 
+              theme={props.label_color}
+            />
           ))
         }
       </Flex>
@@ -38,6 +41,7 @@ interface RadioTickItemProps {
   iconLabel?: string
   label?: string
   disabled?: boolean
+  theme?: string
 }
 
 function RadioTickItem(props: RadioTickItemProps) {
@@ -47,8 +51,8 @@ function RadioTickItem(props: RadioTickItemProps) {
       flex={1}
       borderRadius={'12px'}
       p={'13px 18px'}
-      borderColor={props.active ? '#E70000' : '#D9DBE9'}
-      bg={props.active ? '#FEF2F2' : 'transparent'}
+      borderColor={props.active ? props.theme ? props.theme : '#E70000' : '#D9DBE9'}
+      bg={props.active ? props.theme ? '#F6FFFB' : '#FEF2F2' : 'transparent'}
       align={'center'}
       gap={'12px'}
       cursor={'pointer'}
@@ -59,7 +63,7 @@ function RadioTickItem(props: RadioTickItemProps) {
         fontSize={'15px'}
         fontWeight={props.iconLabel ? 700 : 500}
         textAlign={props.iconLabel ? 'left' : 'center'}
-        color={props.active ? '#E70000' : 'black'}
+        color={props.active ? props.theme ?? '#E70000' : 'black'}
         w={props.iconLabel ? '' : '100%'}>
         { props.label }
       </Text>

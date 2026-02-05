@@ -60,7 +60,8 @@
     "slate-react": "0.86.0",
     "typeorm": "0.3.17",
     "typeorm-encrypted": "0.8.0",
-    "uuidv4": "6.2.13"
+    "uuidv4": "6.2.13",
+    "nanoid": "^3.3.11"
   },
   "devDependencies": {
     "@babel/core": "7.22.9",

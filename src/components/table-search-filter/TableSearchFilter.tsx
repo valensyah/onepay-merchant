@@ -32,7 +32,7 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
         value: 'all_status'
       },
       {
-        label: 'PAID & SETTLED',
+        label: 'SETTLED',
         value: 'SETTLED'
       },
       {
@@ -50,6 +50,14 @@ export function TableSearchFilter(props: TableSearchFilterProps) {
       {
         label: 'FAILED',
         value: 'FAILED'
+      },
+      {
+        label: 'VOID',
+        value: 'VOIDED'
+      },
+      {
+        label: 'REFUND',
+        value: 'REFUNDED'
       }
     ]);
 
